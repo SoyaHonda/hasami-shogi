@@ -21,7 +21,7 @@ constexpr float PA_MV_PER_MT = -23.0f;
 
 // PROVISIONAL detection field (not measured): a piece is detected at 6 mT and
 // kept until the field drops below 3 mT. Replace with values from the
-// one-square prototype (hardware/test-log.md).
+// one-square prototype (docs/board/test-log.md).
 constexpr float ENTER_MT = 6.0f;
 constexpr float EXIT_MT = 3.0f;
 

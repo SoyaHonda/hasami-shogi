@@ -1,6 +1,6 @@
 # ソフトウェア計画: 共通C++ロジック、WebAssemblyシミュレータ、実機ファーム
 
-2026-10-30 / 対象: リポジトリ `SoyaHonda/hasami-shogi` のソフトウェア全体。ハードの組み立て・部品・週ごとの予定は `plans/2026-10-30_realtime-hasami-board.md` に従い、そのうちソフトの構成に関する記述はこの計画で置き換える。
+2026-10-30 / 対象: リポジトリ `SoyaHonda/hasami-shogi` のソフトウェア全体。ハードの組み立て・部品・週ごとの予定は `docs/plans/2026-10-30_realtime-hasami-board.md` に従い、そのうちソフトの構成に関する記述はこの計画で置き換える。
 
 ## 1. 背景
 
@@ -18,13 +18,13 @@
 
 ## 3. 仕様（ロジックが満たすこと）
 
-ルール: 7×7（`Rules::n` で9まで可）、各7枚、人間は最下段、機械は最上段。縦横に何マスでも、飛び越えなし。動いた側だけがはさみ判定をする（自分から入った駒は取られない）。一直線に並んだ複数枚はまとめて取る。盤端に達する列は取らない。隅の囲み取りはなし。駒ごとのクールダウン（人間3秒、機械1秒）。人間は持ち上げて置き、元のマスに戻すと取り消し（クールダウンなし）。持ち上げ中の駒は盤上にないものとして扱い、はさまれない。機械が引いている途中の駒も同じく盤上にないものとして扱い、はさまれない（2026-10-31 変更）。持ち上げられる駒の数、置く間隔（早すぎた置きの保留）、持ち上げの上限、持ち上げ中の元のマスと保留先に機械が入れないこと、10分の時間切れの勝敗（取った枚数の多いほうの勝ち、同じなら引き分け）は `plans/2026-10-31_ai-time-race.md` の 3.1 による（2026-11-02 変更。以前は持ち上げ中は最大2枚）。取りが起きたら Removing に入り、機械が取られた駒を全部盤外へ運び終えたら Countdown（1秒）を経て Play に戻る。4枚先取（`diffOn` で枚数差の勝ちも可）。勝負が決まった取りでは運び出さずに Over。ゲーム時計は Play 中だけ進み、クールダウンもこの時計で測る。ジョブ中に取りが起きたら、引いている途中の1マスだけ引き終えてジョブを打ち切り（到着処理はしない、確保は解く。駒が1マスも動いていなければクールダウンも付けない。2026-10-31 変更）、運び出しに移る。取られた駒は、奥（行 −1）と手前（行 n）の置き場のうち経路が短いほうへ運ぶ（同じなら近い辺、それも同じならその駒の側。2026-10-31 変更）。
+ルール: 7×7（`Rules::n` で9まで可）、各7枚、人間は最下段、機械は最上段。縦横に何マスでも、飛び越えなし。動いた側だけがはさみ判定をする（自分から入った駒は取られない）。一直線に並んだ複数枚はまとめて取る。盤端に達する列は取らない。隅の囲み取りはなし。駒ごとのクールダウン（人間3秒、機械1秒）。人間は持ち上げて置き、元のマスに戻すと取り消し（クールダウンなし）。持ち上げ中の駒は盤上にないものとして扱い、はさまれない。機械が引いている途中の駒も同じく盤上にないものとして扱い、はさまれない（2026-10-31 変更）。持ち上げられる駒の数、置く間隔（早すぎた置きの保留）、持ち上げの上限、持ち上げ中の元のマスと保留先に機械が入れないこと、10分の時間切れの勝敗（取った枚数の多いほうの勝ち、同じなら引き分け）は `docs/plans/2026-10-31_ai-time-race.md` の 3.1 による（2026-11-02 変更。以前は持ち上げ中は最大2枚）。取りが起きたら Removing に入り、機械が取られた駒を全部盤外へ運び終えたら Countdown（1秒）を経て Play に戻る。4枚先取（`diffOn` で枚数差の勝ちも可）。勝負が決まった取りでは運び出さずに Over。ゲーム時計は Play 中だけ進み、クールダウンもこの時計で測る。ジョブ中に取りが起きたら、引いている途中の1マスだけ引き終えてジョブを打ち切り（到着処理はしない、確保は解く。駒が1マスも動いていなければクールダウンも付けない。2026-10-31 変更）、運び出しに移る。取られた駒は、奥（行 −1）と手前（行 n）の置き場のうち経路が短いほうへ運ぶ（同じなら近い辺、それも同じならその駒の側。2026-10-31 変更）。
 
 機械の移動: 一度に一つのジョブだけ。ジョブは、ヘッドを駒の下へ空送り（速度 `freeSpeed`、マスの境目に沿う折れ線。経路は `Path.h` の `travelPath` で決め、実物と仮想のステージで共通）→ 吸着（`engageMs`）→ 1マスずつ引く（速度 `dragSpeed`）。次のマスへ入る前に空きを確かめて確保し、確保したマスには人間は置けない。行く手が埋まったら手前で止まり、止まったマスで到着処理（はさみ判定）をする。
 
 運び出し: 取られた駒ごとに、空きマスの中心だけを通る経路を幅優先探索で探し、人間の駒は手前の置き場（行 n）、機械の駒は奥の置き場（行 −1）の空いた位置へ運ぶ。人間の駒を運ぶときは電磁石の向きを反転する。経路がない駒しか残っていなければ、その駒を `stuck` として Paused にし、人が手で置き場へ移したことを `onManualRemoval` で受けて続ける。
 
-機械の読み: `plans/2026-10-31_ai-time-race.md` の 3.3〜3.11（人間が挟み終える時間と機械が避け始める時間の比較、ヘッドの順番、攻め、手の選び方、強さ）による（2026-11-02 変更。以前は旧シミュレータの点数式）。読むタイミングは、前回から `max(150, reactMs)` 経ったとき、または `readLift` が真で人間が駒を持ち上げてから `reactMs` 経ったとき（早い方）。ジョブ中と、読みの結果を待っている間は読まない。
+機械の読み: `docs/plans/2026-10-31_ai-time-race.md` の 3.3〜3.11（人間が挟み終える時間と機械が避け始める時間の比較、ヘッドの順番、攻め、手の選び方、強さ）による（2026-11-02 変更。以前は旧シミュレータの点数式）。読むタイミングは、前回から `max(150, reactMs)` 経ったとき、または `readLift` が真で人間が駒を持ち上げてから `reactMs` 経ったとき（早い方）。ジョブ中と、読みの結果を待っている間は読まない。
 
 ## 4. リポジトリ構成
 
@@ -110,7 +110,7 @@ Snapshot snapshot(float headR, float headC) const;      // Ai へ渡す写し
 
 ### 5.3 Ai
 
-`think(const Snapshot&, const Params&)` は Snapshot だけを読む純粋関数のまま。Snapshot、`AiDebug`、`RaceTime` の形は `plans/2026-10-31_ai-time-race.md` の 3.3〜3.10 と5章による（2026-11-02 変更。以前は持ち上げ中の駒を最大2枚持つ形）。
+`think(const Snapshot&, const Params&)` は Snapshot だけを読む純粋関数のまま。Snapshot、`AiDebug`、`RaceTime` の形は `docs/plans/2026-10-31_ai-time-race.md` の 3.3〜3.10 と5章による（2026-11-02 変更。以前は持ち上げ中の駒を最大2枚持つ形）。
 
 ### 5.4 IGantry と MachineController
 
@@ -137,7 +137,7 @@ class MachineController { public:
 
 ### 5.5 SimDriver と HumanBot
 
-`SimDriver` は時刻を進めて機械を同じスレッドで読ませ、`lift`・`place`（`PlaceResult::Pending` を含む）、`enableBot`、`state()` を公開する。`HumanBot` と `BotParams`（`style` の Random、Trap、Race、Race3、新しいルールへの対応、手の時間のばらつき）は `plans/2026-10-31_ai-time-race.md` の 3.12 による（2026-11-02 変更）。運び出しが `stuck` で Paused になったら、`SimDriver` は人が手で移した扱いで `onManualRemoval` を呼ぶ。
+`SimDriver` は時刻を進めて機械を同じスレッドで読ませ、`lift`・`place`（`PlaceResult::Pending` を含む）、`enableBot`、`state()` を公開する。`HumanBot` と `BotParams`（`style` の Random、Trap、Race、Race3、新しいルールへの対応、手の時間のばらつき）は `docs/plans/2026-10-31_ai-time-race.md` の 3.12 による（2026-11-02 変更）。運び出しが `stuck` で Paused になったら、`SimDriver` は人が手で移した扱いで `onManualRemoval` を呼ぶ。
 
 先回り成功数: 持ち上げた時点でその駒に取れる行き先があり、持ち上げ中に機械がジョブを始め、置いた結果取れなかった回数。
 
@@ -153,7 +153,7 @@ class MachineController { public:
 
 ### 5.8 Node.jsの自動対戦
 
-`tools/autoplay.mjs` の条件、指標、作り直し前との対の比較（`--bot`、`--baseline-out`／`--baseline`）、打ち切り（Game の10分の時間切れ）は `plans/2026-10-31_ai-time-race.md` の 3.13 による（2026-11-02 変更）。
+`tools/autoplay.mjs` の条件、指標、作り直し前との対の比較（`--bot`、`--baseline-out`／`--baseline`）、打ち切り（Game の10分の時間切れ）は `docs/plans/2026-10-31_ai-time-race.md` の 3.13 による（2026-11-02 変更）。
 
 ### 5.9 ファーム
 
@@ -196,7 +196,7 @@ PC用（`pio test -e native`）:
 
 Node（`npm test`）: WASMを読み込んで1局のボット対戦が Over で終わる、`lift`/`place` の戻り値が C++ と同じ、`state()` の形（盤の長さ、駒の数）。
 
-実機（`hardware/test-log.md`）: 制作計画の1マス試作の合格基準と、本番の確認（全マスの判定、20回の引っぱりで取り残し0、10局連続）。
+実機（`docs/board/test-log.md`）: 制作計画の1マス試作の合格基準と、本番の確認（全マスの判定、20回の引っぱりで取り残し0、10局連続）。
 
 ## 9. 確認コマンド
 
@@ -383,7 +383,7 @@ WASM を読み込んで1局のボット対戦が Over（または時間切れ）
 
 ### Step 8: rig ファーム（1マス試作の測定）と CI の firmware ジョブ（実機での確認は後日）
 
-**Files**: `platformio.ini`（`[env:rig]` を追加）、`lib/hw/Pins.h`、`lib/hw/Magnet.h`、`lib/hw/Magnet.cpp`、`lib/hw/Leds.h`、`lib/hw/Leds.cpp`、`src/rig/rig_main.cpp`、`hardware/test-log.md`、`.github/workflows/ci.yml`（firmware ジョブを追加）
+**Files**: `platformio.ini`（`[env:rig]` を追加）、`lib/hw/Pins.h`、`lib/hw/Magnet.h`、`lib/hw/Magnet.cpp`、`lib/hw/Leds.h`、`lib/hw/Leds.cpp`、`src/rig/rig_main.cpp`、`docs/board/test-log.md`、`.github/workflows/ci.yml`（firmware ジョブを追加）
 
 **Do**:
 `platformio.ini` の `[env:rig]`: `platform = espressif32`（Arduino 2.0.17 を同梱する版に固定）、`board = esp32dev`、`framework = arduino`、`build_src_filter = -<*> +<rig/>`、`lib_deps` に FastAccelStepper と FastLED（その時点の版に固定）、`monitor_speed = 115200`。
@@ -391,10 +391,10 @@ WASM を読み込んで1局のボット対戦が Over（または時間切れ）
 `Magnet`: Hブリッジの2本の PWM（`ledcSetup`/`ledcWrite`、Arduino 2.0 の API）で `MagnetMode` を出す（Off は両方0、PullMachine と PullHuman は逆向き、RepelWeak は弱い逆向き。デューティは定数で持つ）。
 `Leds`: FastLED で WS2812B、`FastLED.setMaxPowerInVoltsAndMilliamps(5, 1500)`。`void show(const Rgb colors[], int n)` は `ledIndex` で並べ替えて出す。
 `rig_main.cpp`: シリアルコマンド `pull v a`（電磁石を PullMachine にして1軸を v mm/s・加速度 a mm/s² で1マス33.3mm 往復、FastAccelStepper、80 step/mm）、`hall`（試作マスのセンサの生の値と `classify` の結果を10Hzで表示、何か送ると止まる）、`pass d`（電磁石を通電したままヘッドを d mm 動かし、その間のセンサ値の最大の変化を表示）、`led b`（試作マスの LED を明るさ b で赤と青に交互に点ける）。
-`hardware/test-log.md`: 制作計画の1マス試作の合格基準の表に、測定値と日付を書く欄を足した雛形。
+`docs/board/test-log.md`: 制作計画の1マス試作の合格基準の表に、測定値と日付を書く欄を足した雛形。
 `ci.yml` に `firmware` ジョブ: PlatformIO を入れて `pio run -e rig`（`esp32dev` は Step 9 で足す）。
 
-**Test**: 自動テストはない（ハードに依存）。実機での測定は1マス試作ができてから `hardware/test-log.md` に記録する。
+**Test**: 自動テストはない（ハードに依存）。実機での測定は1マス試作ができてから `docs/board/test-log.md` に記録する。
 
 **Verify**: `pio run -e rig` がビルドに成功する（初回はツールチェーンを取りに行くので時間がかかる）。`pio test -e native` が通ったまま（native で `lib/hw` を拾わないこと）。
 
@@ -409,7 +409,7 @@ WASM を読み込んで1局のボット対戦が Over（または時間切れ）
 `src/main.cpp`（立ち上げ用）: シリアルコマンド `scan`（49マスの判定を7×7で表示）、`cal`（`calibrate`）、`home`、`mv r c`（`travelTo`）、`pull r c`（今のマスの駒を吸着して隣のマス r c へ `dragTo`）。LED は `Leds` で全消灯。ゲームはまだつながない（Step 10）。
 `ci.yml` の firmware ジョブに `pio run -e esp32dev` を足す。
 
-**Test**: 自動テストはない（ハードに依存）。全マスの判定と、任意のマス間で駒を引けることは、XYステージと49マスの配線ができてから実機で確かめて `hardware/test-log.md` に書く。
+**Test**: 自動テストはない（ハードに依存）。全マスの判定と、任意のマス間で駒を引けることは、XYステージと49マスの配線ができてから実機で確かめて `docs/board/test-log.md` に書く。
 
 **Verify**: `pio run -e esp32dev` と `pio run -e rig` がビルドに成功する。`pio test -e native` が通ったまま。
 
@@ -426,6 +426,6 @@ Step 9 の立ち上げ用コマンドを残したまま、ゲームをつなぐ�
 シリアルコマンドに `ai`（今の局面で `think` を同期で呼び、選んだ手と点数を表示）と `cd`（`game.start`、対局開始のカウントダウン）を足す。開始前に `diffInitial` で初期配置との違いを表示し、違いがあれば開始しない。
 `Params` と `Rules` は core の既定値を使う。
 
-**Test**: 自動テストはない。実機で、持ち上げ・置きが Game に届くこと、機械が先回りすること、取った駒の運び出し、10局連続で止まらないことを確かめて `hardware/test-log.md` に書く。実測値の `Params` への反映と強さの既定値の決定（10章の7）は、実機の測定がそろってから別に行う。
+**Test**: 自動テストはない。実機で、持ち上げ・置きが Game に届くこと、機械が先回りすること、取った駒の運び出し、10局連続で止まらないことを確かめて `docs/board/test-log.md` に書く。実測値の `Params` への反映と強さの既定値の決定（10章の7）は、実機の測定がそろってから別に行う。
 
 **Verify**: `pio run -e esp32dev` と `pio run -e rig` がビルドに成功する。`pio test -e native` と `npm test` が通ったまま。

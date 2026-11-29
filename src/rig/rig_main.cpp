@@ -36,7 +36,7 @@
 // sensor with the head where it stands (put it under the next square by hand).
 //
 // The thresholds follow the DRV5053 variant chosen in Pins.h
-// (pins::HALL_SENSOR). Results go into hardware/test-log.md.
+// (pins::HALL_SENSOR). Results go into docs/board/test-log.md.
 #include <Arduino.h>
 #include <FastAccelStepper.h>
 #include <stdio.h>
@@ -172,7 +172,7 @@ void cmdPull(float v, float a) {
                 static_cast<unsigned long>(Magnet::BOOST_MS),
                 static_cast<unsigned long>(magnet.holdDuty()), static_cast<unsigned long>(onMs),
                 static_cast<unsigned long>(magnet.totalOnMs(millis())));
-  Serial.println("check: did the piece follow both ways? record in hardware/test-log.md");
+  Serial.println("check: did the piece follow both ways? record in docs/board/test-log.md");
 }
 
 void cmdHall() {
@@ -299,7 +299,7 @@ void cmdHeat(float s, float duty) {
   Serial.printf("heat: %s, energized %.1f s at duty %d (total on-time %.1f s)\n",
                 stopped ? "stopped early" : "done", onMs / 1000.0f, d,
                 magnet.totalOnMs(millis()) / 1000.0f);
-  Serial.println("measure the coil temperature now; record it in hardware/test-log.md");
+  Serial.println("measure the coil temperature now; record it in docs/board/test-log.md");
 }
 
 void cmdHold(float d) {
@@ -350,7 +350,7 @@ void cmdEnergize(MagnetMode mode, float s) {
                   onMs / 1000.0f, static_cast<unsigned long>(Magnet::PULL_DUTY),
                   static_cast<unsigned long>(Magnet::BOOST_MS), static_cast<unsigned long>(magnet.holdDuty()));
   }
-  Serial.println("record in hardware/test-log.md whether the piece followed (grab) or stayed (repel)");
+  Serial.println("record in docs/board/test-log.md whether the piece followed (grab) or stayed (repel)");
 }
 
 // `pole`: which way PullMachine magnetizes the electromagnet's top, read by the sensor above it.

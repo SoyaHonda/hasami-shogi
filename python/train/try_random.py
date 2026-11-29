@@ -1,4 +1,4 @@
-"""第2章: 機械にランダムな合法手を指させて、B1 相手の 500 局ほどを回す（docs/training-manual.md）。
+"""第2章: 機械にランダムな合法手を指させて、B1 相手の 500 局ほどを回す（docs/ai/training-manual.md）。
 
 リポジトリの根で python python/train/try_random.py として実行する。
 """

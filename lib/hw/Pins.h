@@ -19,7 +19,7 @@ namespace pins {
 
 // Hall sensor variant, the one switch for the whole firmware (rig included):
 // TI DRV5053OA (-11 mV/mT) or DRV5053PA (-23 mV/mT); both were ordered and the
-// one-square prototype decides (hardware/test-log.md). Selects the provisional
+// one-square prototype decides (docs/board/test-log.md). Selects the provisional
 // thresholds through hallPreset(); per-square calibrate() then replaces the
 // centre value. Each sensor gets a 0.01 uF bypass capacitor (datasheet); its
 // output (0.2 V to ~1.8 V) is read at the ADC's 11 dB attenuation.
@@ -70,7 +70,7 @@ constexpr uint8_t LIMIT_Y = 33;
 // LEDC PWM (see Magnet). Electromagnet: Kyoritsu ZYE1-P25/20 (25 mm dia. x
 // 20 mm, 12 V, 0.33 A per the seller), which heats up when energised
 // continuously; see Magnet::BOOST_MS / HOLD_DUTY.
-// Datasheet (read 2026-11-13, hardware/test-log.md): L/L stop (outputs Hi-Z),
+// Datasheet (read 2026-11-13, docs/board/test-log.md): L/L stop (outputs Hi-Z),
 // H/L forward, L/H reverse, H/H brake; input high from 2.0 V, so 3.3 V drives
 // it; PWM input up to 400 kHz (Magnet uses 20 kHz); L/L for about 1 ms enters
 // standby, which a high input leaves within 30 us. As wired on the Akizuki

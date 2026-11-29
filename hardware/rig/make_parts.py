@@ -3,7 +3,7 @@
     pip install manifold3d trimesh numpy fonttools
     python hardware/rig/make_parts.py          # writes hardware/rig/stl/*.stl
 
-All sizes are in mm and come from the build plan (plans/2026-10-30_realtime-hasami-board.md): a
+All sizes are in mm and come from the build plan (docs/plans/2026-10-30_realtime-hasami-board.md): a
 square of 33.3, milky acrylic 2 on a printed grid 3 thick, the piece magnet about 7 above the
 electromagnet, the sensor at the square's centre and the LED 8 off it. Change the numbers in
 the first block and run the script again.
@@ -73,6 +73,10 @@ LABEL_DEPTH = 0.9                 # three 0.3 layers
 POCKET_D, POCKET_H = 10.3, 4.2    # two 10 x 2 magnets; 3.4 of it in the lower half, 0.8 in the upper
 SPACER_D = 9.8
 ACRYLIC_L, ACRYLIC_W = GRID_L - 2.0, GRID_W - 2.0  # 118 x 43: inside the jig's skirt with room
+# Printed sleeves to try in place of LM8UU on the board's XY stage (docs/board/roadmap.md): LM8UU size,
+# bores from snug to loose. The one that slides freely without play is used.
+BUSHING_OD, BUSHING_L = 15.0, 24.0
+BUSHING_TEST_BORES = (8.1, 8.2, 8.3, 8.4, 8.5)
 SEG = 96
 
 WALL_TOP = FLOOR_T + SLED_LEDGE + MAGNET_H + GAP   # 32: grid bottom
@@ -309,7 +313,28 @@ def spacer():
     return cyl(0, 0, 0, 2.0, SPACER_D)
 
 
+def bushing_test():
+    """Five printed sleeves the size of an LM8UU (15 across, 24 long), to try on the board's 8 mm
+    shafts in place of LM8UU ball bushings. Their bores differ (BUSHING_TEST_BORES; printed holes
+    come out a little small), and the k-th sleeve has k notches at its top edge. Printed upright,
+    so the bores are round; chamfered at both ends so the shaft starts in easily."""
+    part = None
+    for k, bore in enumerate(BUSHING_TEST_BORES, start=1):
+        x = (k - 3) * (BUSHING_OD + 5.0)
+        s = cyl(x, 0, 0, BUSHING_L, BUSHING_OD) - cyl(x, 0, -1, BUSHING_L + 1, bore)
+        for z0, z1, d0, d1 in ((-0.01, 0.8, bore + 1.6, bore), (BUSHING_L - 0.8, BUSHING_L + 0.01, bore, bore + 1.6)):
+            s -= mf.Manifold.cylinder(z1 - z0, d0 / 2, d1 / 2, SEG).translate([x, 0, z0])
+        for j in range(k):
+            a = 2 * np.pi * j / 5
+            nx, ny = x + (BUSHING_OD / 2) * np.cos(a), (BUSHING_OD / 2) * np.sin(a)
+            notch = box(-0.6, -0.6, BUSHING_L - 4, 0.6, 0.6, BUSHING_L + 1).rotate([0, 0, np.degrees(a)])
+            s -= notch.translate([nx, ny, 0])
+        part = s if part is None else part + s
+    return part
+
+
 PARTS = {
+    "bushing_test": bushing_test,
     "frame": frame,
     "grid": grid,
     "sled": sled,
