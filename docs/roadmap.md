@@ -112,11 +112,10 @@ XY ステージは「十字に重ねる形」で設計する。台の上の 2 �
 | 部品 | 商品 | 数 | 値段（検索で見た値） | メモ |
 |---|---|---|---|---|
 | A4988 5 個入り（放熱板つき） | [Youmile A4988 5 パック（B084XB43QZ）](https://www.amazon.co.jp/dp/B084XB43QZ) | 1 | 749 | 使うのは 2 個。秋月の Pololu 品（1 個 1,820 円）を 2 個買うより 2,891 円安い |
-| WS2812B テープ 1m 60LED（IP30、非防水） | [BTF-LIGHTING WS2812B 1m 60LED IP30（B08THDHNCG）](https://www.amazon.co.jp/dp/B08THDHNCG) | 2 | 1,299 | 秋月の SK6812 のテープ（1m 1,940 円）より 2 本で 1,282 円安い。WS2812B なのでファームの LED の種類はそのまま |
+| WS2812B テープ 1m 60LED（IP30、非防水） | [BTF-LIGHTING WS2812B 1m 60LED IP30（B08THDHNCG）](https://www.amazon.co.jp/dp/B08THDHNCG) | 2 | 1,299 | 秋月の SK6812 のテープ（1m 1,940 円）より 2 本で 1,282 円安い。WS2812B なのでファームの LED の種類はそのまま。買ったのは ECO 版（2026-11-29）で、テープの中の線が細く電圧が下がりやすいので、5V は各列の頭から配る |
 | GT2 ベルト 2m、プーリー 20 歯 ×2 | [LUCKYBEE GT2 プーリー 20 歯 2 個＋ベルト 2m（B0711ZHCNJ）](https://www.amazon.co.jp/dp/B0711ZHCNJ) | 1 | 不明 | プーリーは穴 5mm、ベルトは 6mm 幅。FULARR のセットは送料が高かったので替えた（2026-11-29）。アイドラーは入っていないので印刷する（下の注）。送料も見て決める |
 | 8mm のシャフト 400mm（2 本入り） | uxcell 2本 スライドレール 8mm×40cm（ベアリング鋼） | 2 | 1,800 | 買った（2026-11-29）。最初に選んだ B09J4X4H9H は在庫切れだった |
-| LM8UU 4 個入り | [uxcell LM8UU 4 個（B07J583QDG）](https://www.amazon.co.jp/dp/B07J583QDG) | 1 | 不明 | 内径 8mm、外径 15mm、長さ 24mm |
-| LM8UU 2 個入り | [uxcell LM8UU 2 個（B07J4S4QTK）](https://www.amazon.co.jp/dp/B07J4S4QTK) | 1 | 不明 | 4 個入りと合わせて、ちょうど 6 個 |
+| LM8UU 4 個入り | [uxcell LM8UU 4 個（B07J583QDG）](https://www.amazon.co.jp/dp/B07J583QDG) | 2 | 999 | 内径 8mm、外径 15mm、長さ 24mm。使うのは 6 個で、2 個は予備（2 個入りと値段がほとんど変わらなかったため。2026-11-29） |
 | CD74HC4067 のモジュール 3 個入り | [KKHMF CD74HC4067 3PCS（B082M5DVHZ）](https://www.amazon.co.jp/dp/B082M5DVHZ) | 1 | 不明 | ちょうど 3 個 |
 
 注（アイドラー）: ベルトの折り返しのアイドラーは買わず、印刷した滑車を M5 のねじに通して使う。ベルトを張るだけで力はほとんどかからないので、印刷の滑車で足りる。
