@@ -1,6 +1,6 @@
 # ソフトウェア計画: 面白い機械を目指して、ルールと読みを学習で作り直す
 
-2026-11-06（専門家レビュー2回とユーザーの判断を受けて改訂。初期配置の壁は開始の一手で崩す）/ 対象: 砦をなくすルールの追加と比較、機械の読み（`Ai::think`）を自己対戦の強化学習で学習した小さなネットに置き換えること、学習の環境（C++ コアを Python から呼ぶ）、整数だけの推論（ESP32・WASM・PC で同じ手）、現実的な人間役、面白さと攻略されにくさの測り方、対局の記録。`plans/2026-10-31_ai-time-race.md` の時間の見積もり（RaceTime）と時間の競争の読みは、学習した読みが仕上がるまで既定の読みとして残す。
+2026-11-06（専門家レビュー2回とユーザーの判断を受けて改訂。初期配置の壁は開始の一手で崩す）/ 対象: 砦をなくすルールの追加と比較、機械の読み（`Ai::think`）を自己対戦の強化学習で学習した小さなネットに置き換えること、学習の環境（C++ コアを Python から呼ぶ）、整数だけの推論（ESP32・WASM・PC で同じ手）、現実的な人間役、面白さと攻略されにくさの測り方、対局の記録。`docs/plans/2026-10-31_ai-time-race.md` の時間の見積もり（RaceTime）と時間の競争の読みは、学習した読みが仕上がるまで既定の読みとして残す。
 
 ## 1. 背景
 
@@ -388,7 +388,7 @@ plans/                        Step 0 の比較の表、学習の記録
 
 ### Step 0b: 探索による攻略役と、ルールの比較
 
-**Files**: `tools/search-exploit/*`、`tools/autoplay.mjs`（3.3 の活動の指標）、`lib/core/Ai.cpp`（前進を強制する試験用の設定: 前進の点の重みを Params で上げられるようにする）、`plans/2026-11-06_ai-selfplay-league.md`
+**Files**: `tools/search-exploit/*`、`tools/autoplay.mjs`（3.3 の活動の指標）、`lib/core/Ai.cpp`（前進を強制する試験用の設定: 前進の点の重みを Params で上げられるようにする）、`docs/plans/2026-11-06_ai-selfplay-league.md`
 
 **Do**: 3.11 の探索による攻略役を作る。各ルール（R0、RE、RE＋RW）で、(a) 砦の確認: 取られない形や手順が残るかを探索で探す（少なくとも一段目の左端から6枚、二段目の壁、盤の中ほどの壁、一段目と二段目の往復を確かめる）、(b) 前進を強制した今の読みに対する攻略役の取れる枚数、(c) B1 との対局の活動の指標、局の長さ、引き分けの割合、を表にして計画に書く。砦が残れば RU を加えて同じ表を作る。
 
@@ -418,7 +418,7 @@ plans/                        Step 0 の比較の表、学習の記録
 
 ### Step 3: 評価の道具と対局の記録
 
-**Files**: `python/train/evaluate.py`、`python/train/opponents.py`、`tools/serve.mjs`、`web/app.js`、`python/tests/test_evaluate.py`、`plans/2026-11-06_ai-selfplay-league.md`
+**Files**: `python/train/evaluate.py`、`python/train/opponents.py`、`tools/serve.mjs`、`web/app.js`、`python/tests/test_evaluate.py`、`docs/plans/2026-11-06_ai-selfplay-league.md`
 
 **Do**: 3.11 の学習に使わない相手と固定の基準の人間役 B1、探索・学習の攻略役の呼び出し、3.3 の指標、対の比較。3.12 の対局の記録。今の読みと模倣したネットの成績を記録し、3.3 の制約の目標と 3.15 の上限を決めて計画に書く。
 
@@ -428,7 +428,7 @@ plans/                        Step 0 の比較の表、学習の記録
 
 ### Step 4: PPO と固定の相手（デスクトップで学習）
 
-**Files**: `python/train/model.py`、`python/train/ppo.py`、`python/train/run.py`、`python/train/configs/*`、`scripts/train-desktop.sh`、`python/README.md`、`python/tests/test_train.py`、`plans/2026-11-06_ai-selfplay-league.md`
+**Files**: `python/train/model.py`、`python/train/ppo.py`、`python/train/run.py`、`python/train/configs/*`、`scripts/train-desktop.sh`、`python/README.md`、`python/tests/test_train.py`、`docs/plans/2026-11-06_ai-selfplay-league.md`
 
 **Do**: 3.9 の 1〜2 を、固定の相手で学習する。Step 0 で残ったルールが複数なら、ルールを入力に入れた短い学習で比べ、ユーザーと最終のルールを決める。RaceTime の入力の有無を比べる。デスクトップで回すスクリプトと手順書、実行ごとの予算と止める条件。
 
@@ -438,7 +438,7 @@ plans/                        Step 0 の比較の表、学習の記録
 
 ### Step 5: 人間の主役と攻略役（小さなリーグ）
 
-**Files**: `python/train/league.py`、`python/train/run.py`、`python/tests/test_train.py`、`plans/2026-11-06_ai-selfplay-league.md`
+**Files**: `python/train/league.py`、`python/train/run.py`、`python/tests/test_train.py`、`docs/plans/2026-11-06_ai-selfplay-league.md`
 
 **Do**: 3.9 の 3〜5。対局記録が 50 局以上集まっていれば、B2・B3 を作る。
 
@@ -448,7 +448,7 @@ plans/                        Step 0 の比較の表、学習の記録
 
 ### Step 6: 強さの段階と試遊
 
-**Files**: `lib/core/Ai.cpp`、`lib/core/Params.h`、`web/*`、`test/test_sim/test_main.cpp`、`plans/2026-11-06_ai-selfplay-league.md`
+**Files**: `lib/core/Ai.cpp`、`lib/core/Params.h`、`web/*`、`test/test_sim/test_main.cpp`、`docs/plans/2026-11-06_ai-selfplay-league.md`
 
 **Do**: 3.13 の強さの段階を調整する。3.14 の診断を記録する。罠 A〜D の再現テストを、決めたルールの下での局面に見直す。公開ページで伏せた A/B の試遊ができるようにする。
 

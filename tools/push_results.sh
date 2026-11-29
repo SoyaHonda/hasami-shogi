@@ -7,7 +7,7 @@
 # checkpoint.pt or pool/, which are only for resuming) and pushes them to the branch
 # results/<host name> (results/aiexp-03 and so on), so the two VMs never collide and main is left
 # alone. The commit message carries [skip ci]. The push needs the remote set once with the shared
-# token (docs/training-manual.md, Git):
+# token (docs/ai/training-manual.md, Git):
 #   git remote set-url origin https://token:<TOKEN>@github.com/SoyaHonda/hasami-shogi.git
 set -euo pipefail
 

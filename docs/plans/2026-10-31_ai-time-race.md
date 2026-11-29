@@ -1,6 +1,6 @@
 # ソフトウェア計画: 人間側のルールの釣り合いと、機械の読みの作り直し
 
-2026-10-31（専門家レビュー3回を受けて 2026-11-02 に改訂）/ 対象: 人間の操作に関するルール（持ち上げは1枚、置く間隔、持ち上げの上限）、実機で盤とゲームの認識がずれたときの一時停止、`lib/core` の機械の読み（`Ai`）、読みを測る人間役ボットと自動対戦。`plans/2026-10-30_core-wasm-firmware.md` の3章のルールと「機械の読み」、5.3、5.5、5.8 のうち該当する記述はこの計画で置き換える。運び出し、LED の色規則、ファームの構成は変えない（ファームは一時停止の扱いだけ足す）。
+2026-10-31（専門家レビュー3回を受けて 2026-11-02 に改訂）/ 対象: 人間の操作に関するルール（持ち上げは1枚、置く間隔、持ち上げの上限）、実機で盤とゲームの認識がずれたときの一時停止、`lib/core` の機械の読み（`Ai`）、読みを測る人間役ボットと自動対戦。`docs/plans/2026-10-30_core-wasm-firmware.md` の3章のルールと「機械の読み」、5.3、5.5、5.8 のうち該当する記述はこの計画で置き換える。運び出し、LED の色規則、ファームの構成は変えない（ファームは一時停止の扱いだけ足す）。
 
 ## 1. 背景
 
@@ -44,7 +44,7 @@ Game に `pauseForMismatch(cells[], count, now)` と `resumeFromMismatch(now)` �
 
 Removing から一時停止したときは、運び出しのジョブは引いている途中の1マスを引き終えて止まり、電磁石はそのままにして（運んでいる駒を離さない）、再開したら続ける。
 
-ファーム（`src/main.cpp`）は、BoardWatcher の処理のあと、センサの盤と `expected`（持ち上げ中の駒を除いた Game の盤）を比べる。比較から外すマスは、`machineCells`、通電中のヘッドから0.75マス以内（`HallScanner::setHold` と同じ範囲）、保留先のマス（実機では駒がすでにある）、持ち上げ中の駒の元のマス（空きのはず）。食い違いが 300ms 続いたら `pauseForMismatch`、一致が 300ms 続いたら `resumeFromMismatch`。一時停止中は LED で、駒があるべきマスを白、あってはいけないマスを赤で点滅させる（LedPlan に `mismatch` の色を足す）。持ち上げ中の駒の元のマスは、ふだんどおり行き先の青を表示する。BoardWatcher の `liftReported_`・`placeReported_` は、一時停止から再開するときに盤の状態から作り直す（`BoardWatcher::resync(sensed, expected)` を足す）。駒を滑らせたときに通り道のマスで一瞬だけ検出される分を 300ms の待ちで吸収できるかは、実機で確かめる項目として `hardware/test-log.md` に足す。シミュレータでは食い違いが起きない（反則の操作は受け付けないだけ）ので、この仕組みは使わない。
+ファーム（`src/main.cpp`）は、BoardWatcher の処理のあと、センサの盤と `expected`（持ち上げ中の駒を除いた Game の盤）を比べる。比較から外すマスは、`machineCells`、通電中のヘッドから0.75マス以内（`HallScanner::setHold` と同じ範囲）、保留先のマス（実機では駒がすでにある）、持ち上げ中の駒の元のマス（空きのはず）。食い違いが 300ms 続いたら `pauseForMismatch`、一致が 300ms 続いたら `resumeFromMismatch`。一時停止中は LED で、駒があるべきマスを白、あってはいけないマスを赤で点滅させる（LedPlan に `mismatch` の色を足す）。持ち上げ中の駒の元のマスは、ふだんどおり行き先の青を表示する。BoardWatcher の `liftReported_`・`placeReported_` は、一時停止から再開するときに盤の状態から作り直す（`BoardWatcher::resync(sensed, expected)` を足す）。駒を滑らせたときに通り道のマスで一瞬だけ検出される分を 300ms の待ちで吸収できるかは、実機で確かめる項目として `docs/board/test-log.md` に足す。シミュレータでは食い違いが起きない（反則の操作は受け付けないだけ）ので、この仕組みは使わない。
 
 ### 3.3 人間の時間のパラメータ
 
@@ -211,7 +211,7 @@ lib/core/Types.h                 Winner::Draw
 lib/core/Rules.h                 maxHeld、humanIntervalMs、maxHoldMs、timeLimitMs
 lib/core/Game.h/.cpp             持ち上げ1枚、保留の置き、持ち上げ上限、機械が入れないマス、時間切れの勝敗、盤の食い違いの一時停止、lastPlaceAt と持ち上げ時刻の保持
 lib/core/MachineController.*     機械が入れないマスを運び出しの経路で避ける、一時停止からの再開時の読みの前倒し、Removing 中の一時停止
-hardware/test-log.md             駒を滑らせたときの検出と 300ms の待ちの確認項目
+docs/board/test-log.md             駒を滑らせたときの検出と 300ms の待ちの確認項目
 lib/core/Ai.h                    PieceView に liftedAt、Snapshot に lastPlaceAt と保留の情報、AiDebug
 lib/core/AiCase.h/.cpp           正解表の形式に gap と持ち上げの経過時間を足す
 lib/core/Params.h                humanMoveMs、humanLiftMs、humanPlaceMs、humanReactMs
@@ -243,10 +243,10 @@ test/test_ai/、test/test_sim/    罠の局面と再現テスト、ボットの�
 
 ### Step 1: 人間の操作のルール（持ち上げ1枚、置く間隔と保留、持ち上げ上限、機械が入れないマス、時間切れの勝敗）
 
-**Files**: `lib/core/Types.h`、`lib/core/Rules.h`、`lib/core/Game.h`、`lib/core/Game.cpp`、`lib/core/MachineController.cpp`、`lib/core/Ai.cpp`（行き先から機械が入れないマスを除くだけ）、`lib/core/HumanBot.cpp`、`lib/core/SimDriver.cpp`、`src/main.cpp`（`onHumanPlace` に `placedAt` を渡すだけ）、`test/test_game/test_main.cpp`、`test/test_machine/test_main.cpp`、`test/test_sim/test_main.cpp`、`wasm/bindings.cpp`、`web/app.js`、`web/index.html`、`tools/autoplay.mjs`、`plans/2026-10-30_core-wasm-firmware.md`
+**Files**: `lib/core/Types.h`、`lib/core/Rules.h`、`lib/core/Game.h`、`lib/core/Game.cpp`、`lib/core/MachineController.cpp`、`lib/core/Ai.cpp`（行き先から機械が入れないマスを除くだけ）、`lib/core/HumanBot.cpp`、`lib/core/SimDriver.cpp`、`src/main.cpp`（`onHumanPlace` に `placedAt` を渡すだけ）、`test/test_game/test_main.cpp`、`test/test_machine/test_main.cpp`、`test/test_sim/test_main.cpp`、`wasm/bindings.cpp`、`web/app.js`、`web/index.html`、`tools/autoplay.mjs`、`docs/plans/2026-10-30_core-wasm-firmware.md`
 
 **Do**:
-先にテストを書く。3.1 を Game に実装する（`maxHeld`、`humanIntervalMs` と `PlaceResult::Pending`、保留の成立と破棄、`maxHoldMs` の時間切れ、`placedAt`、持ち上げ中の元のマスと保留先を機械が入れないマスにすること、`timeLimitMs` と `Winner::Draw`）。MachineController の運び出しの経路と、今の Ai の行き先でも、機械が入れないマスを避ける。SimDriver と autoplay の10分打ち切りは、Game の時間切れの勝敗に置き換える（autoplay の表の引き分けは、取った枚数が同じ時間切れ）。今の HumanBot（Random）を新しいルールで動くように直す（1枚だけ持つ、Pending を受けたら待つ）。bindings で新しい Rules と Pending を通す。画面は、Pending のとき駒を保留先に半透明で表示し、ドラッグ中に持ち上げ上限を過ぎて駒が戻ったらドラッグを終える。設定に「置く間隔」（0〜2秒）と「持ち上げの上限」（0.5〜5秒）を足す。`plans/2026-10-30_core-wasm-firmware.md` の3章のルールの「持ち上げ中は最大2枚」を、この計画の 3.1 を指す記述に置き換える。
+先にテストを書く。3.1 を Game に実装する（`maxHeld`、`humanIntervalMs` と `PlaceResult::Pending`、保留の成立と破棄、`maxHoldMs` の時間切れ、`placedAt`、持ち上げ中の元のマスと保留先を機械が入れないマスにすること、`timeLimitMs` と `Winner::Draw`）。MachineController の運び出しの経路と、今の Ai の行き先でも、機械が入れないマスを避ける。SimDriver と autoplay の10分打ち切りは、Game の時間切れの勝敗に置き換える（autoplay の表の引き分けは、取った枚数が同じ時間切れ）。今の HumanBot（Random）を新しいルールで動くように直す（1枚だけ持つ、Pending を受けたら待つ）。bindings で新しい Rules と Pending を通す。画面は、Pending のとき駒を保留先に半透明で表示し、ドラッグ中に持ち上げ上限を過ぎて駒が戻ったらドラッグを終える。設定に「置く間隔」（0〜2秒）と「持ち上げの上限」（0.5〜5秒）を足す。`docs/plans/2026-10-30_core-wasm-firmware.md` の3章のルールの「持ち上げ中は最大2枚」を、この計画の 3.1 を指す記述に置き換える。
 
 **Test**: 2枚目の持ち上げは TooMany。置きから999msの置きは Pending で、1000ms の `tick` で成立しクールダウンとはさみ判定が付く。保留が成立したときのはさみ判定で、機械が引いている途中の駒は取られない。保留中に保留先が埋まれば破棄と反則。保留中に元のマスへ置けば取り消し。取り消しは間隔の起点にならない。保留が破棄されたとき1秒を過ぎていればその場で時間切れ。持ち上げ999msでは持ち上げたまま、1000ms で元のマスに戻りクールダウンと反則。`placedAt` が `now` より前なら、間隔と上限は `placedAt` で判定される。持ち上げ中の元のマスと保留先には `machineCanEnter` が false、運び出しの経路もそこを通らない。10分で取った枚数の多いほうが勝ち、同じなら引き分け。Paused・Removing 中は持ち上げと間隔の時計が止まる。ボット対機械の100局（既存のテスト）が新しいルールで最後まで進む。
 
@@ -254,10 +254,10 @@ test/test_ai/、test/test_sim/    罠の局面と再現テスト、ボットの�
 
 ### Step 2: 盤の食い違いによる一時停止（実機）
 
-**Files**: `lib/core/Game.h`、`lib/core/Game.cpp`、`lib/core/MachineController.h`、`lib/core/MachineController.cpp`、`lib/core/LedPlan.h`、`lib/core/LedPlan.cpp`、`lib/hwpure/BoardWatcher.h`、`lib/hwpure/BoardWatcher.cpp`、`src/main.cpp`、`hardware/test-log.md`、`test/test_game/test_main.cpp`、`test/test_hwpure/test_main.cpp`、`test/test_machine/test_main.cpp`
+**Files**: `lib/core/Game.h`、`lib/core/Game.cpp`、`lib/core/MachineController.h`、`lib/core/MachineController.cpp`、`lib/core/LedPlan.h`、`lib/core/LedPlan.cpp`、`lib/hwpure/BoardWatcher.h`、`lib/hwpure/BoardWatcher.cpp`、`src/main.cpp`、`docs/board/test-log.md`、`test/test_game/test_main.cpp`、`test/test_hwpure/test_main.cpp`、`test/test_machine/test_main.cpp`
 
 **Do**:
-先にテストを書く。3.2 の `pauseForMismatch`（食い違ったマスの人間の駒にクールダウン）・`resumeFromMismatch`・`mismatch()`、再開時の Countdown 中に機械が読み終える扱い、Removing 中の一時停止でジョブを1マス引き終えて電磁石を保つ扱い、LedPlan の mismatch の色（あるべきマスは白、あってはいけないマスは赤の点滅）、`BoardWatcher::resync` を実装する。`src/main.cpp` に食い違いの検出（比較から外すマスは 3.2 のとおり、300ms）と一時停止・再開を足す。`hardware/test-log.md` に駒を滑らせたときの確認項目を足す。
+先にテストを書く。3.2 の `pauseForMismatch`（食い違ったマスの人間の駒にクールダウン）・`resumeFromMismatch`・`mismatch()`、再開時の Countdown 中に機械が読み終える扱い、Removing 中の一時停止でジョブを1マス引き終えて電磁石を保つ扱い、LedPlan の mismatch の色（あるべきマスは白、あってはいけないマスは赤の点滅）、`BoardWatcher::resync` を実装する。`src/main.cpp` に食い違いの検出（比較から外すマスは 3.2 のとおり、300ms）と一時停止・再開を足す。`docs/board/test-log.md` に駒を滑らせたときの確認項目を足す。
 
 **Test**: Play と Removing から一時停止して元のフェーズへ戻る（Play へは Countdown を挟む）、食い違ったマスの人間の駒にクールダウンが付く、mismatch 中は `togglePause` で再開しない、再開の Countdown が終わった瞬間に機械のジョブが始められる（読みが済んでいる）、Removing 中の一時停止で運び出しが1マス引き終えて止まり再開で続く、LED の mismatch の色、resync 後に Lift・Place が再び報告される。
 
@@ -276,7 +276,7 @@ test/test_ai/、test/test_sim/    罠の局面と再現テスト、ボットの�
 
 ### Step 4: 人間役ボット（Trap、Race、Race3）と自動対戦の拡張、作り直し前の成績の記録
 
-**Files**: `lib/core/HumanBot.h`、`lib/core/HumanBot.cpp`、`lib/core/Ai.h`、`lib/core/Ai.cpp`（`AiDebug` の出力だけ）、`wasm/bindings.cpp`、`tools/autoplay.mjs`、`tools/baseline/*.json`、`test/test_sim/test_main.cpp`、`plans/2026-10-31_ai-time-race.md`
+**Files**: `lib/core/HumanBot.h`、`lib/core/HumanBot.cpp`、`lib/core/Ai.h`、`lib/core/Ai.cpp`（`AiDebug` の出力だけ）、`wasm/bindings.cpp`、`tools/autoplay.mjs`、`tools/baseline/*.json`、`test/test_sim/test_main.cpp`、`docs/plans/2026-10-31_ai-time-race.md`
 
 **Do**:
 先にテストを書く。3.12 の style と手の時間のばらつきを実装し、bindings で通す。`think` に列ごとの risk を返す任意の `AiDebug*` を足す（今の読みでは今の危険度を入れる）。autoplay に `--bot`、3.13 の指標、`--baseline-out <file>`（種ごとの指標を JSON に書く）と `--baseline <file>`（種ごとに対で比べ、ウィルコクソン検定の p 値とブートストラップの信頼区間を出す）を足す。今の読みで、つよい・ふつう × Random・Trap・Race・Race3 を種1〜500で回して `tools/baseline/` に記録し、要約の表をこの計画の 3.13 の下に「作り直し前の成績」として書き足す。
@@ -287,7 +287,7 @@ test/test_ai/、test/test_sim/    罠の局面と再現テスト、ボットの�
 
 ### Step 5: Ai を時間の競争で書き換え、罠のテスト、正解表の作り直し
 
-**Files**: `lib/core/Ai.cpp`、`test/test_ai/test_main.cpp`、`test/test_sim/test_main.cpp`、`test/golden/gen_cases.cpp`、`test/golden/ai_cases.txt`、`plans/2026-10-31_ai-time-race.md`
+**Files**: `lib/core/Ai.cpp`、`test/test_ai/test_main.cpp`、`test/test_sim/test_main.cpp`、`test/golden/gen_cases.cpp`、`test/golden/ai_cases.txt`、`docs/plans/2026-10-31_ai-time-race.md`
 
 **Do**:
 先に罠 A〜D とその鏡像・平行移動を SimDriver で時間どおりに再現するテストを書き、今の読みで失敗することを確かめる。`think` を 3.9〜3.11 で書き換える（`AiDebug` に列ごとの risk を出す）。`gen_cases.cpp` は `think` と同じ候補の点数を全部出し、最高点と次点の差が0.1以上の局面だけを選ぶ。先頭にビルドのしかた（`g++ -std=gnu++17 -ffp-contract=off -O2 -Ilib/core test/golden/gen_cases.cpp lib/core/*.cpp -o <出力先>`）を書く。表を作り直す。test_ai の古い点数式を前提にしたテストは、同じ意図を新しい式で確かめるように直す。`think` の平均と最悪局面の時間を test_ai で測る。autoplay で 3.13 の条件を確かめ、満たさなければ 3.13 の調整項目を調整し、結果を計画に書き足す。
@@ -298,10 +298,10 @@ test/test_ai/、test/test_sim/    罠の局面と再現テスト、ボットの�
 
 ### Step 6: 画面の設定と計画の書き換え
 
-**Files**: `web/index.html`、`web/app.js`、`plans/2026-10-30_core-wasm-firmware.md`
+**Files**: `web/index.html`、`web/app.js`、`docs/plans/2026-10-30_core-wasm-firmware.md`
 
 **Do**:
-設定に「人間の1手の時間」（0.2〜1.0秒、`humanMoveMs`）を足す。強さの説明文を 3.11 に合わせて書き直す。遊び方に、持ち上げは1枚、置く間隔、持ち上げの上限を書く。`plans/2026-10-30_core-wasm-firmware.md` の3章「機械の読み」と5.3、5.5、5.8 を、この計画を指す短い記述に置き換える。
+設定に「人間の1手の時間」（0.2〜1.0秒、`humanMoveMs`）を足す。強さの説明文を 3.11 に合わせて書き直す。遊び方に、持ち上げは1枚、置く間隔、持ち上げの上限を書く。`docs/plans/2026-10-30_core-wasm-firmware.md` の3章「機械の読み」と5.3、5.5、5.8 を、この計画を指す短い記述に置き換える。
 
 **Test**: 自動テストは足さない。`npm test` の既存テストが通ること。
 

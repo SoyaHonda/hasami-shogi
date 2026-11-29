@@ -36,7 +36,7 @@
 //
 // cal, home, mv, pull and golden are refused while a game is in progress.
 //
-// Results go into hardware/test-log.md.
+// Results go into docs/board/test-log.md.
 #include <Arduino.h>
 #include <math.h>
 #include <stdio.h>

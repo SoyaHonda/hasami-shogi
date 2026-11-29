@@ -24,7 +24,7 @@ class Magnet {
   static constexpr uint8_t PWM_BITS = 8;
   static constexpr uint32_t MAX_DUTY = (1u << PWM_BITS) - 1;
   // Duty values (8-bit) and boost time. PROVISIONAL: tune on the one-square
-  // prototype (hardware/test-log.md).
+  // prototype (docs/board/test-log.md).
   static constexpr uint32_t PULL_DUTY = 255;
   static constexpr uint32_t BOOST_MS = 300;
   static constexpr uint32_t HOLD_DUTY = 255;  // 255: no reduction until measured

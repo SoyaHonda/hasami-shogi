@@ -3,7 +3,7 @@
     pip install manifold3d trimesh numpy fonttools
     python hardware/rig/make_parts.py          # writes hardware/rig/stl/*.stl
 
-All sizes are in mm and come from the build plan (plans/2026-10-30_realtime-hasami-board.md): a
+All sizes are in mm and come from the build plan (docs/plans/2026-10-30_realtime-hasami-board.md): a
 square of 33.3, milky acrylic 2 on a printed grid 3 thick, the piece magnet about 7 above the
 electromagnet, the sensor at the square's centre and the LED 8 off it. Change the numbers in
 the first block and run the script again.
@@ -73,7 +73,7 @@ LABEL_DEPTH = 0.9                 # three 0.3 layers
 POCKET_D, POCKET_H = 10.3, 4.2    # two 10 x 2 magnets; 3.4 of it in the lower half, 0.8 in the upper
 SPACER_D = 9.8
 ACRYLIC_L, ACRYLIC_W = GRID_L - 2.0, GRID_W - 2.0  # 118 x 43: inside the jig's skirt with room
-# Printed sleeves to try in place of LM8UU on the board's XY stage (docs/roadmap.md): LM8UU size,
+# Printed sleeves to try in place of LM8UU on the board's XY stage (docs/board/roadmap.md): LM8UU size,
 # bores from snug to loose. The one that slides freely without play is used.
 BUSHING_OD, BUSHING_L = 15.0, 24.0
 BUSHING_TEST_BORES = (8.1, 8.2, 8.3, 8.4, 8.5)
