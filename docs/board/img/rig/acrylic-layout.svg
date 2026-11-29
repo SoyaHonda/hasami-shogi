@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 782" width="880" height="782" font-family="'Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans JP',sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f7b74"/></marker></defs>
+<rect width="880" height="782" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="17" text-anchor="start" font-weight="bold" fill="#1b231f">乳白アクリル板（300×450mm）から 2 枚を切る（上から見た図。赤い線がレーザーで切る線）</text>
+<text x="24.0" y="58.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5a6760">acrylic.svg（または acrylic.dxf）を読み込むと、この並びになる。縮尺は正確</text>
+<rect x="100.0" y="112.0" width="420.0" height="630.0" fill="#e8eef3" stroke="#8fa6b6" stroke-width="1.5"/>
+<rect x="107.0" y="119.0" width="354.2" height="448.0" fill="#f7f7f2" stroke="#c0392b" stroke-width="2"/>
+<rect x="121.0" y="133.0" width="326.3" height="46.6" fill="#d9cbb3" fill-opacity="0.35"/>
+<rect x="121.0" y="506.0" width="326.3" height="46.6" fill="#d9cbb3" fill-opacity="0.35"/>
+<path d="M121.0 133.0 V552.6" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M167.6 133.0 V552.6" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M214.2 133.0 V552.6" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M260.9 133.0 V552.6" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M307.5 133.0 V552.6" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M354.1 133.0 V552.6" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M400.7 133.0 V552.6" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M447.3 133.0 V552.6" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M121.0 133.0 H447.3" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M121.0 179.6 H447.3" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M121.0 226.2 H447.3" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M121.0 272.9 H447.3" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M121.0 319.5 H447.3" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M121.0 366.1 H447.3" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M121.0 412.7 H447.3" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M121.0 459.3 H447.3" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M121.0 506.0 H447.3" stroke="#c9cfc9" stroke-width="1"/>
+<path d="M121.0 552.6 H447.3" stroke="#c9cfc9" stroke-width="1"/>
+<text x="284.1" y="161.3" font-size="12" text-anchor="middle" font-weight="normal" fill="#5a6760">取った駒の置き場（1 行）</text>
+<text x="284.1" y="534.3" font-size="12" text-anchor="middle" font-weight="normal" fill="#5a6760">取った駒の置き場（1 行）</text>
+<text x="284.1" y="327.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#1b231f">① 本番の盤面</text>
+<text x="284.1" y="349.0" font-size="15" text-anchor="middle" font-weight="bold" fill="#c0392b">253×320mm</text>
+<text x="284.1" y="371.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1b231f">7 列×9 行のマス（盤 7×7 と置き場）</text>
+<text x="284.1" y="389.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#1b231f">＋まわりに枠で押さえる縁 10mm</text>
+<rect x="107.0" y="574.0" width="165.2" height="60.2" fill="#f7f7f2" stroke="#c0392b" stroke-width="2"/>
+<text x="189.6" y="600.1" font-size="14" text-anchor="middle" font-weight="bold" fill="#1b231f">② 試作の板</text>
+<text x="189.6" y="620.1" font-size="13" text-anchor="middle" font-weight="bold" fill="#c0392b">118×43mm</text>
+<text x="490.6" y="336.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#5a6760">切れ端</text>
+<text x="490.6" y="351.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#5a6760">幅約</text>
+<text x="490.6" y="366.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#5a6760">42mm</text>
+<text x="396.1" y="607.4" font-size="12" text-anchor="middle" font-weight="normal" fill="#5a6760">切れ端（約 177×48mm）</text>
+<text x="310.0" y="693.1" font-size="12" text-anchor="middle" font-weight="normal" fill="#5a6760">切れ端（幅約 77mm）</text>
+<path d="M100.0 98.0 L520.0 98.0" stroke="#6f7b74" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="310.0" y="92.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5a6760">300mm</text>
+<path d="M84.0 112.0 L84.0 742.0" stroke="#6f7b74" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="78.0" y="431.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5a6760">450mm</text>
+<text x="111.0" y="135.0" font-size="11" text-anchor="start" font-weight="normal" fill="#5a6760">板の角から 5mm</text>
+<text x="111.0" y="570.0" font-size="10" text-anchor="start" font-weight="normal" fill="#5a6760">5mm あける</text>
+<text x="556.0" y="140.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1b231f">切るときの注意</text>
+<text x="556.0" y="162.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">・保護フィルムは両面とも付けたまま切る</text>
+<text x="556.0" y="184.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">・ソフトの画面で、2 つの長方形が</text>
+<text x="556.0" y="206.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">　板の内側に収まっているか確かめる</text>
+<text x="556.0" y="228.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">・大きさが違うときは、単位を mm にして</text>
+<text x="556.0" y="250.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">　読み込み直す</text>
+<text x="556.0" y="272.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">・切り終わったら煙が抜けてから取り出す</text>
+<text x="556.0" y="294.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">・①は段ボールか紙袋に入れて持ち帰り、</text>
+<text x="556.0" y="316.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">　②の設計が終わるまでしまっておく</text>
+<text x="556.0" y="338.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">・②は C5 で格子板に重ねる</text>
+<text x="556.0" y="360.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">・切れ端は捨てずに持ち帰る</text>
+<text x="556.0" y="382.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">　（②を切り直すときに使える）</text>
+</svg>
