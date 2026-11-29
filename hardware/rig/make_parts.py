@@ -73,6 +73,13 @@ LABEL_DEPTH = 0.9                 # three 0.3 layers
 POCKET_D, POCKET_H = 10.3, 4.2    # two 10 x 2 magnets; 3.4 of it in the lower half, 0.8 in the upper
 SPACER_D = 9.8
 ACRYLIC_L, ACRYLIC_W = GRID_L - 2.0, GRID_W - 2.0  # 118 x 43: inside the jig's skirt with room
+# The production board's milky acrylic, cut on the same lab day (docs/board/roadmap.md): 7 columns by
+# 9 rows of squares (the board and a reserve row for captured pieces at each end) plus a margin
+# all round for the frame to hold it. The board is designed round this sheet.
+BOARD_MARGIN = 10.0
+BOARD_ACRYLIC_L = round(7 * SQUARE + 2 * BOARD_MARGIN)   # 253 across the columns
+BOARD_ACRYLIC_W = round(9 * SQUARE + 2 * BOARD_MARGIN)   # 320 along the rows
+SHEET_GAP = 5.0  # between the outlines and from the drawing's edge
 # Printed sleeves to try in place of LM8UU on the board's XY stage (docs/board/roadmap.md): LM8UU size,
 # bores from snug to loose. The one that slides freely without play is used.
 BUSHING_OD, BUSHING_L = 15.0, 24.0
@@ -352,24 +359,36 @@ UPSIDE_DOWN = {"jig", "piece_body_fu", "piece_body_to"}
 
 
 def write_acrylic(out):
-    """Outline of the milky acrylic sheet for a laser cutter: SVG (mm) and DXF (R12, mm)."""
-    L, W = ACRYLIC_L, ACRYLIC_W
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{L + 10:g}mm" height="{W + 10:g}mm" '
-           f'viewBox="0 0 {L + 10:g} {W + 10:g}">\n'
-           f'  <!-- milky acrylic 2 mm, {L:g} x {W:g} mm: cut along the red line -->\n'
-           f'  <rect x="5" y="5" width="{L:g}" height="{W:g}" fill="none" stroke="#ff0000" stroke-width="0.1"/>\n'
-           f'</svg>\n')
+    """Outlines to cut from the milky acrylic sheet on a laser cutter, SVG (mm) and DXF (R12, mm):
+    the production board (BOARD_ACRYLIC_L x BOARD_ACRYLIC_W) and, below it, the prototype's piece
+    (ACRYLIC_L x ACRYLIC_W). Laid out to fit the 300 x 450 sheet bought (2026-11-29)."""
+    g = SHEET_GAP
+    rects = [(g, g, BOARD_ACRYLIC_L, BOARD_ACRYLIC_W),
+             (g, 2 * g + BOARD_ACRYLIC_W, ACRYLIC_L, ACRYLIC_W)]
+    width = max(x + w for x, y, w, h in rects) + g
+    height = max(y + h for x, y, w, h in rects) + g
+    assert width <= 300 and height <= 450, (width, height)
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:g}mm" height="{height:g}mm" '
+           f'viewBox="0 0 {width:g} {height:g}">',
+           f'  <!-- milky acrylic 2 mm: cut along the red lines. Board {BOARD_ACRYLIC_L:g} x {BOARD_ACRYLIC_W:g} mm, '
+           f'prototype {ACRYLIC_L:g} x {ACRYLIC_W:g} mm -->']
+    for x, y, w, h in rects:
+        svg.append(f'  <rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" fill="none" stroke="#ff0000" stroke-width="0.1"/>')
+    svg.append('</svg>')
     with open(os.path.join(out, "acrylic.svg"), "w") as f:
-        f.write(svg)
-    pts = [(0, 0), (L, 0), (L, W), (0, W)]
+        f.write("\n".join(svg) + "\n")
     lines = ["0", "SECTION", "2", "ENTITIES"]
-    for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
-        lines += ["0", "LINE", "8", "CUT", "10", f"{x1:g}", "20", f"{y1:g}", "30", "0",
-                  "11", f"{x2:g}", "21", f"{y2:g}", "31", "0"]
+    for x, y, w, h in rects:
+        y = height - y - h  # DXF's y points up
+        pts = [(x, y), (x + w, y), (x + w, y + h), (x, y + h)]
+        for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]):
+            lines += ["0", "LINE", "8", "CUT", "10", f"{x1:g}", "20", f"{y1:g}", "30", "0",
+                      "11", f"{x2:g}", "21", f"{y2:g}", "31", "0"]
     lines += ["0", "ENDSEC", "0", "EOF"]
     with open(os.path.join(out, "acrylic.dxf"), "w") as f:
         f.write("\n".join(lines) + "\n")
-    print(f"acrylic     {L:6.1f} x {W:6.1f} mm (laser outline) -> {os.path.relpath(out)}/acrylic.svg, acrylic.dxf")
+    print(f"acrylic     board {BOARD_ACRYLIC_L:g} x {BOARD_ACRYLIC_W:g} mm + prototype {ACRYLIC_L:g} x {ACRYLIC_W:g} mm "
+          f"on {width:g} x {height:g} -> {os.path.relpath(out)}/acrylic.svg, acrylic.dxf")
 
 
 def to_trimesh(m):
