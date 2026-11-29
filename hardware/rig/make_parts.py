@@ -361,13 +361,13 @@ UPSIDE_DOWN = {"jig", "piece_body_fu", "piece_body_to"}
 def write_acrylic(out):
     """Outlines to cut from the milky acrylic sheet on a laser cutter, SVG (mm) and DXF (R12, mm):
     the production board (BOARD_ACRYLIC_L x BOARD_ACRYLIC_W) and, below it, the prototype's piece
-    (ACRYLIC_L x ACRYLIC_W). Laid out to fit a 300 x 400 sheet."""
+    (ACRYLIC_L x ACRYLIC_W). Laid out to fit the 300 x 450 sheet bought (2026-11-29)."""
     g = SHEET_GAP
     rects = [(g, g, BOARD_ACRYLIC_L, BOARD_ACRYLIC_W),
              (g, 2 * g + BOARD_ACRYLIC_W, ACRYLIC_L, ACRYLIC_W)]
     width = max(x + w for x, y, w, h in rects) + g
     height = max(y + h for x, y, w, h in rects) + g
-    assert width <= 300 and height <= 400, (width, height)
+    assert width <= 300 and height <= 450, (width, height)
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:g}mm" height="{height:g}mm" '
            f'viewBox="0 0 {width:g} {height:g}">',
            f'  <!-- milky acrylic 2 mm: cut along the red lines. Board {BOARD_ACRYLIC_L:g} x {BOARD_ACRYLIC_W:g} mm, '
