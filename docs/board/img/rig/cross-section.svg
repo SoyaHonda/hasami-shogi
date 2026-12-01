@@ -20,8 +20,6 @@
 <rect x="305.0" y="260.0" width="61.2" height="18.0" fill="#f1f4f1" stroke="#4a524d" stroke-width="1" />
 <rect x="417.8" y="260.0" width="10.8" height="18.0" fill="#f1f4f1" stroke="#4a524d" stroke-width="1" />
 <rect x="451.4" y="260.0" width="123.6" height="18.0" fill="#f1f4f1" stroke="#4a524d" stroke-width="1" stroke-dasharray="4 3"/>
-<rect x="368.0" y="269.6" width="48.0" height="7.2" fill="#2f6db3" stroke="#4a524d" stroke-width="1" />
-<rect x="377.0" y="260.0" width="30.0" height="9.6" fill="#fbfbf5" stroke="#4a524d" stroke-width="1" />
 <rect x="430.4" y="260.0" width="19.2" height="9.0" fill="#262a2d" stroke="#4a524d" stroke-width="1" />
 <rect x="429.2" y="269.0" width="21.6" height="9.0" fill="#f2d16b" stroke="#b89a3c" stroke-width="1" />
 <path d="M449.6 264.8 L560.0 264.8" stroke="#d4a017" stroke-width="2"/>
@@ -38,11 +36,11 @@
 <path d="M496.0 208.0 L700.0 130.0" stroke="#7a857e" stroke-width="1" fill="none"/>
 <circle cx="496.0" cy="208.0" r="2.5" fill="#7a857e"/>
 <text x="706.0" y="135.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">駒の本体（機械の駒の例）</text>
-<text x="706.0" y="152.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5a6760">上半分。台座と同じ外形、厚さ 3.75、PLA</text>
+<text x="706.0" y="152.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5a6760">上半分。台座と同じ外形、厚さ 3.75</text>
 <path d="M496.0 238.0 L700.0 176.0" stroke="#7a857e" stroke-width="1" fill="none"/>
 <circle cx="496.0" cy="238.0" r="2.5" fill="#7a857e"/>
 <text x="706.0" y="181.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">駒の台座</text>
-<text x="706.0" y="198.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5a6760">下半分、半透明。歩兵の形 22.5×27、厚さ 4</text>
+<text x="706.0" y="198.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5a6760">下半分。歩兵の形 22.5×27、厚さ 4</text>
 <path d="M464.0 228.0 L700.0 222.0" stroke="#7a857e" stroke-width="1" fill="none"/>
 <circle cx="464.0" cy="228.0" r="2.5" fill="#7a857e"/>
 <text x="706.0" y="227.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">駒の磁石 φ10×2mm を 2 枚</text>
@@ -60,17 +58,17 @@
 <text x="706.0" y="382.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5a6760">φ25×20、上が吸着面</text>
 <path d="M554.0 374.0 L700.0 406.0" stroke="#7a857e" stroke-width="1" fill="none"/>
 <circle cx="554.0" cy="374.0" r="2.5" fill="#7a857e"/>
-<text x="706.0" y="411.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">台の壁（PLA）</text>
+<text x="706.0" y="411.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">台の壁</text>
 <path d="M524.0 422.0 L700.0 452.0" stroke="#7a857e" stroke-width="1" fill="none"/>
 <circle cx="524.0" cy="422.0" r="2.5" fill="#7a857e"/>
-<text x="706.0" y="457.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">台車（ABS）</text>
+<text x="706.0" y="457.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">台車</text>
 <text x="706.0" y="474.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5a6760">取っ手を手で押し引きする</text>
 <path d="M620.0 461.0 L700.0 498.0" stroke="#7a857e" stroke-width="1" fill="none"/>
 <circle cx="620.0" cy="461.0" r="2.5" fill="#7a857e"/>
 <text x="706.0" y="503.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">台の床 3mm</text>
 <path d="M392.0 262.4 L190.0 150.0" stroke="#7a857e" stroke-width="1" fill="none"/>
 <circle cx="392.0" cy="262.4" r="2.5" fill="#7a857e"/>
-<text x="184.0" y="155.0" font-size="14" text-anchor="end" font-weight="normal" fill="#1b231f">LED（AE-WS2812B）</text>
+<text x="184.0" y="155.0" font-size="14" text-anchor="end" font-weight="normal" fill="#1b231f">LED の窓（段階1 は空）</text>
 <text x="184.0" y="172.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5a6760">中心から 8mm 手前</text>
 <path d="M440.0 264.2 L190.0 196.0" stroke="#7a857e" stroke-width="1" fill="none"/>
 <circle cx="440.0" cy="264.2" r="2.5" fill="#7a857e"/>
