@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" width="800" height="640" font-family="'Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans JP',sans-serif"><rect width="800" height="640" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="18" text-anchor="start" font-weight="bold" fill="#1b231f">テープの線の引き方（上から見た図。上が奥、下が手前）</text>
+<text x="24.0" y="58.0" font-size="12.5" text-anchor="start" font-weight="normal" fill="#5a6760">測る基準は、アクリルではなく格子板の手前の縁と、縁に見える刻み</text>
+<clipPath id="c"><rect x="60" y="100" width="680" height="400"/></clipPath><g clip-path="url(#c)">
+<rect x="-80.0" y="120.0" width="960.0" height="360.0" fill="#c9d1cb" stroke="#4a524d" />
+<rect x="-72.0" y="128.0" width="944.0" height="344.0" fill="#e8eef3" stroke="#8fa6b6" />
+<rect x="266.8" y="166.8" width="266.4" height="266.4" fill="none" stroke="#8a958e" stroke-dasharray="5 4"/>
+<rect x="264.4" y="472.0" width="4.8" height="8.0" fill="#1b231f" stroke="#1b231f" />
+<rect x="530.8" y="472.0" width="4.8" height="8.0" fill="#1b231f" stroke="#1b231f" />
+<rect x="208.0" y="408.0" width="384.0" height="52.0" fill="#f2d16b" stroke="#b89a3c" />
+<path d="M310.8 408.0 L490.8 408.0 L480.8 248.0 L400.8 192.0 L320.8 248.0Z" fill="#dfe9f2" stroke="#1b231f" stroke-width="1.5"/></g>
+<text x="400.0" y="276.0" font-size="22" text-anchor="middle" font-weight="bold" fill="#1b231f">駒</text>
+<text x="400.0" y="308.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#5a6760">とがった方を奥へ</text>
+<text x="400.0" y="332.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5a6760">「中心」に置いたところ</text>
+<path d="M266.8 480.0 V622" stroke="#c0392b" stroke-dasharray="3 3"/>
+<path d="M282.8 449.6 V536" stroke="#c0392b" stroke-dasharray="2 4" opacity=".6"/>
+<path d="M282.8 408.0 V428.0" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M266.8 530 H282.8" stroke="#c0392b" stroke-width="2"/>
+<text x="282.8" y="444.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#c0392b">左</text>
+<text x="290.8" y="535.0" font-size="14" text-anchor="start" font-weight="bold" fill="#c0392b">2mm</text>
+<path d="M310.8 449.6 V570" stroke="#c0392b" stroke-dasharray="2 4" opacity=".6"/>
+<path d="M310.8 408.0 V428.0" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M266.8 564 H310.8" stroke="#c0392b" stroke-width="2"/>
+<text x="310.8" y="444.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#c0392b">中心</text>
+<text x="318.8" y="569.0" font-size="14" text-anchor="start" font-weight="bold" fill="#c0392b">5.5mm</text>
+<path d="M338.8 449.6 V604" stroke="#c0392b" stroke-dasharray="2 4" opacity=".6"/>
+<path d="M338.8 408.0 V428.0" stroke="#c0392b" stroke-width="2.5"/>
+<path d="M266.8 598 H338.8" stroke="#c0392b" stroke-width="2"/>
+<text x="338.8" y="444.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#c0392b">右</text>
+<text x="346.8" y="603.0" font-size="14" text-anchor="start" font-weight="bold" fill="#c0392b">9mm</text>
+<text x="258.8" y="535.0" font-size="13" text-anchor="end" font-weight="normal" fill="#1b231f">左の刻みから右へ測る</text>
+<text x="533.2" y="502.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#5a6760">右の刻み（使わない）</text>
+<text x="472.0" y="438.4" font-size="13" text-anchor="middle" font-weight="normal" fill="#1b231f">マスキングテープ</text>
+<path d="M640 408.0 V480.0 M634 408.0 h12 M634 480.0 h12" stroke="#c0392b" stroke-width="2" fill="none"/>
+<text x="652.0" y="448.8" font-size="14" text-anchor="start" font-weight="bold" fill="#c0392b">9mm</text>
+<text x="80.0" y="236.0" font-size="13" text-anchor="start" font-weight="normal" fill="#5a6760">アクリル</text>
+<text x="272.0" y="184.0" font-size="12" text-anchor="start" font-weight="normal" fill="#5a6760">真ん中のマス</text>
+<text x="720.0" y="144.0" font-size="12" text-anchor="end" font-weight="normal" fill="#5a6760">奥（線が出る側）</text>
+<text x="780.0" y="570.0" font-size="13" text-anchor="end" font-weight="bold" fill="#1b231f">底の辺をテープの上の辺に、</text>
+<text x="780.0" y="592.0" font-size="13" text-anchor="end" font-weight="bold" fill="#1b231f">左下の角を線に合わせる</text>
+</svg>
