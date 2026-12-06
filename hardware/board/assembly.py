@@ -26,6 +26,8 @@ def moving(x, y):
         "cross_bar": box(L_RAIL + BLOCK_W / 2 - 10, y + TUBE_Y - TUBE / 2, Z_TUBE0,
                          R_RAIL - BLOCK_W / 2 + 10, y + TUBE_Y + TUBE / 2, Z_TUBE1),
         "y_belt_clamp": parts.y_belt_clamp().translate([BOARD_CX, y + TUBE_Y, 0]),
+        "y_belt_clamp_screw": cyl_y(BOARD_CX + 2, (Z_TUBE0 + Z_TUBE1) / 2, y + TUBE_Y + TUBE / 2,
+                                    y + TUBE_Y + TUBE / 2 + 8, M3_TAP),
         "head": parts.head().translate([x, y, 0]),
         "magnet": cyl(x, y, Z_MAGNET_SEAT + 2 * WASHER_T, Z_MAGNET_SEAT + 2 * WASHER_T + MAGNET_H, MAGNET_D),
     }
@@ -71,5 +73,10 @@ def fixed():
         out[f"y_shaft_{k}"] = cyl_y(rail, Z_Y_SHAFT, Y_RAIL_Y0, Y_RAIL_Y0 + SHAFT_L, SHAFT_D)
     for k, bx in enumerate(BAR_X):
         out[f"bar_{k}"] = box(bx - BAR / 2, FRAME_IN_Y[0], Z_PCB_BOTTOM - BAR, bx + BAR / 2, FRAME_IN_Y[1], Z_PCB_BOTTOM)
+    zt = 111.0
+    for k, (a, b) in enumerate(((FRAME_IN_Y[0] - FRAME_T, FRAME_IN_Y[0]), (FRAME_IN_Y[1], FRAME_IN_Y[1] + FRAME_T))):
+        out[f"frame_{'front' if k == 0 else 'back'}"] = box(BASE_CORNER[0], a, 0, FRAME_IN_X[1] + FRAME_T, b, zt)
+    for k, (a, b) in enumerate(((FRAME_IN_X[0] - FRAME_T, FRAME_IN_X[0]), (FRAME_IN_X[1], FRAME_IN_X[1] + FRAME_T))):
+        out[f"frame_{'left' if k == 0 else 'right'}"] = box(a, FRAME_IN_Y[0], 0, b, FRAME_IN_Y[1], zt)
     out["board"] = box(PCB_X0, ACRYLIC_Y0, Z_PCB_BOTTOM, PCB_X1, ACRYLIC_Y1, Z_BOARD_TOP)
     return out

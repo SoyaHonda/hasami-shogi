@@ -162,12 +162,12 @@ def y_belt_clamp():
     """Collar on the 10 x 10 cross bar at the board's centre line with a tongue that holds
     the two ends of the Y belt's run at x = +6.1 (folded back, pushed up into slots); the
     run at x = -6.1 passes through a diamond channel. Slid onto the tube before the tube goes
-    into the blocks; an M3 set screw from the top holds it. Frame: x = 0 at x = 99.9 on the
+    into the blocks; an M3 set screw from the +y side holds it. Frame: x = 0 at x = 99.9 on the
     board, y = 0 on the tube's axis, z as on the base. Printed upside down."""
     part = box(-12.5, -14, Z_Y_BELT - 6, 14, 14, Z_TUBE1 + 2)       # closes round the free run's channel
     part -= box(-14, -TUBE_HOLE / 2, Z_TUBE0 - 0.2, 15, TUBE_HOLE / 2, Z_TUBE1 + 0.2)
     part -= diamond_x(0, Z_TUBE0 - 0.2, -14, 15, TUBE_HOLE / 2)
-    part -= cyl(2, 0, Z_TUBE1 - 1, Z_TUBE1 + 3, M3_TAP)
+    part -= cyl_y(2, (Z_TUBE0 + Z_TUBE1) / 2, TUBE_HOLE / 2 - 0.5, 15, M3_TAP)
     part -= diamond_y(-BELT_RUN, Z_Y_BELT, -15, 15, 4.95)
     zb0, zb1 = Z_Y_BELT - 7, Z_Y_BELT + BELT_W / 2 + 1
     for sy in (-1, 1):
@@ -181,14 +181,17 @@ def y_belt_clamp():
 def y_switch_mount():
     """Block the Y home switch lies on at Y_SWITCH_XY: the switch's length along x, its lever
     face towards +y (pressed by the left block's front face at Y_HOME), its top at
-    Z_Y_SWITCH + 6.4. Blind M2 tapping holes (6 deep) 2.9 in from the terminal side (-y). Frame:
-    x = y = 0 under the switch body's centre, z as on the base."""
+    Z_Y_SWITCH + 6.4. Blind M2 tapping holes (6 deep) 2.9 in from the terminal side (-y). Two
+    wood-screw holes at x = +-11.3 with a 90 degree countersink opening upward, so flat-head
+    screws sit flush with the top. Frame: x = y = 0 under the switch body's centre, z as on
+    the base."""
     l, h, t = SWITCH
     part = box(-15, -h / 2, 0, 15, h / 2, Z_Y_SWITCH)
     for dx in (-SWITCH_HOLES / 2, SWITCH_HOLES / 2):
         part -= cyl(dx, -h / 2 + SWITCH_HOLE_UP, 2, Z_Y_SWITCH + 1, M2_TAP)
-    for x in (-12.5, 12.5):
+    for x in (-11.3, 11.3):
         part -= cyl(x, 0, -1, Z_Y_SWITCH + 1, WOOD_SCREW)
+        part -= cone(x, 0, Z_Y_SWITCH - (7.2 - WOOD_SCREW) / 2, Z_Y_SWITCH + 0.01, WOOD_SCREW, 7.2 + 0.02)
     return part
 
 

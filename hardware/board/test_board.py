@@ -120,8 +120,12 @@ def test_y_drive_parts():
     assert contains(c, [[12, 0, 40]]) == [True]                      # the tongue
     assert contains(c, [[-6.1, 0, 41]]) == [False]                   # free run passes
     assert c.bounding_box()[5] <= dims.Z_HEAD_BOTTOM - 1 + 0.01      # the head passes over it
+    assert contains(c, [[2, 0, 61.5]]) == [True]                     # the top is closed
+    assert contains(c, [[2, 10, 55]]) == [False]                     # the set screw hole opens on the +y side
     w = parts.y_switch_mount()
     assert abs(extent(w)[2] - dims.Z_Y_SWITCH) < 0.01
+    assert contains(w, [[11.3 + 3.0, 0, 7.9]]) == [False]            # countersink open near the top
+    assert contains(w, [[11.3 + 3.0, 0, 5.0]]) == [True]             # material lower down
 
 
 CORNERS = [(dims.X_HOME, dims.Y_HOME), (6 * dims.SQUARE, dims.Y_HOME),
