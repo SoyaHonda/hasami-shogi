@@ -17,15 +17,17 @@ def bushing():
 
 def shaft_support(slotted):
     """Holds one end of a Y shaft (SUPPORT_GRIP of it) at z = Z_Y_SHAFT. Shaft along y at
-    x = 0; its end face at y = 0. A slit over the hole and an M3 screw with a nut across it
-    clamp the shaft. Two wood screws at x = +-14; slots +-3 along x on the right rail, so the
-    support follows the bridge before it is tightened."""
+    x = 0; its end face at y = 0. A slit over the hole and an M3 x 12 screw across it clamp
+    the shaft: its pan head sinks in a counterbore to x = -4, it passes the slit and taps into
+    the plastic up to x = 8 (no nut). Two wood screws at x = +-14; slots +-3 along x on the
+    right rail, so the support follows the bridge before it is tightened."""
     z, g = Z_Y_SHAFT, SUPPORT_GRIP
-    part = box(-20, 0, 0, 20, g, 4) + box(-9, 0, 0, 9, g, z + 11)
+    part = box(-20, 0, 0, 20, g, 4) + box(-9, 0, 0, 9, g, z + 12)
     part -= cyl_y(0, z, -1, g + 1, SHAFT_HOLE)
-    part -= box(-0.75, -1, z, 0.75, g + 1, z + 12)
-    part -= cyl_x(g / 2, z + 7, -10, 10, M3_CLEAR)
-    part -= cyl_x(g / 2, z + 7, 6, 10, M3_NUT)
+    part -= box(-0.75, -1, z, 0.75, g + 1, z + 13)
+    part -= cyl_x(g / 2, z + 7, -10, -4, M3_COUNTERBORE)
+    part -= cyl_x(g / 2, z + 7, -4.5, 0, M3_CLEAR)
+    part -= cyl_x(g / 2, z + 7, 0, 8, M3_TAP)
     for x in (-14, 14):
         part -= slot(x, g / 2, -1, 5, WOOD_SCREW, 6, "x") if slotted else cyl(x, g / 2, -1, 5, WOOD_SCREW)
     return part
@@ -67,18 +69,18 @@ def y_block(left):
     if left:
         zf = Z_X_SHAFT - PULLEY_TEETH_UP
         mx = X_MOTOR_DX
-        part += box(-hw, -hl, zf, mx + 21.5, 22, zf + MOUNT_T)           # from the outer face: no bridge; to -40 for the switch
+        part += box(-hw, -hl - 3, zf, mx + 21.5, 22, zf + MOUNT_T)       # from the outer face: no bridge; to -43 for the switch
         part -= cyl(mx, 0, zf - 1, zf + MOUNT_T + 1, MOTOR_BOSS + 1)
         for dx in (-MOTOR_HOLES / 2, MOTOR_HOLES / 2):
             for dy in (-MOTOR_HOLES / 2, MOTOR_HOLES / 2):
                 part -= cyl(mx + dx, dy, zf - 1, zf + MOUNT_T + 1, M3_CLEAR)
-        # X switch lying on the plate beside the motor (y -38.3..-18.5, clear of the pulley,
-        # the belt and the motor screws): its length along y, its lever face towards +x (the
-        # head), its holes 2.9 in from the terminal side (-x), through the plate outside the
-        # motor's outline so M2 nuts fit underneath.
+        # X switch lying on the plate beside the motor (y -41.3..-21.5, clear of the pulley,
+        # the belt and the motor screws, and its screw heads clear of the X shaft above): its
+        # length along y, its lever face towards +x (the head), its holes 2.9 in from the
+        # terminal side (-x). M2 x 10 tapping screws through the switch into the plate.
         hx = X_SWITCH_DX - SWITCH[1] / 2 + SWITCH_HOLE_UP
         for dy in (-SWITCH_HOLES / 2, SWITCH_HOLES / 2):
-            part -= cyl(hx, X_SWITCH_DY + dy, zf - 1, zf + MOUNT_T + 1, M2_CLEAR)
+            part -= cyl(hx, X_SWITCH_DY + dy, zf - 1, zf + MOUNT_T + 1, M2_TAP)
     else:
         zi = Z_X_SHAFT - 4.5 - 1.0                                    # 67.5: under the pulley and a washer
         part += box(-40, -14, zi - MOUNT_T, hw, 14, zi)                # from the outer face; reaches the pillars
@@ -92,7 +94,8 @@ def head():
     two ends are folded back teeth to teeth and pushed up into slots open at the bottom (1.6
     at the faces, 2.8 inside, so the fold cannot pull out); the other run passes through a
     diamond channel. The magnet rests on a ledge at Z_MAGNET_SEAT (washers raise it) and is
-    held by an M4 screw from below into its back."""
+    held by an M4 flat-head screw from below into its back; the screw's 90 degree head seats
+    in the recess's cone (which is also what lets the recess print without support)."""
     hx, hy = HEAD_LX / 2, HEAD_HALF_Y
     top = Z_MAGNET_SEAT + 1.6
     zb0, zb1 = Z_HEAD_BOTTOM - 1, Z_X_SHAFT + BELT_W / 2 + 1
@@ -136,23 +139,32 @@ def y_motor_mount():
 
 
 def idler_pulley():
-    """Plain pulley for a belt's far end, on an M5 half-threaded bolt's shank. The upper
-    flange is a 45 degree cone so it prints without support. Belt centre 4.5 above z = 0."""
+    """Plain pulley for a belt's far end. It turns on idler_sleeve (bore IDLER_BORE), so the
+    M5 bolt can be tightened without clamping it. The upper flange is a 45 degree cone so it
+    prints without support. Belt centre 4.5 above z = 0."""
     part = cyl(0, 0, 0, 1.2, IDLER_FLANGE) + cyl(0, 0, 1.2, 7.8, IDLER_D)
     part += cone(0, 0, 7.8 - 0.01, IDLER_H, IDLER_D, IDLER_FLANGE)
-    return part - cyl(0, 0, -1, IDLER_H + 1, M5_CLEAR)
+    return part - cyl(0, 0, -1, IDLER_H + 1, IDLER_BORE)
+
+
+def idler_sleeve():
+    """Tube through an idler pulley, on the M5 bolt's smooth shank, 0.3 longer than the
+    pulley: the bolt head and the washer under the pulley clamp the sleeve, and the pulley
+    turns freely on it. Axis along z from z = 0."""
+    return cyl(0, 0, 0, SLEEVE_L, SLEEVE_OD) - cyl(0, 0, -1, SLEEVE_L + 1, M5_CLEAR)
 
 
 def y_idler_mount():
-    """Stand for the Y idler's M5 bolt at the back end of the base (y = Y_IDLER_Y); pulley
-    centre at Z_Y_BELT. The bolt goes in from the top (its head over the pulley, so the pulley
-    turns on the smooth shank) into a nut in a slot underneath, 8.4 wide so the nut cannot
-    turn; bolt and nut slide +-4 along y to tension the belt. Frame: x = y = 0 at the slot's
-    middle, z as on the base."""
+    """Stand for the Y idler's M5 x 30 bolt at the back end of the base (y = Y_IDLER_Y);
+    pulley centre at Z_Y_BELT. The bolt goes in from the top (its head on the sleeve in the
+    pulley) into a nut in a pocket half way up the post, pushed in from the front (-y) face.
+    The pocket is 8.4 wide so the nut cannot turn; bolt and nut slide +-4 along y to tension
+    the belt. Frame: x = y = 0 at the slot's middle, z as on the base."""
     zb = Z_Y_BELT - 4.5 - 1
     part = box(-15, -14, 0, 15, 14, 4) + box(-7, -11, 0, 7, 11, zb)
     part -= slot(0, 0, -1, zb + 1, M5_CLEAR, 8, "y")
-    part -= box(-M5_NUT_AF / 2, -4 - M5_NUT_AF / 2, -1, M5_NUT_AF / 2, 4 + M5_NUT_AF / 2, 5)   # nut slides, cannot turn
+    zn = 25.0                                      # pocket ceiling: the nut is pulled up against it
+    part -= box(-M5_NUT_AF / 2, -12, zn - 4.4, M5_NUT_AF / 2, 4 + 4.62 + 0.3, zn)   # nut corners point along y
     for x in (-11, 11):
         part -= cyl(x, 0, -1, 5, WOOD_SCREW)
     return part
@@ -162,12 +174,15 @@ def y_belt_clamp():
     """Collar on the 10 x 10 cross bar at the board's centre line with a tongue that holds
     the two ends of the Y belt's run at x = +6.1 (folded back, pushed up into slots); the
     run at x = -6.1 passes through a diamond channel. Slid onto the tube before the tube goes
-    into the blocks; an M3 set screw from the +y side holds it. Frame: x = 0 at x = 99.9 on the
-    board, y = 0 on the tube's axis, z as on the base. Printed upside down."""
+    into the blocks; an M3 x 8 pan screw from the +y side (its head in a counterbore from y =
+    12) presses on the tube and holds it. Frame: x = 0 at x = 99.9 on the board, y = 0 on the
+    tube's axis, z as on the base. Printed upside down."""
     part = box(-12.5, -14, Z_Y_BELT - 6, 14, 14, Z_TUBE1 + 2)       # closes round the free run's channel
     part -= box(-14, -TUBE_HOLE / 2, Z_TUBE0 - 0.2, 15, TUBE_HOLE / 2, Z_TUBE1 + 0.2)
     part -= diamond_x(0, Z_TUBE0 - 0.2, -14, 15, TUBE_HOLE / 2)
-    part -= cyl_y(2, (Z_TUBE0 + Z_TUBE1) / 2, TUBE_HOLE / 2 - 0.5, 15, M3_TAP)
+    zs = (Z_TUBE0 + Z_TUBE1) / 2
+    part -= cyl_y(2, zs, TUBE_HOLE / 2 - 0.5, 12.5, M3_TAP)
+    part -= cyl_y(2, zs, 12, 15, M3_COUNTERBORE)
     part -= diamond_y(-BELT_RUN, Z_Y_BELT, -15, 15, 4.95)
     zb0, zb1 = Z_Y_BELT - 7, Z_Y_BELT + BELT_W / 2 + 1
     for sy in (-1, 1):
@@ -186,7 +201,7 @@ def y_switch_mount():
     screws sit flush with the top. Frame: x = y = 0 under the switch body's centre, z as on
     the base."""
     l, h, t = SWITCH
-    part = box(-15, -h / 2, 0, 15, h / 2, Z_Y_SWITCH)
+    part = box(-16, -h / 2, 0, 16, h / 2, Z_Y_SWITCH)
     for dx in (-SWITCH_HOLES / 2, SWITCH_HOLES / 2):
         part -= cyl(dx, -h / 2 + SWITCH_HOLE_UP, 2, Z_Y_SWITCH + 1, M2_TAP)
     for x in (-11.3, 11.3):

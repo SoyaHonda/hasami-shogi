@@ -67,6 +67,9 @@ def test_shaft_support(slotted):
     assert contains(s, [[0, 5, z + 8]]) == [False]                    # clamp slit
     assert contains(s, [[14, 5, 1.5]]) == [False]                     # wood screw hole
     assert contains(s, [[16.5, 5, 1.5]]) == [not slotted]             # slot +-3 along x on the right rail
+    assert contains(s, [[-7, 5, z + 7 + 3.0], [-3, 5, z + 7 + 3.0]]) == [False, True]   # counterbore to x = -4
+    assert contains(s, [[5, 5, z + 7 + 1.0], [7, 5, z + 7 + 2.5]]) == [False, True]     # tapped, no nut pocket
+    assert contains(s, [[8.5, 5, z + 7]]) == [True]                   # the tap stops 1 short of the face
 
 
 @pytest.mark.parametrize("left", [True, False])
@@ -84,6 +87,19 @@ def test_y_block(left):
         zi = dims.Z_X_SHAFT - 4.5 - 1.0
         assert contains(b, [[-30, 0, zi - 2], [-38, 0, zi - 2]]) == [False, True]          # idler slot
         assert contains(b, [[0, 0, zi - 2]]) == [True]                                    # plate from the outer face
+
+
+def test_x_switch_holes():
+    b = parts.y_block(True)
+    zf = dims.Z_X_SHAFT - dims.PULLEY_TEETH_UP
+    hx = dims.X_SWITCH_DX - dims.SWITCH[1] / 2 + dims.SWITCH_HOLE_UP
+    for dy in (-dims.SWITCH_HOLES / 2, dims.SWITCH_HOLES / 2):
+        y = dims.X_SWITCH_DY + dy
+        assert contains(b, [[hx, y, zf + 2], [hx + 1.2, y, zf + 2]]) == [False, True]   # M2 tapping hole 1.7
+    assert contains(b, [[dims.X_SWITCH_DX, dims.X_SWITCH_DY - dims.SWITCH[0] / 2 + 0.5, zf + 2]]) == [True]  # plate under the switch's end
+    # the screw heads (pan, 3.8 x 1.6) on the switch's top stay clear of the X shaft at y = -20
+    head_y = dims.X_SWITCH_DY + dims.SWITCH_HOLES / 2 + 1.9
+    assert head_y < -dims.X_SHAFT_DY - dims.SHAFT_D / 2
 
 
 def test_y_block_shaft_holes_differ():
@@ -111,17 +127,26 @@ def test_y_drive_parts():
     assert contains(m, [[0, 0, zf + 2], [20, 0, zf + 2]]) == [False, True]
     assert contains(m, [[0, 0, zf - 5], [25.25, 25.25, 10]]) == [False, False]   # room for the motor, screw hole
     p = parts.idler_pulley()
-    assert contains(p, [[0, 0, 4.5], [5, 0, 4.5]]) == [False, True]
+    assert contains(p, [[0, 0, 4.5], [3.5, 0, 4.5], [5, 0, 4.5]]) == [False, False, True]   # bore 7.4 for the sleeve
+    v = parts.idler_sleeve()
+    assert abs(extent(v)[2] - (dims.IDLER_H + 0.3)) < 0.01                # longer than the pulley
+    assert contains(v, [[0, 0, 5], [3.1, 0, 5]]) == [False, True]
     i = parts.y_idler_mount()
-    assert contains(i, [[0, 0, 2], [0, 3.5, 20], [0, 8, 20]]) == [False, False, True]   # nut pocket, slot +-4
-    assert contains(i, [[4.0, 0, 2], [4.6, 0, 2], [0, 0, 4.8]]) == [False, True, False]  # nut slot 8.4 wide, 5 deep
+    assert contains(i, [[0, 3.5, 30], [0, 8, 30]]) == [False, True]       # bolt slot +-4
+    assert contains(i, [[4.0, 0, 22.5], [4.6, 0, 22.5]]) == [False, True]  # nut pocket 8.4 wide (cannot turn)
+    assert contains(i, [[0, -10.8, 22.5], [0, 10, 22.5]]) == [False, True]  # pushed in from the front, closed at the back
+    assert contains(i, [[4.0, 0, 20.0], [4.0, 0, 25.5]]) == [True, True]   # 4.4 tall, at z = 20.6..25
+    # an M5 x 30 from the head on the sleeve passes right through the nut
+    tip = dims.Z_Y_BELT - 4.5 + dims.SLEEVE_L - 30.0
+    assert tip < 25.0 - 4.4
     c = parts.y_belt_clamp()
     assert contains(c, [[0, 0, 55], [0, 0, 47]]) == [False, False]   # tube hole and its diamond roof
     assert contains(c, [[12, 0, 40]]) == [True]                      # the tongue
     assert contains(c, [[-6.1, 0, 41]]) == [False]                   # free run passes
     assert c.bounding_box()[5] <= dims.Z_HEAD_BOTTOM - 1 + 0.01      # the head passes over it
     assert contains(c, [[2, 0, 61.5]]) == [True]                     # the top is closed
-    assert contains(c, [[2, 10, 55]]) == [False]                     # the set screw hole opens on the +y side
+    assert contains(c, [[2, 10, 55]]) == [False]                     # the screw hole opens on the +y side
+    assert contains(c, [[5, 13, 55], [5, 10, 55]]) == [False, True]  # counterbore 6.5 from y = 12, tap below it
     w = parts.y_switch_mount()
     assert abs(extent(w)[2] - dims.Z_Y_SWITCH) < 0.01
     assert contains(w, [[11.3 + 3.0, 0, 7.9]]) == [False]            # countersink open near the top
@@ -141,6 +166,20 @@ def test_no_collisions(x, y):
         for b in names[i + 1:]:
             v = (ps[a] ^ ps[b]).volume()
             assert v < 1.0, f"{a} hits {b} ({v:.0f} mm3) at x={x}, y={y}"
+
+
+@pytest.mark.parametrize("shift", [-4.0, 4.0])
+def test_y_idler_slot_ends(shift):
+    """The Y idler at either end of its tension slot, against everything that moves."""
+    fx = assembly.fixed(shift)
+    idler = {k: fx[k] for k in ("y_idler", "y_idler_sleeve", "y_idler_washer")}
+    others = {k: v for k, v in fx.items() if k not in idler}
+    for x, y in CORNERS:
+        ps = {**assembly.moving(x, y), **others}
+        for a, ma in idler.items():
+            for b, mb in ps.items():
+                v = (ma ^ mb).volume()
+                assert v < 1.0, f"{a} hits {b} ({v:.0f} mm3) at x={x}, y={y}, shift={shift}"
 
 
 def test_magnet_top_under_board():

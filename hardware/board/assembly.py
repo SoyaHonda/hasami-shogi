@@ -23,11 +23,16 @@ def moving(x, y):
                                   swx - SWITCH[1] / 2, y + X_SWITCH_DY + SWITCH[0] / 2, zfx + MOUNT_T + SWITCH[2]),
         "x_idler": parts.idler_pulley().translate([R_RAIL + X_IDLER_DX, y, Z_X_SHAFT - 4.5]),
         "x_idler_washer": cyl(R_RAIL + X_IDLER_DX, y, Z_X_SHAFT - 5.5, Z_X_SHAFT - 4.5, 10.0),
+        "x_idler_sleeve": parts.idler_sleeve().translate([R_RAIL + X_IDLER_DX, y, Z_X_SHAFT - 4.5]),
         "cross_bar": box(L_RAIL + BLOCK_W / 2 - 10, y + TUBE_Y - TUBE / 2, Z_TUBE0,
                          R_RAIL - BLOCK_W / 2 + 10, y + TUBE_Y + TUBE / 2, Z_TUBE1),
         "y_belt_clamp": parts.y_belt_clamp().translate([BOARD_CX, y + TUBE_Y, 0]),
+        # M3 x 8 pan screw: its tip on the tube's side, the shank at its core diameter (so it
+        # does not overlap its own tapped hole), the head (6 x 2.4) partly in the counterbore.
         "y_belt_clamp_screw": cyl_y(BOARD_CX + 2, (Z_TUBE0 + Z_TUBE1) / 2, y + TUBE_Y + TUBE / 2,
-                                    y + TUBE_Y + TUBE / 2 + 8, M3_TAP),
+                                    y + TUBE_Y + TUBE / 2 + 8, M3_TAP)
+        + cyl_y(BOARD_CX + 2, (Z_TUBE0 + Z_TUBE1) / 2, y + TUBE_Y + TUBE / 2 + 8,
+                y + TUBE_Y + TUBE / 2 + 10.4, 6.0),
         "head": parts.head().translate([x, y, 0]),
         "magnet": cyl(x, y, Z_MAGNET_SEAT + 2 * WASHER_T, Z_MAGNET_SEAT + 2 * WASHER_T + MAGNET_H, MAGNET_D),
     }
@@ -50,8 +55,9 @@ def base_layout():
     ]
 
 
-def fixed():
-    """Everything screwed to the base or the frame, and the board above."""
+def fixed(idler_shift=0.0):
+    """Everything screwed to the base or the frame, and the board above. idler_shift moves
+    the Y idler's bolt (pulley, sleeve, washer) along its tension slot (+-4)."""
     zfy = Z_Y_BELT - PULLEY_TEETH_UP
     makers = {"shaft_support_fixed": lambda: parts.shaft_support(False),
               "shaft_support_slotted": lambda: parts.shaft_support(True),
@@ -63,17 +69,19 @@ def fixed():
     out["y_motor"] = box(BOARD_CX - MOTOR / 2, Y_MOTOR_Y - MOTOR / 2, zfy - MOTOR_H,
                          BOARD_CX + MOTOR / 2, Y_MOTOR_Y + MOTOR / 2, zfy)
     out["y_pulley"] = cyl(BOARD_CX, Y_MOTOR_Y, zfy + MOUNT_T + 1, zfy + MOUNT_T + 1 + PULLEY_LEN, PULLEY_D)
-    out["y_idler"] = parts.idler_pulley().translate([BOARD_CX, Y_IDLER_Y, Z_Y_BELT - 4.5])
+    iy = Y_IDLER_Y + idler_shift
+    out["y_idler"] = parts.idler_pulley().translate([BOARD_CX, iy, Z_Y_BELT - 4.5])
+    out["y_idler_sleeve"] = parts.idler_sleeve().translate([BOARD_CX, iy, Z_Y_BELT - 4.5])
     sx, sy = Y_SWITCH_XY
     out["y_switch"] = box(sx - SWITCH[0] / 2, sy - SWITCH[1] / 2, Z_Y_SWITCH, sx + SWITCH[0] / 2, sy + SWITCH[1] / 2, Z_Y_SWITCH + SWITCH[2])
     out["y_switch_terminals"] = box(sx - SWITCH[0] / 2, sy - SWITCH[1] / 2 - SWITCH_TERMINALS, Z_Y_SWITCH,
                                     sx + SWITCH[0] / 2, sy - SWITCH[1] / 2, Z_Y_SWITCH + SWITCH[2])
-    out["y_idler_washer"] = cyl(BOARD_CX, Y_IDLER_Y, Z_Y_BELT - 5.5, Z_Y_BELT - 4.5, 10.0)
+    out["y_idler_washer"] = cyl(BOARD_CX, iy, Z_Y_BELT - 5.5, Z_Y_BELT - 4.5, 10.0)
     for k, rail in enumerate((L_RAIL, R_RAIL)):
         out[f"y_shaft_{k}"] = cyl_y(rail, Z_Y_SHAFT, Y_RAIL_Y0, Y_RAIL_Y0 + SHAFT_L, SHAFT_D)
     for k, bx in enumerate(BAR_X):
         out[f"bar_{k}"] = box(bx - BAR / 2, FRAME_IN_Y[0], Z_PCB_BOTTOM - BAR, bx + BAR / 2, FRAME_IN_Y[1], Z_PCB_BOTTOM)
-    zt = 111.0
+    zt = Z_WALL_TOP
     for k, (a, b) in enumerate(((FRAME_IN_Y[0] - FRAME_T, FRAME_IN_Y[0]), (FRAME_IN_Y[1], FRAME_IN_Y[1] + FRAME_T))):
         out[f"frame_{'front' if k == 0 else 'back'}"] = box(BASE_CORNER[0], a, 0, FRAME_IN_X[1] + FRAME_T, b, zt)
     for k, (a, b) in enumerate(((FRAME_IN_X[0] - FRAME_T, FRAME_IN_X[0]), (FRAME_IN_X[1], FRAME_IN_X[1] + FRAME_T))):

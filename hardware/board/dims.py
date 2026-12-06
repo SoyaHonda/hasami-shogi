@@ -80,13 +80,17 @@ PULLEY_TEETH_UP = MOUNT_T + 1.0 + 10.7   # 15.7: teeth centre above the motor fa
 PULLEY_LEN, PULLEY_D = 15.5, 16.0
 X_MOTOR_DX = 36.5                # X motor axis from the left rail (board x -51.6)
 X_IDLER_DX = -30.0               # X idler bolt from the right rail (board x 257.9)
-X_SWITCH_DX, X_SWITCH_DY = 51.6, -28.4   # X switch body centre from the left rail / bridge centre (clear of the pulley and belt)
+X_SWITCH_DX, X_SWITCH_DY = 51.6, -31.4   # X switch body centre from the left rail / bridge centre (clear of the pulley, the belt, and its screw heads clear of the X shaft)
 Y_MOTOR_Y = -80.6                # Y motor axis, front end of the base
-Y_IDLER_Y = 289.4                # Y idler bolt, back end of the base
+Y_IDLER_Y = 292.4                # Y idler bolt, back end of the base (clear of the belt clamp at Y_FAR with the bolt at either slot end)
 Y_SWITCH_XY = (-80.0, -84.8)     # body centre; it trips when the left block's front face is SWITCH_REACH from it
 Z_Y_SWITCH = 8.0                 # the Y switch lies on a block this tall: the left block's front face (z >= 8) meets it
 IDLER_D, IDLER_FLANGE, IDLER_H = 12.2, 18.0, 10.7
-M3_CLEAR, M3_TAP, M3_NUT = 3.4, 2.6, 6.4
+IDLER_BORE = 7.4                 # the pulley turns on a printed sleeve, not on the bolt
+SLEEVE_OD = 7.0
+SLEEVE_L = IDLER_H + 0.3         # the bolt clamps the sleeve, so the pulley stays free
+M3_CLEAR, M3_TAP = 3.4, 2.6
+M3_COUNTERBORE = 6.5             # sinks an M3 pan head
 M2_TAP = 1.7                     # M2 self-tapping screws into the plastic
 M4_CLEAR = 4.5
 M5_CLEAR = 5.4
@@ -98,10 +102,10 @@ SWITCH_HOLE_UP = 2.9             # the holes sit 2.9 up from the terminal side (
 SWITCH_OP = 10.7                 # operating position from the holes (hinge lever, 10.7 +- 0.8)
 SWITCH_REACH = SWITCH_OP - (SWITCH[1] - SWITCH_HOLE_UP)   # 3.4: lever trips this far beyond the body
 SWITCH_TERMINALS = 6.0           # terminals and soldered wires behind the body's terminal side
-M2_CLEAR = 2.4
 
 # Frame (wood, cut at a home centre).
 FRAME_T = 12.0
+Z_WALL_TOP = 111.0
 FRAME_IN_X = (-110.1, 309.9)
 FRAME_IN_Y = (-111.6, 308.4)
 BASE_CORNER = (FRAME_IN_X[0] - FRAME_T, FRAME_IN_Y[0] - FRAME_T)   # (-122.1, -123.6)

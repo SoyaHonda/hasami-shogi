@@ -25,6 +25,7 @@ PARTS = {
     "head": (parts.head, 1, None),
     "y_motor_mount": (parts.y_motor_mount, 1, FLIP),
     "idler_pulley": (parts.idler_pulley, 3, None),
+    "idler_sleeve": (parts.idler_sleeve, 3, None),
     "y_idler_mount": (parts.y_idler_mount, 1, None),
     "y_belt_clamp": (parts.y_belt_clamp, 1, FLIP),
     "y_switch_mount": (parts.y_switch_mount, 1, None),
