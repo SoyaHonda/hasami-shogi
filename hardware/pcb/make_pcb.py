@@ -100,6 +100,21 @@ STOCK_X = 300.0
 STOCK_Y = 200.0
 PANEL_GAP = 4.0                              # 外形加工エンドミル φ2mm を含む切りしろ間隔
 
+# 電源分岐基板（生基板 2 枚目の余白から追加 0 円で切り出す、22.0 x 180.0 mm）
+# 上段: +12V (5) / +5V (10) / +3V3 (9)、下段: 共通 GND バス (24)。上下隙間 5.0mm。
+PWR_LEN = 180.0
+PWR_H = 22.0
+PWR_BUS_Y = 5.50                             # 上段 +5.50、下段 -5.50（幅 6.0 -> 内側隙間 5.0mm）
+PWR_BUS_W = 6.00
+PWR_NET_NAMES = ["", "12V", "5V", "3V3", "GND"]
+PWR_NET_ID = {name: i for i, name in enumerate(PWR_NET_NAMES)}
+PWR_12V_XS = [8.0, 18.0, 28.0, 38.0, 48.0]
+PWR_5V_XS = [60.0 + 7.0 * i for i in range(10)]     # 60.0 .. 123.0
+PWR_3V3_XS = [134.0 + 5.0 * i for i in range(9)]    # 134.0 .. 174.0
+PWR_12V_PAD_W = 6.0
+PWR_5V_PAD_W = 5.0
+PWR_3V3_PAD_W = 4.0
+
 # KiCad キャンバス上の基板左上オフセット（A4 横 297x210 の中央に収める）
 KICAD_OX = 8.5
 KICAD_OY = 88.5
@@ -274,6 +289,35 @@ def build_board() -> BoardData:
         add_poly(net, W_SIG, pts)
 
     return BoardData(pads=pads, tracks=tracks, sensor_centers=sensor_centers)
+
+
+def build_power_board() -> BoardData:
+    """電源分岐基板（12V / 5V / 3.3V / GND スター接地、22.0 x 180.0 mm）のジオメトリを構築する。"""
+    pads: list[Pad] = []
+    tracks: list[Track] = []
+
+    for i, x in enumerate(PWR_12V_XS, start=1):
+        pads.append(Pad("J_12V", str(i), "12V", x, +PWR_BUS_Y, PWR_12V_PAD_W, PWR_BUS_W))
+    tracks.append(Track("12V", PWR_BUS_W, PWR_12V_XS[0], +PWR_BUS_Y, PWR_12V_XS[-1], +PWR_BUS_Y))
+
+    for i, x in enumerate(PWR_5V_XS, start=1):
+        pads.append(Pad("J_5V", str(i), "5V", x, +PWR_BUS_Y, PWR_5V_PAD_W, PWR_BUS_W))
+    tracks.append(Track("5V", PWR_BUS_W, PWR_5V_XS[0], +PWR_BUS_Y, PWR_5V_XS[-1], +PWR_BUS_Y))
+
+    for i, x in enumerate(PWR_3V3_XS, start=1):
+        pads.append(Pad("J_3V3", str(i), "3V3", x, +PWR_BUS_Y, PWR_3V3_PAD_W, PWR_BUS_W))
+    tracks.append(Track("3V3", PWR_BUS_W, PWR_3V3_XS[0], +PWR_BUS_Y, PWR_3V3_XS[-1], +PWR_BUS_Y))
+
+    gnd_specs = (
+        [(x, PWR_12V_PAD_W) for x in PWR_12V_XS]
+        + [(x, PWR_5V_PAD_W) for x in PWR_5V_XS]
+        + [(x, PWR_3V3_PAD_W) for x in PWR_3V3_XS]
+    )
+    for i, (x, w) in enumerate(gnd_specs, start=1):
+        pads.append(Pad("J_GND", str(i), "GND", x, -PWR_BUS_Y, w, PWR_BUS_W))
+    tracks.append(Track("GND", PWR_BUS_W, gnd_specs[0][0], -PWR_BUS_Y, gnd_specs[-1][0], -PWR_BUS_Y))
+
+    return BoardData(pads=pads, tracks=tracks, sensor_centers=[])
 
 
 # ---------------------------------------------------------------------------
@@ -894,6 +938,194 @@ def write_kicad_sym_lib(proj_dir: str) -> None:
         f.write(sym_table)
 
 
+def write_power_kicad_project(proj_dir: str, pwr: BoardData) -> None:
+    """電源分岐基板（22.0 x 180.0 mm）の KiCad プロジェクト一式を書き出す。"""
+    os.makedirs(proj_dir, exist_ok=True)
+    lib_dir = os.path.join(proj_dir, "HasamiPwr.pretty")
+    os.makedirs(lib_dir, exist_ok=True)
+
+    # 1. .kicad_pro
+    pro = {
+        "board": {
+            "design_settings": {
+                "rules": {
+                    "min_clearance": MIN_CLEARANCE,
+                    "min_copper_edge_clearance": MIN_EDGE_CLEARANCE,
+                    "min_track_width": W_SIG,
+                },
+            },
+            "layer_presets": [],
+        },
+        "boards": [],
+        "cvpcb": {"equivalence_files": []},
+        "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []},
+        "meta": {"filename": "power_dist.kicad_pro", "version": 1},
+        "net_settings": {
+            "classes": [{"clearance": MIN_CLEARANCE, "name": "Default", "track_width": PWR_BUS_W}],
+            "meta": {"version": 3},
+            "net_colors": None,
+            "netclass_assignments": {},
+            "netclass_patterns": [],
+        },
+        "pcbnew": {"last_paths": {}, "page_layout_descr_file": ""},
+        "schematic": {"legacy_lib_dir": "", "legacy_lib_list": [], "meta": {"version": 1}},
+        "sheets": [[det_uuid("pwr_sch_root"), ""]],
+        "text_variables": {},
+    }
+    with open(os.path.join(proj_dir, "power_dist.kicad_pro"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(pro, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+    by_ref: dict[str, list[Pad]] = {}
+    for p in pwr.pads:
+        by_ref.setdefault(p.ref, []).append(p)
+
+    # 2. フットプリントライブラリ + fp-lib-table
+    fp_specs = [
+        ("Power_Rail_12V", "J_12V", PWR_12V_XS[0], +PWR_BUS_Y, -4.0, 4.0),
+        ("Power_Rail_5V", "J_5V", PWR_5V_XS[0], +PWR_BUS_Y, -4.0, 4.0),
+        ("Power_Rail_3V3", "J_3V3", PWR_3V3_XS[0], +PWR_BUS_Y, -4.0, 4.0),
+        ("Power_Rail_GND", "J_GND", PWR_12V_XS[0], -PWR_BUS_Y, 4.0, -4.0),
+    ]
+    for name, ref, ox, oy, ref_y, val_y in fp_specs:
+        mlines = [
+            f'(footprint "{name}" (version 20240108) (generator "hasami_make_pcb") (generator_version "1.0")',
+            '  (layer "F.Cu")',
+            f'  (property "Reference" "REF**" (at 0 {ref_y:.2f} 0) (layer "F.SilkS") (uuid "{det_uuid(f"pmod_{name}_ref")}") (effects (font (size 0.9 0.9) (thickness 0.15))))',
+            f'  (property "Value" "{name}" (at 0 {val_y:.2f} 0) (layer "F.Fab") (uuid "{det_uuid(f"pmod_{name}_val")}") (effects (font (size 0.9 0.9) (thickness 0.15))))',
+            '  (attr smd)',
+        ]
+        for p in by_ref[ref]:
+            px = round(p.lx - ox, 4)
+            py = round(-(p.dy - oy), 4)
+            mlines.append(
+                f'  (pad "{p.num}" smd rect (at {px} {py}) (size {p.w:.3f} {p.h:.3f}) '
+                f'(layers "F.Cu" "F.Mask") (uuid "{det_uuid(f"pmod_{name}_p{p.num}")}"))'
+            )
+        mlines.append(')')
+        with open(os.path.join(lib_dir, f"{name}.kicad_mod"), "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(mlines) + "\n")
+    with open(os.path.join(proj_dir, "fp-lib-table"), "w", encoding="utf-8", newline="\n") as f:
+        f.write('(fp_lib_table\n  (version 7)\n  (lib (name "HasamiPwr")(type "KiCad")(uri "${KIPRJMOD}/HasamiPwr.pretty")(options "")(descr "Power dist footprints"))\n)\n')
+
+    # 3. シンボルライブラリ + sym-lib-table + .kicad_sch
+    sym_defs: list[str] = []
+    for name, ref, _, _, _, _ in fp_specs:
+        n_pins = len(by_ref[ref])
+        h_half = round((n_pins / 2.0) * 2.54 + 1.27, 4)
+        sym_defs.extend([
+            f'  (symbol "{name}" (in_bom no) (on_board yes)',
+            f'    (property "Reference" "J" (at 0 {h_half + 1.27:.2f} 0) (effects (font (size 1.27 1.27))))',
+            f'    (property "Value" "{name}" (at 0 {-(h_half + 1.27):.2f} 0) (effects (font (size 1.27 1.27))))',
+            f'    (property "Footprint" "HasamiPwr:{name}" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))',
+            '    (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))',
+            f'    (symbol "{name}_0_1"',
+            f'      (rectangle (start -3.81 {h_half:.2f}) (end 3.81 {-h_half:.2f}) (stroke (width 0.254) (type default)) (fill (type background)))',
+            '    )',
+            f'    (symbol "{name}_1_1"',
+        ])
+        for i, p in enumerate(by_ref[ref], start=1):
+            py = round(((n_pins + 1) / 2.0 - i) * 2.54, 4)
+            sym_defs.append(
+                f'      (pin passive line (at 6.35 {py} 180) (length 2.54) (name "{p.net}" (effects (font (size 0.9 0.9)))) (number "{i}" (effects (font (size 0.9 0.9)))))'
+            )
+        sym_defs.extend(['    )', '  )'])
+
+    with open(os.path.join(proj_dir, "HasamiPwr.kicad_sym"), "w", encoding="utf-8", newline="\n") as f:
+        f.write('(kicad_symbol_lib (version 20231120) (generator "hasami_make_pcb") (generator_version "1.0")\n')
+        f.write("\n".join(sym_defs) + "\n)\n")
+    with open(os.path.join(proj_dir, "sym-lib-table"), "w", encoding="utf-8", newline="\n") as f:
+        f.write('(sym_lib_table\n  (version 7)\n  (lib (name "HasamiPwr")(type "KiCad")(uri "${KIPRJMOD}/HasamiPwr.kicad_sym")(options "")(descr "Power dist symbols"))\n)\n')
+
+    # .kicad_sch（各レールのピンを 1 本のバス線で結ぶ）
+    sch = [
+        f'(kicad_sch (version 20231120) (generator "hasami_make_pcb") (uuid "{det_uuid("pwr_sch_root")}")',
+        '  (paper "A4")',
+        '  (lib_symbols',
+    ]
+    for line in sym_defs:
+        if line.startswith('  (symbol "'):
+            line = line.replace('  (symbol "', '  (symbol "HasamiPwr:', 1)
+        sch.append("  " + line)
+    sch.append('  )')
+    for idx, (name, ref, _, _, _, _) in enumerate(fp_specs):
+        sx = 45.72 + idx * 55.88
+        sy = 101.60
+        n_pins = len(by_ref[ref])
+        net = by_ref[ref][0].net
+        sch.extend([
+            f'  (symbol (lib_id "HasamiPwr:{name}") (at {sx:.2f} {sy:.2f} 0) (unit 1) (in_bom no) (on_board yes) (dnp no)',
+            f'    (uuid "{det_uuid(f"psch_{ref}")}")',
+            f'    (property "Reference" "{ref}" (at {sx:.2f} {sy - 35.56:.2f} 0) (effects (font (size 1.27 1.27))))',
+            f'    (property "Value" "{net}_RAIL" (at {sx:.2f} {sy + 35.56:.2f} 0) (effects (font (size 1.27 1.27))))',
+            f'    (property "Footprint" "HasamiPwr:{name}" (at {sx:.2f} {sy:.2f} 0) (effects (font (size 1.27 1.27)) hide))',
+            f'    (property "Datasheet" "~" (at {sx:.2f} {sy:.2f} 0) (effects (font (size 1.27 1.27)) hide))',
+        ])
+        for i in range(1, n_pins + 1):
+            sch.append(f'    (pin "{i}" (uuid "{det_uuid(f"psch_{ref}_p{i}")}"))')
+        sch.append(f'    (instances (project "power_dist" (path "/" (reference "{ref}") (unit 1))))')
+        sch.append('  )')
+        ys = [round(sy - ((n_pins + 1) / 2.0 - i) * 2.54, 4) for i in range(1, n_pins + 1)]
+        bus_x = sx + 12.70
+        for y in ys:
+            sch.append(f'  (wire (pts (xy {sx + 6.35:.2f} {y:.2f}) (xy {bus_x:.2f} {y:.2f})) (stroke (width 0) (type default)) (uuid "{det_uuid(f"pw_{ref}_{y:.2f}")}"))')
+        for y_a, y_b in zip(ys, ys[1:]):
+            sch.append(f'  (wire (pts (xy {bus_x:.2f} {y_a:.2f}) (xy {bus_x:.2f} {y_b:.2f})) (stroke (width 0) (type default)) (uuid "{det_uuid(f"pbus_{ref}_{y_a:.2f}")}"))')
+        for y in ys[1:-1]:
+            sch.append(f'  (junction (at {bus_x:.2f} {y:.2f}) (diameter 0) (color 0 0 0 0) (uuid "{det_uuid(f"pj_{ref}_{y:.2f}")}"))')
+        sch.append(f'  (label "{net}" (at {bus_x:.2f} {ys[0]:.2f} 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{det_uuid(f"plbl_{ref}")}"))')
+    sch.extend(['  (sheet_instances (path "/" (page "1")))', ')'])
+    with open(os.path.join(proj_dir, "power_dist.kicad_sch"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(sch) + "\n")
+
+    # 4. .kicad_pcb
+    pk_ox, pk_oy = 58.5, 94.0
+
+    def p_to_k(lx: float, dy: float) -> tuple[float, float]:
+        return (round(pk_ox + lx, 4), round(pk_oy + (PWR_H / 2.0 - dy), 4))
+
+    plines = [
+        '(kicad_pcb (version 20240108) (generator "hasami_make_pcb") (generator_version "1.0")',
+        f'  (general (thickness {PCB_T}) (legacy_teardrops no))',
+        '  (paper "A4")',
+        '  (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (36 "B.SilkS" user "B.Silkscreen") (37 "F.SilkS" user "F.Silkscreen") (38 "B.Mask" user) (39 "F.Mask" user) (44 "Edge.Cuts" user) (49 "F.Fab" user))',
+        '  (setup (pad_to_mask_clearance 0))',
+    ]
+    for nid, nname in enumerate(PWR_NET_NAMES):
+        plines.append(f'  (net {nid} "{nname}")')
+    x0, y0 = p_to_k(0.0, +PWR_H / 2.0)
+    x1, y1 = p_to_k(PWR_LEN, -PWR_H / 2.0)
+    for sx, sy, ex, ey, tag in [(x0, y0, x1, y0, "t"), (x1, y0, x1, y1, "r"), (x1, y1, x0, y1, "b"), (x0, y1, x0, y0, "l")]:
+        plines.append(f'  (gr_line (start {sx} {sy}) (end {ex} {ey}) (stroke (width 0.15) (type solid)) (layer "Edge.Cuts") (uuid "{det_uuid(f"pedge_{tag}")}"))')
+    for name, ref, ox, oy, ref_y, val_y in fp_specs:
+        kx, ky = p_to_k(ox, oy)
+        net = by_ref[ref][0].net
+        plines.extend([
+            f'  (footprint "HasamiPwr:{name}" (layer "F.Cu") (at {kx} {ky})',
+            f'    (uuid "{det_uuid(f"pfp_{ref}")}")',
+            f'    (property "Reference" "{ref}" (at 0 {ref_y:.2f} 0) (layer "F.SilkS") (uuid "{det_uuid(f"pfp_{ref}_ref")}") (effects (font (size 0.9 0.9) (thickness 0.15))))',
+            f'    (property "Value" "{net}_RAIL" (at 0 {val_y:.2f} 0) (layer "F.Fab") (uuid "{det_uuid(f"pfp_{ref}_val")}") (effects (font (size 0.9 0.9) (thickness 0.15))))',
+            '    (attr smd)',
+        ])
+        for p in by_ref[ref]:
+            px = round(p.lx - ox, 4)
+            py = round(-(p.dy - oy), 4)
+            plines.append(
+                f'    (pad "{p.num}" smd rect (at {px} {py}) (size {p.w:.3f} {p.h:.3f}) '
+                f'(layers "F.Cu" "F.Mask") (net {PWR_NET_ID[p.net]} "{p.net}") (uuid "{det_uuid(f"ppad_{ref}_{p.num}")}"))'
+            )
+        plines.append('  )')
+    for idx, t in enumerate(pwr.tracks):
+        sx, sy = p_to_k(t.x1, t.y1)
+        ex, ey = p_to_k(t.x2, t.y2)
+        plines.append(
+            f'  (segment (start {sx} {sy}) (end {ex} {ey}) (width {t.width:.3f}) (layer "F.Cu") (net {PWR_NET_ID[t.net]}) (uuid "{det_uuid(f"pseg_{idx}")}"))'
+        )
+    plines.append(')')
+    with open(os.path.join(proj_dir, "power_dist.kicad_pcb"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(plines) + "\n")
+
+
 # ---------------------------------------------------------------------------
 # 4. RS-274X ガーバー出力（単板 & 200x300 生基板パネル）
 # ---------------------------------------------------------------------------
@@ -904,14 +1136,13 @@ def _gcoord(v: float) -> int:
 
 def write_gerber_copper(
     path: str,
-    instances: list[tuple[BoardData, float, float]],
+    instances: list[tuple[BoardData, float, float, float]],
     title: str,
 ) -> None:
-    """F.Cu ガーバー（RS-274X）を書き出す。instances は (board, ox_mm, oy_mm) のリスト。"""
-    # 使用するアパーチャ（円: 線分用、矩形: パッド用）を収集
-    circles: list[float] = sorted({round(t.width, 4) for b, _, _ in instances for t in b.tracks})
+    """F.Cu ガーバー（RS-274X）を書き出す。instances は (board, board_h, ox_mm, oy_mm) のリスト。"""
+    circles: list[float] = sorted({round(t.width, 4) for b, _, _, _ in instances for t in b.tracks})
     rects: list[tuple[float, float]] = sorted(
-        {(round(p.w, 4), round(p.h, 4)) for b, _, _ in instances for p in b.pads}
+        {(round(p.w, 4), round(p.h, 4)) for b, _, _, _ in instances for p in b.pads}
     )
     ap_circle: dict[float, int] = {}
     ap_rect: dict[tuple[float, float], int] = {}
@@ -937,14 +1168,14 @@ def write_gerber_copper(
 
     body: list[str] = ["G01*"]
     cur_d = -1
-    for b, ox, oy in instances:
+    for b, bh, ox, oy in instances:
         # パッド（フラッシュ D03）
         for p in b.pads:
             dc = ap_rect[(round(p.w, 4), round(p.h, 4))]
             if dc != cur_d:
                 body.append(f"D{dc}*")
                 cur_d = dc
-            gx, gy = to_gerber(p.lx, p.dy)
+            gx, gy = round(p.lx, 4), round(p.dy + bh / 2.0, 4)
             body.append(f"X{_gcoord(ox + gx)}Y{_gcoord(oy + gy)}D03*")
         # 配線（移動 D02 -> 描画 D01）
         for t in b.tracks:
@@ -952,8 +1183,8 @@ def write_gerber_copper(
             if dc != cur_d:
                 body.append(f"D{dc}*")
                 cur_d = dc
-            gx1, gy1 = to_gerber(t.x1, t.y1)
-            gx2, gy2 = to_gerber(t.x2, t.y2)
+            gx1, gy1 = round(t.x1, 4), round(t.y1 + bh / 2.0, 4)
+            gx2, gy2 = round(t.x2, 4), round(t.y2 + bh / 2.0, 4)
             body.append(f"X{_gcoord(ox + gx1)}Y{_gcoord(oy + gy1)}D02*")
             body.append(f"X{_gcoord(ox + gx2)}Y{_gcoord(oy + gy2)}D01*")
     body.append("M02*")
@@ -1100,66 +1331,99 @@ def write_preview_svgs(out_dir: str, board: BoardData) -> None:
         )
 
     y_off = 220.0
-    svg_p.append(f'  <text x="0" y="{y_off - 4}" fill="#e2e8f0" font-size="7">生基板 2枚目（200×300mm FR-4 片面 1.6mm）: センサー基板 2枚 ＋ 取った駒置き場 2枚</text>')
+    svg_p.append(f'  <text x="0" y="{y_off - 4}" fill="#e2e8f0" font-size="7">生基板 2枚目（200×300mm FR-4 片面 1.6mm）: センサー 2枚 ＋ 置き場 2枚 ＋ 電源分岐基板 1枚</text>')
     svg_p.append(f'  <rect x="0" y="{y_off}" width="{STOCK_X}" height="{STOCK_Y}" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>')
-    for kind, idx_label, y0, h in p2_y:
-        fill = "#14532d" if kind == "sensor" else "#334155"
-        stroke = "#86efac" if kind == "sensor" else "#cbd5e1"
+    for kind, idx_label, y0, h, w in p2_y:
+        fill = "#14532d" if kind == "sensor" else ("#7c2d12" if kind == "power" else "#334155")
+        stroke = "#86efac" if kind == "sensor" else ("#fdba74" if kind == "power" else "#cbd5e1")
         svg_p.append(
-            f'  <rect x="{ox}" y="{y_off + y0}" width="{PCB_LEN}" height="{h}" fill="{fill}" stroke="{stroke}" stroke-width="0.6"/>'
+            f'  <rect x="{ox}" y="{y_off + y0}" width="{w}" height="{h}" fill="{fill}" stroke="{stroke}" stroke-width="0.6"/>'
         )
         svg_p.append(
-            f'  <text x="{STOCK_X / 2}" y="{y_off + y0 + h / 2 + 2}" fill="#f8fafc" font-size="6.5" text-anchor="middle">{idx_label} ({h:.1f} × 280.0 mm)</text>'
+            f'  <text x="{ox + w / 2}" y="{y_off + y0 + h / 2 + 2}" fill="#f8fafc" font-size="6.0" text-anchor="middle">{idx_label} ({h:.1f} × {w:.1f} mm)</text>'
         )
     svg_p.append("</svg>")
     with open(os.path.join(out_dir, "panels_200x300.svg"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(svg_p) + "\n")
 
+    # 電源分岐基板の単独プレビュー SVG
+    pwr = build_power_board()
+    pwr_colors = {"12V": "#ef4444", "5V": "#f59e0b", "3V3": "#ec4899", "GND": "#3b82f6"}
+    psvg = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="760" height="145" viewBox="-5 -6 {PWR_LEN + 10} {PWR_H + 12}" style="background:#111827;font-family:sans-serif">',
+        f'  <rect x="0" y="0" width="{PWR_LEN}" height="{PWR_H}" fill="#14532d" stroke="#86efac" stroke-width="0.3"/>',
+    ]
+    for t in pwr.tracks:
+        y1 = round(PWR_H / 2.0 - t.y1, 3)
+        y2 = round(PWR_H / 2.0 - t.y2, 3)
+        psvg.append(
+            f'  <line x1="{t.x1}" y1="{y1}" x2="{t.x2}" y2="{y2}" stroke="{pwr_colors[t.net]}" stroke-width="{t.width}" stroke-linecap="butt"/>'
+        )
+    for p in pwr.pads:
+        py = round(PWR_H / 2.0 - p.dy, 3)
+        psvg.append(
+            f'  <rect x="{p.lx - p.w / 2:.2f}" y="{py - p.h / 2:.2f}" width="{p.w:.2f}" height="{p.h:.2f}" fill="{pwr_colors[p.net]}" stroke="#fef08a" stroke-width="0.12"/>'
+        )
+    psvg.extend([
+        f'  <text x="28" y="{PWR_H / 2.0 - PWR_BUS_Y + 1.1:.2f}" fill="#ffffff" font-size="3.2" font-weight="bold" text-anchor="middle">+12V (DC入力 / TB67 / A4988×2 / 降圧)</text>',
+        f'  <text x="91.5" y="{PWR_H / 2.0 - PWR_BUS_Y + 1.1:.2f}" fill="#111827" font-size="3.0" font-weight="bold" text-anchor="middle">+5V (降圧 / 1000µF / 74AHCT / LED×7)</text>',
+        f'  <text x="154" y="{PWR_H / 2.0 - PWR_BUS_Y + 1.1:.2f}" fill="#ffffff" font-size="2.9" font-weight="bold" text-anchor="middle">+3.3V (ESP32 / MUX / センサー×7)</text>',
+        f'  <text x="90" y="{PWR_H / 2.0 + PWR_BUS_Y + 1.2:.2f}" fill="#ffffff" font-size="3.4" font-weight="bold" text-anchor="middle">共通 GND バス（12V / 5V / 3.3V / LED×7 / センサー×7 スター接地）</text>',
+        '</svg>',
+    ])
+    with open(os.path.join(out_dir, "power_dist.svg"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(psvg) + "\n")
 
-def panel_layouts() -> tuple[list[float], list[tuple[str, str, float, float]]]:
-    """200x300mm 生基板 2 枚の Y 配置（下端からの mm）を返す。"""
+
+def panel_layouts() -> tuple[list[float], list[tuple[str, str, float, float, float]]]:
+    """200x300mm 生基板 2 枚の配置を返す。p2 は (kind, label, y0, h, w)。"""
     # 1枚目: センサー基板 5枚
     total1 = 5 * PCB_H + 4 * PANEL_GAP  # 181.0
     m1 = (STOCK_Y - total1) / 2.0       # 9.5
     p1 = [round(m1 + i * (PCB_H + PANEL_GAP), 3) for i in range(5)]
 
-    # 2枚目: センサー基板 2枚 + 取った駒置き場 2枚
+    # 2枚目: センサー基板 2枚 + 取った駒置き場 2枚 + 電源分岐基板 1枚（合計 190.0mm、上下余白各 5.0mm）
     items2 = [
-        ("sensor", "センサー基板 #6", PCB_H),
-        ("sensor", "センサー基板 #7", PCB_H),
-        ("reserve", "取った駒置き場（r=-1 機械側）", RESERVE_H),
-        ("reserve", "取った駒置き場（r=7 人間側）", RESERVE_H),
+        ("sensor", "センサー基板 #6", PCB_H, PCB_LEN),
+        ("sensor", "センサー基板 #7", PCB_H, PCB_LEN),
+        ("reserve", "取った駒置き場（r=-1 機械側）", RESERVE_H, PCB_LEN),
+        ("reserve", "取った駒置き場（r=7 人間側）", RESERVE_H, PCB_LEN),
+        ("power", "電源分岐基板 (12V/5V/3.3V/GND)", PWR_H, PWR_LEN),
     ]
-    total2 = sum(h for _, _, h in items2) + (len(items2) - 1) * PANEL_GAP  # 164.0
-    y = (STOCK_Y - total2) / 2.0  # 18.0
-    p2: list[tuple[str, str, float, float]] = []
-    for kind, label, h in items2:
-        p2.append((kind, label, round(y, 3), h))
+    total2 = sum(h for _, _, h, _ in items2) + (len(items2) - 1) * PANEL_GAP  # 190.0
+    y = (STOCK_Y - total2) / 2.0  # 5.0
+    p2: list[tuple[str, str, float, float, float]] = []
+    for kind, label, h, w in items2:
+        p2.append((kind, label, round(y, 3), h, w))
         y += h + PANEL_GAP
     return p1, p2
 
 
 def main() -> None:
     board = build_board()
+    pwr = build_power_board()
 
     proj_dir = os.path.join(HERE, "sensor_row")
+    pwr_dir = os.path.join(HERE, "power_dist")
     gerb_dir = os.path.join(HERE, "gerber")
     prev_dir = os.path.join(HERE, "preview")
     os.makedirs(proj_dir, exist_ok=True)
+    os.makedirs(pwr_dir, exist_ok=True)
     os.makedirs(gerb_dir, exist_ok=True)
     os.makedirs(prev_dir, exist_ok=True)
 
-    # KiCad プロジェクト一式
+    # KiCad プロジェクト一式（センサー基板 + 電源分岐基板）
     write_kicad_pro(os.path.join(proj_dir, "sensor_row.kicad_pro"))
     write_kicad_sch(os.path.join(proj_dir, "sensor_row.kicad_sch"))
     write_kicad_pcb(os.path.join(proj_dir, "sensor_row.kicad_pcb"), board)
     write_kicad_fp_lib(proj_dir, board)
     write_kicad_sym_lib(proj_dir)
+    write_power_kicad_project(pwr_dir, pwr)
 
-    # 単板ガーバー
+    # 単板ガーバー（センサー基板・電源分岐基板）
     write_gerber_copper(
         os.path.join(gerb_dir, "sensor_row-F_Cu.gbr"),
-        [(board, 0.0, 0.0)],
+        [(board, PCB_H, 0.0, 0.0)],
         "Hasami Shogi Sensor Row - Single Board F.Cu",
     )
     write_gerber_outline(
@@ -1167,13 +1431,23 @@ def main() -> None:
         [(0.0, 0.0, PCB_LEN, PCB_H)],
         "Hasami Shogi Sensor Row - Single Board Edge.Cuts",
     )
+    write_gerber_copper(
+        os.path.join(gerb_dir, "power_dist-F_Cu.gbr"),
+        [(pwr, PWR_H, 0.0, 0.0)],
+        "Hasami Shogi Power Dist - Single Board F.Cu",
+    )
+    write_gerber_outline(
+        os.path.join(gerb_dir, "power_dist-Edge_Cuts.gbr"),
+        [(0.0, 0.0, PWR_LEN, PWR_H)],
+        "Hasami Shogi Power Dist - Single Board Edge.Cuts",
+    )
 
     # 200x300 生基板パネル 1 & 2 ガーバー
     p1_y, p2_y = panel_layouts()
     ox = (STOCK_X - PCB_LEN) / 2.0
     write_gerber_copper(
         os.path.join(gerb_dir, "panel1_5rows-F_Cu.gbr"),
-        [(board, ox, y0) for y0 in p1_y],
+        [(board, PCB_H, ox, y0) for y0 in p1_y],
         "Panel 1 (200x300): 5x Sensor Rows F.Cu",
     )
     write_gerber_outline(
@@ -1181,22 +1455,28 @@ def main() -> None:
         [(ox, y0, PCB_LEN, PCB_H) for y0 in p1_y],
         "Panel 1 (200x300): 5x Sensor Rows Edge.Cuts",
     )
+    p2_copper = []
+    for kind, _, y0, h, _ in p2_y:
+        if kind == "sensor":
+            p2_copper.append((board, PCB_H, ox, y0))
+        elif kind == "power":
+            p2_copper.append((pwr, PWR_H, ox, y0))
     write_gerber_copper(
         os.path.join(gerb_dir, "panel2_2rows_2res-F_Cu.gbr"),
-        [(board, ox, y0) for kind, _, y0, _ in p2_y if kind == "sensor"],
-        "Panel 2 (200x300): 2x Sensor Rows + 2x Reserve Strips F.Cu",
+        p2_copper,
+        "Panel 2 (200x300): 2x Sensor Rows + 2x Reserve Strips + 1x Power Dist F.Cu",
     )
     write_gerber_outline(
         os.path.join(gerb_dir, "panel2_2rows_2res-Edge_Cuts.gbr"),
-        [(ox, y0, PCB_LEN, h) for _, _, y0, h in p2_y],
-        "Panel 2 (200x300): 2x Sensor Rows + 2x Reserve Strips Edge.Cuts",
+        [(ox, y0, w, h) for _, _, y0, h, w in p2_y],
+        "Panel 2 (200x300): 2x Sensor Rows + 2x Reserve Strips + 1x Power Dist Edge.Cuts",
     )
 
     # 確認用 SVG
     write_preview_svgs(prev_dir, board)
 
-    print(f"生成完了: pads={len(board.pads)}, segments={len(board.tracks)}")
-    print(f"  KiCad:  {proj_dir}")
+    print(f"生成完了: sensor_row(pads={len(board.pads)}, segs={len(board.tracks)}), power_dist(pads={len(pwr.pads)}, segs={len(pwr.tracks)})")
+    print(f"  KiCad:  {proj_dir}, {pwr_dir}")
     print(f"  Gerber: {gerb_dir}")
     print(f"  SVG:    {prev_dir}")
 

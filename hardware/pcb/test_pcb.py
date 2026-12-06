@@ -289,12 +289,13 @@ def test_alignment_with_board_dims(board: pcb.BoardData):
 
 
 def test_panels_fit_stock_and_lpkf():
-    """200x300mm 生基板 2 枚が LPKF 加工範囲（229x305mm）に収まり、計 7+2 枚取れること。"""
+    """200x300mm 生基板 2 枚が LPKF 加工範囲（229x305mm）に収まり、計 7+2+1 枚取れること。"""
     assert pcb.STOCK_Y <= 229.0 and pcb.STOCK_X <= 305.0
     p1, p2 = pcb.panel_layouts()
     assert len(p1) == 5
-    assert sum(1 for k, _, _, _ in p2 if k == "sensor") == 2
-    assert sum(1 for k, _, _, _ in p2 if k == "reserve") == 2
+    assert sum(1 for k, _, _, _, _ in p2 if k == "sensor") == 2
+    assert sum(1 for k, _, _, _, _ in p2 if k == "reserve") == 2
+    assert sum(1 for k, _, _, _, _ in p2 if k == "power") == 1
 
     # 1枚目: 重なりなし・枠内
     assert p1[0] >= 5.0
@@ -305,8 +306,45 @@ def test_panels_fit_stock_and_lpkf():
     # 2枚目: 重なりなし・枠内
     assert p2[0][2] >= 5.0
     assert p2[-1][2] + p2[-1][3] <= pcb.STOCK_Y - 5.0
-    for (_, _, y0, h0), (_, _, y1, _) in zip(p2, p2[1:]):
+    for (_, _, y0, h0, w0), (_, _, y1, _, _) in zip(p2, p2[1:]):
+        assert w0 <= pcb.PCB_LEN + 1e-6
         assert y1 - (y0 + h0) >= pcb.PANEL_GAP - 1e-6
+
+
+def test_power_dist_board_drc_and_files():
+    """電源分岐基板（22x180mm）のクリアランス（>=4.0mm）・外形・生成ファイルを検証。"""
+    pwr = pcb.build_power_board()
+    assert {p.net for p in pwr.pads} == {"12V", "5V", "3V3", "GND"}
+    # 異ネット間クリアランス（大きく 4.0mm 以上）
+    for i, a in enumerate(pwr.pads):
+        for b in pwr.pads[i + 1:]:
+            if a.net != b.net:
+                assert rect_to_rect_dist(*pad_rect(a), *pad_rect(b)) >= 4.0
+    for i, t1 in enumerate(pwr.tracks):
+        for t2 in pwr.tracks[i + 1:]:
+            if t1.net != t2.net:
+                assert seg_to_seg_dist(t1, t2) - (t1.width + t2.width) / 2.0 >= 4.0
+    # 外形クリアランス >= 2.0mm
+    half_h = pcb.PWR_H / 2.0
+    for p in pwr.pads:
+        x0, y0, x1, y1 = pad_rect(p)
+        assert x0 >= 2.0 and x1 <= pcb.PWR_LEN - 2.0
+        assert y0 >= -half_h + 2.0 and y1 <= half_h - 2.0
+    # KiCad・ガーバー生成チェック
+    for rel in (
+        os.path.join("power_dist", "power_dist.kicad_pro"),
+        os.path.join("power_dist", "power_dist.kicad_sch"),
+        os.path.join("power_dist", "power_dist.kicad_pcb"),
+        os.path.join("gerber", "power_dist-F_Cu.gbr"),
+        os.path.join("gerber", "power_dist-Edge_Cuts.gbr"),
+    ):
+        assert os.path.exists(os.path.join(HERE, rel)), f"未生成: {rel}"
+    for rel in (
+        os.path.join("power_dist", "power_dist.kicad_sch"),
+        os.path.join("power_dist", "power_dist.kicad_pcb"),
+    ):
+        with open(os.path.join(HERE, rel), encoding="utf-8") as f:
+            assert _balanced_sexpr(f.read()), f"S 式のカッコ不一致: {rel}"
 
 
 # ---------------------------------------------------------------------------

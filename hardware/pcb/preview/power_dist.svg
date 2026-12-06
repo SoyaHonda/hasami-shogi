@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="145" viewBox="-5 -6 190.0 34.0" style="background:#111827;font-family:sans-serif">
+  <rect x="0" y="0" width="180.0" height="22.0" fill="#14532d" stroke="#86efac" stroke-width="0.3"/>
+  <line x1="8.0" y1="5.5" x2="48.0" y2="5.5" stroke="#ef4444" stroke-width="6.0" stroke-linecap="butt"/>
+  <line x1="60.0" y1="5.5" x2="123.0" y2="5.5" stroke="#f59e0b" stroke-width="6.0" stroke-linecap="butt"/>
+  <line x1="134.0" y1="5.5" x2="174.0" y2="5.5" stroke="#ec4899" stroke-width="6.0" stroke-linecap="butt"/>
+  <line x1="8.0" y1="16.5" x2="174.0" y2="16.5" stroke="#3b82f6" stroke-width="6.0" stroke-linecap="butt"/>
+  <rect x="5.00" y="2.50" width="6.00" height="6.00" fill="#ef4444" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="15.00" y="2.50" width="6.00" height="6.00" fill="#ef4444" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="25.00" y="2.50" width="6.00" height="6.00" fill="#ef4444" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="35.00" y="2.50" width="6.00" height="6.00" fill="#ef4444" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="45.00" y="2.50" width="6.00" height="6.00" fill="#ef4444" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="57.50" y="2.50" width="5.00" height="6.00" fill="#f59e0b" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="64.50" y="2.50" width="5.00" height="6.00" fill="#f59e0b" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="71.50" y="2.50" width="5.00" height="6.00" fill="#f59e0b" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="78.50" y="2.50" width="5.00" height="6.00" fill="#f59e0b" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="85.50" y="2.50" width="5.00" height="6.00" fill="#f59e0b" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="92.50" y="2.50" width="5.00" height="6.00" fill="#f59e0b" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="99.50" y="2.50" width="5.00" height="6.00" fill="#f59e0b" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="106.50" y="2.50" width="5.00" height="6.00" fill="#f59e0b" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="113.50" y="2.50" width="5.00" height="6.00" fill="#f59e0b" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="120.50" y="2.50" width="5.00" height="6.00" fill="#f59e0b" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="132.00" y="2.50" width="4.00" height="6.00" fill="#ec4899" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="137.00" y="2.50" width="4.00" height="6.00" fill="#ec4899" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="142.00" y="2.50" width="4.00" height="6.00" fill="#ec4899" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="147.00" y="2.50" width="4.00" height="6.00" fill="#ec4899" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="152.00" y="2.50" width="4.00" height="6.00" fill="#ec4899" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="157.00" y="2.50" width="4.00" height="6.00" fill="#ec4899" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="162.00" y="2.50" width="4.00" height="6.00" fill="#ec4899" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="167.00" y="2.50" width="4.00" height="6.00" fill="#ec4899" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="172.00" y="2.50" width="4.00" height="6.00" fill="#ec4899" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="5.00" y="13.50" width="6.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="15.00" y="13.50" width="6.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="25.00" y="13.50" width="6.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="35.00" y="13.50" width="6.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="45.00" y="13.50" width="6.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="57.50" y="13.50" width="5.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="64.50" y="13.50" width="5.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="71.50" y="13.50" width="5.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="78.50" y="13.50" width="5.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="85.50" y="13.50" width="5.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="92.50" y="13.50" width="5.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="99.50" y="13.50" width="5.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="106.50" y="13.50" width="5.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="113.50" y="13.50" width="5.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="120.50" y="13.50" width="5.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="132.00" y="13.50" width="4.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="137.00" y="13.50" width="4.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="142.00" y="13.50" width="4.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="147.00" y="13.50" width="4.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="152.00" y="13.50" width="4.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="157.00" y="13.50" width="4.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="162.00" y="13.50" width="4.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="167.00" y="13.50" width="4.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <rect x="172.00" y="13.50" width="4.00" height="6.00" fill="#3b82f6" stroke="#fef08a" stroke-width="0.12"/>
+  <text x="28" y="6.60" fill="#ffffff" font-size="3.2" font-weight="bold" text-anchor="middle">+12V (DC入力 / TB67 / A4988×2 / 降圧)</text>
+  <text x="91.5" y="6.60" fill="#111827" font-size="3.0" font-weight="bold" text-anchor="middle">+5V (降圧 / 1000µF / 74AHCT / LED×7)</text>
+  <text x="154" y="6.60" fill="#ffffff" font-size="2.9" font-weight="bold" text-anchor="middle">+3.3V (ESP32 / MUX / センサー×7)</text>
+  <text x="90" y="17.70" fill="#ffffff" font-size="3.4" font-weight="bold" text-anchor="middle">共通 GND バス（12V / 5V / 3.3V / LED×7 / センサー×7 スター接地）</text>
+</svg>

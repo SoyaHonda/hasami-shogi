@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "HasamiPwr")(type "KiCad")(uri "${KIPRJMOD}/HasamiPwr.kicad_sym")(options "")(descr "Power dist symbols"))
+)

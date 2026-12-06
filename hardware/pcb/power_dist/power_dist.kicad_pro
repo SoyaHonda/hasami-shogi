@@ -1,0 +1,57 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.6,
+        "min_copper_edge_clearance": 0.5,
+        "min_track_width": 0.6
+      }
+    },
+    "layer_presets": []
+  },
+  "boards": [],
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "power_dist.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "clearance": 0.6,
+        "name": "Default",
+        "track_width": 6.0
+      }
+    ],
+    "meta": {
+      "version": 3
+    },
+    "net_colors": null,
+    "netclass_assignments": {},
+    "netclass_patterns": []
+  },
+  "pcbnew": {
+    "last_paths": {},
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": [],
+    "meta": {
+      "version": 1
+    }
+  },
+  "sheets": [
+    [
+      "bc1d9a50-c554-5cf7-8519-f5dd74a25954",
+      ""
+    ]
+  ],
+  "text_variables": {}
+}

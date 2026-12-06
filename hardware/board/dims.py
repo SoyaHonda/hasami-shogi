@@ -103,12 +103,12 @@ SWITCH_OP = 10.7                 # operating position from the holes (hinge leve
 SWITCH_REACH = SWITCH_OP - (SWITCH[1] - SWITCH_HOLE_UP)   # 3.4: lever trips this far beyond the body
 SWITCH_TERMINALS = 6.0           # terminals and soldered wires behind the body's terminal side
 
-# Frame (wood, cut at a home centre).
-FRAME_T = 12.0
+# Frame (wood: 9 mm plywood already on hand).
+FRAME_T = 9.0
 Z_WALL_TOP = 111.0
 FRAME_IN_X = (-110.1, 309.9)
 FRAME_IN_Y = (-111.6, 308.4)
-BASE_CORNER = (FRAME_IN_X[0] - FRAME_T, FRAME_IN_Y[0] - FRAME_T)   # (-122.1, -123.6)
+BASE_CORNER = (FRAME_IN_X[0] - FRAME_T, FRAME_IN_Y[0] - FRAME_T)   # (-119.1, -120.6)
 BAR = 15.0
 BAR_X = (-32.0, 232.0)
 
