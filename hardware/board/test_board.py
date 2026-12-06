@@ -66,3 +66,26 @@ def test_shaft_support(slotted):
     assert contains(s, [[0, 5, z + 8]]) == [False]                    # clamp slit
     assert contains(s, [[14, 5, 1.5]]) == [False]                     # wood screw hole
     assert contains(s, [[16.5, 5, 1.5]]) == [not slotted]             # slot +-3 along x on the right rail
+
+
+@pytest.mark.parametrize("left", [True, False])
+def test_y_block(left):
+    b = parts.y_block(left)
+    s = 1 if left else -1
+    ty = dims.TUBE_Y
+    assert contains(b, [[0, 25, 20], [0, -25, 20], [0, 25, 20 - 9]]) == [False, False, True]   # Y bushings
+    assert contains(b, [[0, 20, 73], [0, -20, 73], [0, 20, 67]]) == [False, False, True]      # X shafts in the pillars
+    assert contains(b, [[s * 6, ty, 55], [s * -4, ty, 55]]) == [False, True]                  # cross bar socket, 10 deep
+    if left:
+        zf = dims.Z_X_SHAFT - dims.PULLEY_TEETH_UP
+        assert contains(b, [[36.5, 0, zf + 2], [36.5 + 18, 0, zf + 2]]) == [False, True]   # motor plate
+    else:
+        zi = dims.Z_X_SHAFT - 4.5 - 1.0
+        assert contains(b, [[-30, 0, zi - 2], [-38, 0, zi - 2]]) == [False, True]          # idler slot
+        assert contains(b, [[0, 0, zi - 2]]) == [True]                                    # plate from the outer face
+
+
+def test_y_block_shaft_holes_differ():
+    l, r = parts.y_block(True), parts.y_block(False)
+    assert contains(l, [[0, 24.2, 72.5]]) == [True]    # 8.2: clamps
+    assert contains(r, [[0, 24.2, 72.5]]) == [False]   # 8.6: slides

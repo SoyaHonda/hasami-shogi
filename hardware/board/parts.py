@@ -29,3 +29,58 @@ def shaft_support(slotted):
     for x in (-14, 14):
         part -= slot(x, g / 2, -1, 5, WOOD_SCREW, 6, "x") if slotted else cyl(x, g / 2, -1, 5, WOOD_SCREW)
     return part
+
+
+def y_block(left):
+    """One end of the bridge: rides a Y shaft on two bushings, holds the X shafts and the
+    cross bar. Frame: x = 0 on the Y shaft, y = 0 at the bridge centre, z as on the base.
+    Inward is +x on the left block, -x on the right. A frame, not a solid block (to save
+    printing time): a bushing housing along the Y shaft, a pillar under each X shaft and a
+    boss round the cross bar's socket, all BLOCK_W wide in x, so they print flat on the outer
+    face with the inner face up. The left block carries the X motor (hung under a plate,
+    shaft up) and the X switch; the right one the X idler."""
+    s = 1 if left else -1
+    hw, hl = BLOCK_W / 2, BLOCK_L / 2
+    top = Z_X_SHAFT + 10
+    part = box(-hw, -hl, 8, hw, hl, Z_Y_SHAFT + 12)                    # bushing housing
+    for y in (-X_SHAFT_DY, X_SHAFT_DY):
+        part += box(-hw, y - 7, 8, hw, y + 7, top)                    # pillars
+    part += box(-hw, TUBE_Y - 8, Z_TUBE0 - 5, hw, TUBE_Y + 8, Z_TUBE1 + 5)   # socket boss
+    for y0, y1 in ((-hl - 1, -hl + 25), (hl - 25, hl + 1)):
+        part -= cyl_y(0, Z_Y_SHAFT, y0, y1, BUSHING_POCKET)
+    part -= cyl_y(0, Z_Y_SHAFT, -hl - 1, hl + 1, 10.0)
+    zc = Z_X_SHAFT + 6
+    for y in (-X_SHAFT_DY, X_SHAFT_DY):
+        if left:
+            part -= cyl_x(y, Z_X_SHAFT, -hw - 1, hw + 1, SHAFT_HOLE)
+            part -= box(-hw - 1, y - 0.75, Z_X_SHAFT, hw + 1, y + 0.75, top + 1)
+            face = y + 8 if y > 0 else y - 8            # screw head on the pillar's outer face
+            a, b = sorted((face, y))
+            part -= cyl_y(0, zc, a, b, M3_CLEAR)
+            a, b = sorted((y, y - 6 if y > 0 else y + 6))
+            part -= cyl_y(0, zc, a, b, M3_TAP)
+        else:
+            part -= cyl_x(y, Z_X_SHAFT, -hw - 1, hw + 1, SHAFT_FREE)
+    xa, xb = sorted((s * hw, s * (hw - 10)))
+    part -= box(xa - (1 if s < 0 else 0), TUBE_Y - TUBE_HOLE / 2, Z_TUBE0 - 0.2,
+                xb + (1 if s > 0 else 0), TUBE_Y + TUBE_HOLE / 2, Z_TUBE1 + 0.2)
+    if left:
+        zf = Z_X_SHAFT - PULLEY_TEETH_UP
+        mx = X_MOTOR_DX
+        part += box(-hw, -hl, zf, mx + 21.5, 22, zf + MOUNT_T)           # from the outer face: no bridge; to -40 for the switch
+        part -= cyl(mx, 0, zf - 1, zf + MOUNT_T + 1, MOTOR_BOSS + 1)
+        for dx in (-MOTOR_HOLES / 2, MOTOR_HOLES / 2):
+            for dy in (-MOTOR_HOLES / 2, MOTOR_HOLES / 2):
+                part -= cyl(mx + dx, dy, zf - 1, zf + MOUNT_T + 1, M3_CLEAR)
+        # X switch lying on the plate beside the motor (y -38.3..-18.5, clear of the pulley,
+        # the belt and the motor screws): its length along y, its lever face towards +x (the
+        # head), its holes 2.9 in from the terminal side (-x), through the plate outside the
+        # motor's outline so M2 nuts fit underneath.
+        hx = X_SWITCH_DX - SWITCH[1] / 2 + SWITCH_HOLE_UP
+        for dy in (-SWITCH_HOLES / 2, SWITCH_HOLES / 2):
+            part -= cyl(hx, X_SWITCH_DY + dy, zf - 1, zf + MOUNT_T + 1, M2_CLEAR)
+    else:
+        zi = Z_X_SHAFT - 4.5 - 1.0                                    # 67.5: under the pulley and a washer
+        part += box(-40, -14, zi - MOUNT_T, hw, 14, zi)                # from the outer face; reaches the pillars
+        part -= slot(X_IDLER_DX, 0, zi - MOUNT_T - 1, zi + 1, M5_CLEAR, 8, "x")
+    return part
