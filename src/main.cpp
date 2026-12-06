@@ -120,12 +120,41 @@ void setMagnet(MagnetMode m) { gantry.magnet(m); }
 
 bool magnetOn() { return magnet.mode() != MagnetMode::Off; }
 
+// 連続通電上限による自動遮断を検知してシリアルへ 1 回通知する。
+bool magnetTimeoutLogged = false;
+void updateMagnet(uint32_t now) {
+  magnet.update(now);
+  if (magnet.timedOut()) {
+    if (!magnetTimeoutLogged) {
+      magnetTimeoutLogged = true;
+      Serial.printf("magnet: max on-time (%lu ms) reached, turned off\n",
+                    static_cast<unsigned long>(magnet.maxOnMs()));
+    }
+  } else {
+    magnetTimeoutLogged = false;
+  }
+}
+
+// 一時停止中に連続通電上限で電磁石が切れていた場合、再開時に進行中ジョブの駒を再吸着する。
+void reengageMagnetIfTimedOut() {
+  if (!magnet.timedOut()) return;
+  const JobView j = controller.job();
+  if (!j.active || j.stage == Stage::Travel) return;
+  MagnetMode want = MagnetMode::PullMachine;
+  if (j.removing && j.pieceId >= 1 && j.pieceId <= game.pieceCount()) {
+    if (game.pieces()[j.pieceId - 1].side == HUMAN) want = MagnetMode::PullHuman;
+  }
+  setMagnet(want);
+  magnetTimeoutLogged = false;
+  Serial.println("magnet: re-engaged after mismatch resume");
+}
+
 // Background work while a command waits: keep scanning with the hold zone, and
-// let the magnet drop from boost to hold duty.
+// let the magnet drop from boost to hold duty (and enforce the max on-time).
 void service() {
   const uint32_t now = millis();
   gantry.update(now);
-  magnet.update(now);
+  updateMagnet(now);
   scanner.setHold(magnetOn(), gantry.headR(), gantry.headC());
   scanner.update(now);
 }
@@ -472,6 +501,7 @@ void checkMismatch(uint32_t now) {
     }
     if (game.mismatch() && now - agreeSince >= MISMATCH_MS) {
       game.resumeFromMismatch(now);
+      reengageMagnetIfTimedOut();
       resyncDue = true;
       Serial.println("mismatch: resumed");
     }
@@ -546,7 +576,7 @@ void serviceGame() {
   game.tick(now);
   controller.update(now);
   gantry.update(now);
-  magnet.update(now);  // boost -> hold duty (Magnet::BOOST_MS)
+  updateMagnet(now);  // boost -> hold duty, max on-time safety cutoff
   scanner.setHold(magnetOn(), gantry.headR(), gantry.headC());
   serviceThink(now);
   if (now - lastLedMs >= LED_PERIOD_MS) {

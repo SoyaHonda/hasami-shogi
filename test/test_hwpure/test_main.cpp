@@ -3,6 +3,7 @@
 #include "BoardWatcher.h"
 #include "HallClassify.h"
 #include "LedIndex.h"
+#include "MagnetControl.h"
 
 void setUp() {}
 void tearDown() {}
@@ -350,6 +351,108 @@ static void test_watch_resync_keeps_machine_touch() {
   TEST_ASSERT_EQUAL_INT(4, w.update(sen, exp, mc, 20, ev));
 }
 
+// 電磁石: ブースト (300ms) -> 保持デューティ (200)、同一モードの再指示では再ブーストしない。
+static void test_magnet_boost_and_hold() {
+  MagnetControl mc;
+  mc.reset();
+  TEST_ASSERT_EQUAL_INT(static_cast<int>(MagnetMode::Off), static_cast<int>(mc.mode()));
+  TEST_ASSERT_EQUAL_UINT32(0, mc.duty());
+  TEST_ASSERT_TRUE(mc.set(MagnetMode::PullMachine, 1000));
+  TEST_ASSERT_EQUAL_UINT32(MagnetControl::PULL_DUTY, mc.duty());
+  TEST_ASSERT_FALSE(mc.update(1299));
+  TEST_ASSERT_EQUAL_UINT32(MagnetControl::PULL_DUTY, mc.duty());
+  TEST_ASSERT_TRUE(mc.update(1300));
+  TEST_ASSERT_EQUAL_UINT32(MagnetControl::HOLD_DUTY, mc.duty());
+  // 同一モードの再指示では再ブーストしない
+  TEST_ASSERT_FALSE(mc.set(MagnetMode::PullMachine, 1500));
+  TEST_ASSERT_EQUAL_UINT32(MagnetControl::HOLD_DUTY, mc.duty());
+}
+
+// 電磁石: 連続通電上限（60 秒）で自動 Off・timedOut() 通知、再指示で復帰。
+static void test_magnet_max_on_cutoff() {
+  MagnetControl mc;
+  mc.reset();
+  TEST_ASSERT_TRUE(mc.set(MagnetMode::PullHuman, 1000));
+  TEST_ASSERT_TRUE(mc.update(1300));  // 保持へ
+  TEST_ASSERT_FALSE(mc.update(1000 + MagnetControl::MAX_ON_MS - 1));
+  TEST_ASSERT_EQUAL_INT(static_cast<int>(MagnetMode::PullHuman), static_cast<int>(mc.mode()));
+  TEST_ASSERT_FALSE(mc.timedOut());
+  // 上限到達で強制 Off
+  TEST_ASSERT_TRUE(mc.update(1000 + MagnetControl::MAX_ON_MS));
+  TEST_ASSERT_EQUAL_INT(static_cast<int>(MagnetMode::Off), static_cast<int>(mc.mode()));
+  TEST_ASSERT_EQUAL_UINT32(0, mc.duty());
+  TEST_ASSERT_TRUE(mc.timedOut());
+  TEST_ASSERT_EQUAL_UINT32(0, mc.onMs(1000 + MagnetControl::MAX_ON_MS + 500));
+  TEST_ASSERT_EQUAL_UINT32(MagnetControl::MAX_ON_MS, mc.totalOnMs(1000 + MagnetControl::MAX_ON_MS + 500));
+  // 以降 update() しても再通電しない
+  TEST_ASSERT_FALSE(mc.update(1000 + MagnetControl::MAX_ON_MS + 5000));
+  TEST_ASSERT_EQUAL_INT(static_cast<int>(MagnetMode::Off), static_cast<int>(mc.mode()));
+  // 新たな set(Pull) で再通電・timedOut 解除
+  TEST_ASSERT_TRUE(mc.set(MagnetMode::PullHuman, 70000));
+  TEST_ASSERT_FALSE(mc.timedOut());
+  TEST_ASSERT_EQUAL_UINT32(MagnetControl::PULL_DUTY, mc.duty());
+}
+
+// 電磁石: RepelWeak も上限で切れ、途中の Off で連続通電タイマーがリセットされる。
+static void test_magnet_repel_and_off_resets_timer() {
+  MagnetControl mc;
+  mc.reset();
+  mc.set(MagnetMode::PullMachine, 0);
+  mc.update(50000);
+  TEST_ASSERT_EQUAL_INT(static_cast<int>(MagnetMode::PullMachine), static_cast<int>(mc.mode()));
+  mc.set(MagnetMode::Off, 50000);
+  // 再通電からさらに 50 秒（累計 100 秒でも連続 50 秒なので切れない）
+  mc.set(MagnetMode::PullMachine, 51000);
+  mc.update(100999);
+  TEST_ASSERT_EQUAL_INT(static_cast<int>(MagnetMode::PullMachine), static_cast<int>(mc.mode()));
+  TEST_ASSERT_FALSE(mc.timedOut());
+  mc.set(MagnetMode::Off, 101000);
+  // RepelWeak も上限で自動 Off
+  mc.set(MagnetMode::RepelWeak, 200000);
+  TEST_ASSERT_FALSE(mc.update(200000 + MagnetControl::MAX_ON_MS - 1));
+  TEST_ASSERT_TRUE(mc.update(200000 + MagnetControl::MAX_ON_MS));
+  TEST_ASSERT_TRUE(mc.timedOut());
+  TEST_ASSERT_EQUAL_INT(static_cast<int>(MagnetMode::Off), static_cast<int>(mc.mode()));
+}
+
+// 電磁石: 測定用 drive() は上限や保持に干渉されず、set() に戻ると連続通電上限が再び効く。
+static void test_magnet_drive_bypasses_cutoff() {
+  MagnetControl mc;
+  mc.reset();
+  TEST_ASSERT_TRUE(mc.drive(MagnetMode::PullMachine, 255, 0));
+  TEST_ASSERT_FALSE(mc.update(120000));
+  TEST_ASSERT_EQUAL_INT(static_cast<int>(MagnetMode::PullMachine), static_cast<int>(mc.mode()));
+  TEST_ASSERT_EQUAL_UINT32(255, mc.duty());
+  TEST_ASSERT_FALSE(mc.timedOut());
+  // 既に 60 秒超の drive() 直後に Off を挟まず set() すると安全のため即座に切れる
+  TEST_ASSERT_FALSE(mc.set(MagnetMode::PullMachine, 120000));
+  TEST_ASSERT_TRUE(mc.update(120001));
+  TEST_ASSERT_TRUE(mc.timedOut());
+  TEST_ASSERT_EQUAL_INT(static_cast<int>(MagnetMode::Off), static_cast<int>(mc.mode()));
+  // 上限未満の drive() (10 秒) から set() に戻すと 300ms 後に保持へ落ち、通算 60 秒で切れる
+  mc.reset();
+  TEST_ASSERT_TRUE(mc.drive(MagnetMode::PullMachine, 255, 0));
+  TEST_ASSERT_FALSE(mc.set(MagnetMode::PullMachine, 10000));
+  TEST_ASSERT_TRUE(mc.update(10300));
+  TEST_ASSERT_EQUAL_UINT32(MagnetControl::HOLD_DUTY, mc.duty());
+  TEST_ASSERT_TRUE(mc.update(MagnetControl::MAX_ON_MS));
+  TEST_ASSERT_TRUE(mc.timedOut());
+}
+
+// 電磁石: millis() の 32-bit 折り返しをまたいでもブースト・上限が正しく働く。
+static void test_magnet_wraparound() {
+  MagnetControl mc;
+  mc.reset();
+  const uint32_t t0 = 0xFFFFFF00u;
+  mc.set(MagnetMode::PullMachine, t0);
+  TEST_ASSERT_FALSE(mc.update(t0 + 299u));
+  TEST_ASSERT_TRUE(mc.update(t0 + 300u));
+  TEST_ASSERT_EQUAL_UINT32(MagnetControl::HOLD_DUTY, mc.duty());
+  TEST_ASSERT_FALSE(mc.update(t0 + MagnetControl::MAX_ON_MS - 1u));
+  TEST_ASSERT_TRUE(mc.update(t0 + MagnetControl::MAX_ON_MS));
+  TEST_ASSERT_TRUE(mc.timedOut());
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_classify_thresholds);
@@ -371,5 +474,10 @@ int main(int, char**) {
   RUN_TEST(test_watch_place_carries_first_sighting);
   RUN_TEST(test_watch_resync_reports_again);
   RUN_TEST(test_watch_resync_keeps_machine_touch);
+  RUN_TEST(test_magnet_boost_and_hold);
+  RUN_TEST(test_magnet_max_on_cutoff);
+  RUN_TEST(test_magnet_repel_and_off_resets_timer);
+  RUN_TEST(test_magnet_drive_bypasses_cutoff);
+  RUN_TEST(test_magnet_wraparound);
   return UNITY_END();
 }
