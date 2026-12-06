@@ -16,18 +16,21 @@
 // switch to a Pull mode the magnet runs at PULL_DUTY for BOOST_MS (to grab the
 // piece across the gap) and then at the hold duty (HOLD_DUTY until changed
 // with setHoldDuty). update(now) applies the drop, so call it from the main
-// loop. With the hold duty equal to PULL_DUTY (the default) nothing is written
+// loop. With the hold duty set equal to PULL_DUTY (`hold 255`) nothing is written
 // after the boost: the drive is the same as without boost and hold.
 class Magnet {
  public:
   static constexpr uint32_t PWM_FREQ_HZ = 20000;
   static constexpr uint8_t PWM_BITS = 8;
   static constexpr uint32_t MAX_DUTY = (1u << PWM_BITS) - 1;
-  // Duty values (8-bit) and boost time. PROVISIONAL: tune on the one-square
-  // prototype (docs/board/test-log.md).
+  // Duty values (8-bit) and boost time, from the one-square prototype
+  // (docs/board/test-log.md, 2026-12-06): with the boost the piece followed a
+  // hand-moved sled at 33 and 67 mm/s, and held down to 180 (one step above
+  // that, 200, leaves room for the XY stage's acceleration). Weak repel at 60
+  // left a human piece in place.
   static constexpr uint32_t PULL_DUTY = 255;
   static constexpr uint32_t BOOST_MS = 300;
-  static constexpr uint32_t HOLD_DUTY = 255;  // 255: no reduction until measured
+  static constexpr uint32_t HOLD_DUTY = 200;
   static constexpr uint32_t REPEL_WEAK_DUTY = 60;
   // LEDC channels used (0-15 on ESP32).
   static constexpr uint8_t CH_IN1 = 0;

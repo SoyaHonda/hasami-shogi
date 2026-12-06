@@ -19,11 +19,13 @@ constexpr float VQ_MV = 1020.0f;
 constexpr float OA_MV_PER_MT = -11.0f;
 constexpr float PA_MV_PER_MT = -23.0f;
 
-// PROVISIONAL detection field (not measured): a piece is detected at 6 mT and
-// kept until the field drops below 3 mT. Replace with values from the
-// one-square prototype (docs/board/test-log.md).
-constexpr float ENTER_MT = 6.0f;
-constexpr float EXIT_MT = 3.0f;
+// Detection field: a piece is detected at 20 mT and kept until the field drops
+// below 10 mT. From the one-square prototype (docs/board/test-log.md, 2026-12-06):
+// two magnets read at least 41.8 mT shifted 3.5 mm off the centre, and enter is
+// half of that; an empty square wanders by 0.2 mT. The board's sensors sit on a
+// PCB further from the pieces, so measure again once they are mounted.
+constexpr float ENTER_MT = 20.0f;
+constexpr float EXIT_MT = 10.0f;
 
 // ESP32 ADC1, 12-bit, 11 dB attenuation (HallScanner::begin). Assumed linear
 // model: mV = ADC_OFFSET_MV + counts * ADC_MV_PER_COUNT, i.e. the ESP-IDF v4.4
@@ -48,14 +50,14 @@ constexpr float fieldMt(float mv, float zeroMv, Drv5053 v) { return (mv - zeroMv
 }  // namespace hallcal
 
 // Hall-sensor thresholds for one square, in raw ADC counts.
-// The defaults are the DRV5053 OA preset (hallPreset(Drv5053::OA)), all
-// PROVISIONAL: center from VQ typ, enter/exit from the provisional detection
-// field. Measure on the one-square prototype and replace.
+// The defaults are the DRV5053 OA preset (hallPreset(Drv5053::OA)): center from
+// VQ typ (HallScanner::calibrate() replaces it per square), enter/exit from the
+// detection field measured on the one-square prototype (ENTER_MT, EXIT_MT).
 struct HallThresholds {
   int center = hallcal::countsAtMv(hallcal::VQ_MV);  // reading with no magnet (1090)
-  // |raw - center| at or above this: a piece is present (82 for OA).
+  // |raw - center| at or above this: a piece is present (273 for OA).
   int enter = hallcal::countsForMv(-hallcal::ENTER_MT * hallcal::OA_MV_PER_MT);
-  // A detected piece is kept until |raw - center| drops below this (41 for OA).
+  // A detected piece is kept until |raw - center| drops below this (137 for OA).
   int exit = hallcal::countsForMv(-hallcal::EXIT_MT * hallcal::OA_MV_PER_MT);
   // true: S (machine) reads above center, N (human) below. DRV5053: false.
   bool southHigh = false;
@@ -63,7 +65,7 @@ struct HallThresholds {
 
 // Provisional thresholds for a DRV5053 variant: center from VQ typ (1090),
 // enter/exit from ENTER_MT/EXIT_MT times the variant's sensitivity
-// (OA: 82/41 counts, PA: 171/86 counts), S below center.
+// (OA: 273/137 counts, PA: 571/285 counts), S below center.
 constexpr HallThresholds hallPreset(Drv5053 v) {
   return HallThresholds{hallcal::countsAtMv(hallcal::VQ_MV),
                         hallcal::countsForMv(-hallcal::ENTER_MT * hallcal::sensitivity(v)),

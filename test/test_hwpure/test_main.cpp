@@ -61,8 +61,8 @@ static void test_classify_hysteresis() {
 static void test_hall_adc_model() {
   TEST_ASSERT_EQUAL_INT(0, hallcal::countsAtMv(142.0f));
   TEST_ASSERT_EQUAL_INT(1090, hallcal::countsAtMv(1020.0f));  // DRV5053 VQ typ
-  TEST_ASSERT_EQUAL_INT(82, hallcal::countsForMv(66.0f));     // 6 mT on OA
-  TEST_ASSERT_EQUAL_INT(171, hallcal::countsForMv(138.0f));   // 6 mT on PA
+  TEST_ASSERT_EQUAL_INT(273, hallcal::countsForMv(220.0f));   // 20 mT on OA
+  TEST_ASSERT_EQUAL_INT(571, hallcal::countsForMv(460.0f));   // 20 mT on PA
 }
 
 // Field estimate: positive = S pole (output below VQ, negative sensitivity).
@@ -75,13 +75,13 @@ static void test_hall_field_estimate() {
 static void test_hall_presets() {
   const HallThresholds oa = hallPreset(Drv5053::OA);
   TEST_ASSERT_EQUAL_INT(1090, oa.center);
-  TEST_ASSERT_EQUAL_INT(82, oa.enter);  // 6 mT x 11 mV/mT = 66 mV
-  TEST_ASSERT_EQUAL_INT(41, oa.exit);   // 3 mT x 11 mV/mT = 33 mV
+  TEST_ASSERT_EQUAL_INT(273, oa.enter);  // 20 mT x 11 mV/mT = 220 mV
+  TEST_ASSERT_EQUAL_INT(137, oa.exit);   // 10 mT x 11 mV/mT = 110 mV
   TEST_ASSERT_FALSE(oa.southHigh);
   const HallThresholds pa = hallPreset(Drv5053::PA);
   TEST_ASSERT_EQUAL_INT(1090, pa.center);
-  TEST_ASSERT_EQUAL_INT(171, pa.enter);  // 6 mT x 23 mV/mT = 138 mV
-  TEST_ASSERT_EQUAL_INT(86, pa.exit);    // 3 mT x 23 mV/mT = 69 mV
+  TEST_ASSERT_EQUAL_INT(571, pa.enter);  // 20 mT x 23 mV/mT = 460 mV
+  TEST_ASSERT_EQUAL_INT(285, pa.exit);   // 10 mT x 23 mV/mT = 230 mV
   TEST_ASSERT_FALSE(pa.southHigh);
 }
 
@@ -100,20 +100,20 @@ static int rawAt(float mT, Drv5053 v) {
   return hallcal::countsAtMv(hallcal::VQ_MV + mT * hallcal::sensitivity(v));
 }
 
-// With the presets: S (machine) reads below center, N (human) above; 7 mT is
-// past enter (6 mT), 5 mT sits in the hysteresis band, 2 mT is below exit (3 mT).
+// With the presets: S (machine) reads below center, N (human) above; 22 mT is
+// past enter (20 mT), 15 mT sits in the hysteresis band, 7 mT is below exit (10 mT).
 static void test_hall_presets_classify() {
   const Drv5053 variants[] = {Drv5053::OA, Drv5053::PA};
   for (Drv5053 v : variants) {
     const HallThresholds t = hallPreset(v);
     TEST_ASSERT_EQUAL_INT(EMPTY, classify(rawAt(0.0f, v), EMPTY, t));
-    TEST_ASSERT_EQUAL_INT(MACHINE, classify(rawAt(7.0f, v), EMPTY, t));
-    TEST_ASSERT_EQUAL_INT(HUMAN, classify(rawAt(-7.0f, v), EMPTY, t));
-    TEST_ASSERT_EQUAL_INT(EMPTY, classify(rawAt(5.0f, v), EMPTY, t));
-    TEST_ASSERT_EQUAL_INT(MACHINE, classify(rawAt(5.0f, v), MACHINE, t));
-    TEST_ASSERT_EQUAL_INT(HUMAN, classify(rawAt(-5.0f, v), HUMAN, t));
-    TEST_ASSERT_EQUAL_INT(EMPTY, classify(rawAt(2.0f, v), MACHINE, t));
-    TEST_ASSERT_EQUAL_INT(EMPTY, classify(rawAt(-2.0f, v), HUMAN, t));
+    TEST_ASSERT_EQUAL_INT(MACHINE, classify(rawAt(22.0f, v), EMPTY, t));
+    TEST_ASSERT_EQUAL_INT(HUMAN, classify(rawAt(-22.0f, v), EMPTY, t));
+    TEST_ASSERT_EQUAL_INT(EMPTY, classify(rawAt(15.0f, v), EMPTY, t));
+    TEST_ASSERT_EQUAL_INT(MACHINE, classify(rawAt(15.0f, v), MACHINE, t));
+    TEST_ASSERT_EQUAL_INT(HUMAN, classify(rawAt(-15.0f, v), HUMAN, t));
+    TEST_ASSERT_EQUAL_INT(EMPTY, classify(rawAt(7.0f, v), MACHINE, t));
+    TEST_ASSERT_EQUAL_INT(EMPTY, classify(rawAt(-7.0f, v), HUMAN, t));
   }
 }
 
