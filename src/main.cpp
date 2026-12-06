@@ -136,7 +136,10 @@ void updateMagnet(uint32_t now) {
 }
 
 // 一時停止中に連続通電上限で電磁石が切れていた場合、再開時に進行中ジョブの駒を再吸着する。
-void reengageMagnetIfTimedOut() {
+// Removing 復帰はカウントダウンなしで即座に動くため、通常の吸着時間（params.engageMs）を待ってから再開する。
+bool reengageWait = false;
+uint32_t reengageUntil = 0;
+void reengageMagnetIfTimedOut(uint32_t now) {
   if (!magnet.timedOut()) return;
   const JobView j = controller.job();
   if (!j.active || j.stage == Stage::Travel) return;
@@ -146,6 +149,10 @@ void reengageMagnetIfTimedOut() {
   }
   setMagnet(want);
   magnetTimeoutLogged = false;
+  if (game.phase() == Phase::Removing) {
+    reengageWait = true;
+    reengageUntil = now + params.engageMs;
+  }
   Serial.println("magnet: re-engaged after mismatch resume");
 }
 
@@ -384,6 +391,7 @@ void cmdCd() {
   watcher.reset();
   diffSinceValid = agreeSinceValid = false;
   resyncDue = false;
+  reengageWait = false;
   game.start(millis());
   Serial.println("cd: countdown started");
 }
@@ -501,7 +509,7 @@ void checkMismatch(uint32_t now) {
     }
     if (game.mismatch() && now - agreeSince >= MISMATCH_MS) {
       game.resumeFromMismatch(now);
-      reengageMagnetIfTimedOut();
+      reengageMagnetIfTimedOut(now);
       resyncDue = true;
       Serial.println("mismatch: resumed");
     }
@@ -574,7 +582,8 @@ void serviceGame() {
   handleEvents(now);
   checkMismatch(now);
   game.tick(now);
-  controller.update(now);
+  if (reengageWait && static_cast<int32_t>(now - reengageUntil) >= 0) reengageWait = false;
+  if (!reengageWait) controller.update(now);
   gantry.update(now);
   updateMagnet(now);  // boost -> hold duty, max on-time safety cutoff
   scanner.setHold(magnetOn(), gantry.headR(), gantry.headC());
