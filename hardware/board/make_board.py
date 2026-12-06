@@ -1,0 +1,58 @@
+"""Printed parts and laser files of the full board.
+
+    pip install manifold3d trimesh numpy scipy fonttools rtree
+    python hardware/board/make_board.py     # writes stl/*.stl and laser/*.svg next to this file
+"""
+import os
+import sys
+
+import trimesh
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import dims  # noqa: E402
+import parts  # noqa: E402
+
+FLIP = (180.0, 0.0, 0.0)  # upside down
+
+# name -> (function, how many to print, rotation [deg about x, y, z] into the printing pose).
+PARTS = {
+    "bushing": (parts.bushing, 10, None),  # 8 used, 2 spare
+}
+
+PRINT_RATE_CM3_H = 20.0  # H+1, ABS, 0.3 layers: about 20 cm3 an hour (1st lab day)
+
+
+def printed(name):
+    make, _, rot = PARTS[name]
+    m = make()
+    if rot:
+        m = m.rotate(list(rot))
+    b = m.bounding_box()
+    return m.translate([-b[0], -b[1], -b[2]])
+
+
+def to_trimesh(m):
+    t = m.to_mesh()
+    return trimesh.Trimesh(vertices=t.vert_properties[:, :3], faces=t.tri_verts)
+
+
+def write_stls(out):
+    os.makedirs(out, exist_ok=True)
+    total = 0.0
+    for name, (_, count, _) in PARTS.items():
+        t = to_trimesh(printed(name))
+        t.export(os.path.join(out, name + ".stl"))
+        ex = t.bounds[1] - t.bounds[0]
+        cm3 = t.volume / 1000
+        total += cm3 * count
+        print(f"{name:22s} {ex[0]:6.1f} x {ex[1]:6.1f} x {ex[2]:5.1f}  {cm3:6.1f} cm3 x {count:2d}")
+    print(f"total {total:.0f} cm3, about {total / PRINT_RATE_CM3_H:.1f} h on the H+1")
+
+
+def main():
+    write_stls(os.path.join(HERE, "stl"))
+
+
+if __name__ == "__main__":
+    main()
