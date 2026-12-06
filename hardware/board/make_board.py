@@ -60,8 +60,18 @@ def write_stls(out):
     print(f"total {total:.0f} cm3, about {total / PRINT_RATE_CM3_H:.1f} h on the H+1")
 
 
+def print_base_layout():
+    """Where each fixed part goes, measured from the base plate's front left corner."""
+    import assembly
+    cx, cy = dims.BASE_CORNER
+    print("base layout (from the base's front left corner, mm):")
+    for name, x, y, turn in assembly.base_layout():
+        print(f"  {name:38s} x {x - cx:6.1f}  y {y - cy:6.1f}  turn {turn:5.1f}")
+
+
 def main():
     write_stls(os.path.join(HERE, "stl"))
+    print_base_layout()
 
 
 if __name__ == "__main__":

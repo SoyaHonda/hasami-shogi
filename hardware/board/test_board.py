@@ -8,6 +8,7 @@ import trimesh
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dims  # noqa: E402
+import assembly  # noqa: E402
 import make_board  # noqa: E402
 import parts  # noqa: E402
 
@@ -121,3 +122,42 @@ def test_y_drive_parts():
     assert c.bounding_box()[5] <= dims.Z_HEAD_BOTTOM - 1 + 0.01      # the head passes over it
     w = parts.y_switch_mount()
     assert abs(extent(w)[2] - dims.Z_Y_SWITCH) < 0.01
+
+
+CORNERS = [(dims.X_HOME, dims.Y_HOME), (6 * dims.SQUARE, dims.Y_HOME),
+           (dims.X_HOME, dims.Y_FAR), (6 * dims.SQUARE, dims.Y_FAR), (3 * dims.SQUARE, 3 * dims.SQUARE)]
+
+
+@pytest.mark.parametrize("x,y", CORNERS)
+def test_no_collisions(x, y):
+    """Every pair of parts, moving and fixed, at the corners of the travel."""
+    ps = {**assembly.moving(x, y), **assembly.fixed()}
+    names = sorted(ps)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            v = (ps[a] ^ ps[b]).volume()
+            assert v < 1.0, f"{a} hits {b} ({v:.0f} mm3) at x={x}, y={y}"
+
+
+def test_magnet_top_under_board():
+    m = assembly.moving(0, 0)["magnet"]
+    assert m.bounding_box()[5] <= dims.Z_PCB_BOTTOM - dims.GAP + 0.01
+
+
+def test_switches_trip_at_home():
+    """SS-10GL13: the hinge lever trips SWITCH_REACH (3.4) beyond the body's lever side."""
+    r = dims.SWITCH_REACH
+    assert abs(r - 3.4) < 0.01
+    # X: the head's left face at X_HOME is SWITCH_REACH from the switch body.
+    sw = assembly.moving(dims.X_HOME, 0)["x_switch"]
+    assert abs(sw.bounding_box()[3] - (dims.X_HOME - dims.HEAD_LX / 2 - r)) < 0.01
+    # Its length runs along y (the lever acts along x, across the switch's height), within
+    # the head's width so the head's face meets the lever.
+    b = sw.bounding_box()
+    assert abs(b[3] - b[0] - dims.SWITCH[1]) < 0.01 and abs(b[4] - b[1] - dims.SWITCH[0]) < 0.01
+    assert b[4] > -dims.HEAD_HALF_Y
+    # Y: the left block's front face at Y_HOME is SWITCH_REACH from the switch body, at a
+    # height the block's face covers (the block starts at z = 8).
+    swy = assembly.fixed()["y_switch"]
+    assert abs(swy.bounding_box()[4] - (dims.Y_HOME - dims.BLOCK_L / 2 - r)) < 0.01
+    assert swy.bounding_box()[2] >= 8.0 - 0.01
