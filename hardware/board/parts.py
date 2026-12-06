@@ -84,3 +84,33 @@ def y_block(left):
         part += box(-40, -14, zi - MOUNT_T, hw, 14, zi)                # from the outer face; reaches the pillars
         part -= slot(X_IDLER_DX, 0, zi - MOUNT_T - 1, zi + 1, M5_CLEAR, 8, "x")
     return part
+
+
+def head():
+    """Carriage on the X shafts carrying the electromagnet. Frame: x = y = 0 on the magnet's
+    axis, z as on the base; printed as it stands. The X belt stands on edge (z 70..76): its
+    two ends are folded back teeth to teeth and pushed up into slots open at the bottom (1.6
+    at the faces, 2.8 inside, so the fold cannot pull out); the other run passes through a
+    diamond channel. The magnet rests on a ledge at Z_MAGNET_SEAT (washers raise it) and is
+    held by an M4 screw from below into its back."""
+    hx, hy = HEAD_LX / 2, HEAD_HALF_Y
+    top = Z_MAGNET_SEAT + 1.6
+    zb0, zb1 = Z_HEAD_BOTTOM - 1, Z_X_SHAFT + BELT_W / 2 + 1
+    part = box(-hx, -hy, Z_HEAD_BOTTOM, hx, hy, top)
+    for y in (-X_SHAFT_DY, X_SHAFT_DY):
+        part -= cyl_x(y, Z_X_SHAFT, -hx - 1, -1, BUSHING_POCKET)
+        part -= cyl_x(y, Z_X_SHAFT, 1, hx + 1, BUSHING_POCKET)
+        part -= cyl_x(y, Z_X_SHAFT, -hx - 1, hx + 1, 10.0)
+    part -= diamond_x(-BELT_RUN, Z_X_SHAFT, -hx - 1, hx + 1, 4.95)
+    for sx in (-1, 1):
+        a, b = sorted((sx * 10, sx * (hx + 1)))
+        part -= box(a, BELT_RUN - 0.8, zb0, b, BELT_RUN + 0.8, zb1)
+        a, b = sorted((sx * 10, sx * (hx - 4)))
+        part -= box(a, BELT_RUN - 0.8, zb0, b, BELT_RUN + 2.0, zb1)
+    part += cyl(0, 0, top - 0.01, Z_MAGNET_SEAT + 6.1, MAGNET_D + 5.6)
+    part -= cyl(0, 0, Z_MAGNET_SEAT, Z_MAGNET_SEAT + 7, MAGNET_D + 0.6)
+    part -= box(-MAGNET_D / 2 - 4, -3, Z_MAGNET_SEAT, -MAGNET_D / 2 + 1, 3, Z_MAGNET_SEAT + 7)
+    part -= cyl(0, 0, Z_HEAD_BOTTOM - 1, Z_MAGNET_SEAT + 1, M4_CLEAR)
+    part -= cyl(0, 0, Z_HEAD_BOTTOM - 1, Z_HEAD_BOTTOM + 3, 9.5)
+    part -= cone(0, 0, Z_HEAD_BOTTOM + 3 - 0.01, Z_HEAD_BOTTOM + 5.5, 9.5, 4.4)
+    return part

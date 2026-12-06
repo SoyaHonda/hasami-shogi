@@ -89,3 +89,16 @@ def test_y_block_shaft_holes_differ():
     l, r = parts.y_block(True), parts.y_block(False)
     assert contains(l, [[0, 24.2, 72.5]]) == [True]    # 8.2: clamps
     assert contains(r, [[0, 24.2, 72.5]]) == [False]   # 8.6: slides
+
+
+def test_head():
+    h = parts.head()
+    assert abs(h.bounding_box()[2] - dims.Z_HEAD_BOTTOM) < 0.01
+    ex = extent(h)
+    assert ex[0] <= 50.01 and ex[1] <= 2 * dims.HEAD_HALF_Y + 0.01
+    assert contains(h, [[-12, 20, 73], [12, -20, 73], [0, 20, 73 + 5.5]]) == [False, False, True]  # pockets, web
+    assert contains(h, [[8, 0, 84], [8, 0, 81.0]]) == [False, True]       # magnet seat at 81.9
+    assert contains(h, [[0, 0, 70]]) == [False]                           # M4 hole
+    r = dims.BELT_RUN
+    assert contains(h, [[0, -r, 73], [0, -r, 70.5], [0, -r, 75.5]]) == [False, False, False]  # free run, 6 tall
+    assert contains(h, [[23, r, 73], [15, r + 1.6, 73], [23, r + 1.6, 73]]) == [False, False, True]  # entry 1.6, fold 2.8

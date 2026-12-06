@@ -22,6 +22,7 @@ PARTS = {
     "shaft_support_slotted": (lambda: parts.shaft_support(True), 2, None),
     "y_block_left": (lambda: parts.y_block(True), 1, (0.0, -90.0, 0.0)),
     "y_block_right": (lambda: parts.y_block(False), 1, (0.0, 90.0, 0.0)),
+    "head": (parts.head, 1, None),
 }
 
 PRINT_RATE_CM3_H = 20.0  # H+1, ABS, 0.3 layers: about 20 cm3 an hour (1st lab day)
