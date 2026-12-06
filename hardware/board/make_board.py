@@ -28,6 +28,11 @@ PARTS = {
     "y_idler_mount": (parts.y_idler_mount, 1, None),
     "y_belt_clamp": (parts.y_belt_clamp, 1, FLIP),
     "y_switch_mount": (parts.y_switch_mount, 1, None),
+    "partition_0": (lambda: parts.partition(0), 1, FLIP),
+    "partition_1": (lambda: parts.partition(1), 1, FLIP),
+    "partition_2": (lambda: parts.partition(2), 1, FLIP),
+    "partition_3": (lambda: parts.partition(3), 1, FLIP),
+    "partition_test": (parts.partition_test, 1, FLIP),
 }
 
 PRINT_RATE_CM3_H = 20.0  # H+1, ABS, 0.3 layers: about 20 cm3 an hour (1st lab day)

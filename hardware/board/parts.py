@@ -190,3 +190,32 @@ def y_switch_mount():
     for x in (-12.5, 12.5):
         part -= cyl(x, 0, -1, Z_Y_SWITCH + 1, WOOD_SCREW)
     return part
+
+
+def partition(i):
+    """One of four pieces of the 2.5 partition between the sensor boards and the acrylic:
+    a rim under the acrylic's edge, row walls from rim to rim, column walls on the 7 board
+    rows, and 1.0 deep notches from below where the LED tape crosses. Board coordinates,
+    z = 0 on the boards. i = 0 (x < 99.9, y < 99.9), 1 (x >= 99.9, y < 99.9), 2 (x < 99.9,
+    y >= 99.9), 3 (x >= 99.9, y >= 99.9); the pieces butt together. Printed upside down."""
+    t, s, w = PARTITION_T, SQUARE, WALL
+    walls = box(ACRYLIC_X0, ACRYLIC_Y0, 0, ACRYLIC_X1, ACRYLIC_Y1, t) - box(
+        ACRYLIC_X0 + RIM, ACRYLIC_Y0 + RIM, -1, ACRYLIC_X1 - RIM, ACRYLIC_Y1 - RIM, t + 1)
+    for r in range(-1, N + 2):
+        y = (r - 0.5) * s
+        walls += box(ACRYLIC_X0 + 1, y - w / 2, 0, ACRYLIC_X1 - 1, y + w / 2, t)
+    for c in range(N + 1):
+        x = (c - 0.5) * s
+        walls += box(x - w / 2, BOARD_Y0, 0, x + w / 2, BOARD_Y1, t)
+    for r in range(N):
+        y = r * s + TAPE_DY
+        walls -= box(ACRYLIC_X0 - 1, y - TAPE_W / 2, -1, ACRYLIC_X1 + 1, y + TAPE_W / 2, TAPE_NOTCH)
+    x0, x1 = (ACRYLIC_X0 - 1, BOARD_CX) if i in (0, 2) else (BOARD_CX, ACRYLIC_X1 + 1)
+    y0, y1 = (ACRYLIC_Y0 - 1, BOARD_CY) if i in (0, 1) else (BOARD_CY, ACRYLIC_Y1 + 1)
+    return walls ^ box(x0, y0, -1, x1, y1, t + 1)
+
+
+def partition_test():
+    """Corner of the partition (two squares and a tape notch) to print first on the lab day:
+    lay the LED tape and the acrylic on it and check the acrylic does not rock."""
+    return partition(0) ^ box(BOARD_X0 - 1, -SQUARE / 2 - 1, -1, BOARD_X0 + 2 * SQUARE + 1, SQUARE / 2 + 1, PARTITION_T + 1)

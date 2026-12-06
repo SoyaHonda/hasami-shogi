@@ -161,3 +161,25 @@ def test_switches_trip_at_home():
     swy = assembly.fixed()["y_switch"]
     assert abs(swy.bounding_box()[4] - (dims.Y_HOME - dims.BLOCK_L / 2 - r)) < 0.01
     assert swy.bounding_box()[2] >= 8.0 - 0.01
+
+
+@pytest.mark.parametrize("i", range(4))
+def test_partition_piece(i):
+    p = parts.partition(i)
+    assert abs(extent(p)[2] - dims.PARTITION_T) < 0.01
+
+
+def test_partition_pieces_do_not_overlap():
+    ps = [parts.partition(i) for i in range(4)]
+    for a in range(4):
+        for b in range(a + 1, 4):
+            assert (ps[a] ^ ps[b]).volume() < 0.1, (a, b)
+
+
+def test_partition_walls_and_tape_notch():
+    p = parts.partition(0)
+    s, ty = dims.SQUARE, dims.TAPE_DY
+    assert contains(p, [[0, 0, 1.2], [s / 2, 0, 1.2]]) == [False, True]          # square empty, column wall
+    assert contains(p, [[s / 2, ty, 0.5], [s / 2, ty, 1.8]]) == [False, True]    # tape notch 1.0 deep
+    assert contains(p, [[s / 2, -s, 1.2]]) == [False]                            # no column walls in row -1
+    assert contains(p, [[-20, -s / 2, 1.2]]) == [True]                           # row wall reaches the rim
