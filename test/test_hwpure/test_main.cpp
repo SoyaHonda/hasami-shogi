@@ -118,16 +118,18 @@ static void test_hall_presets_classify() {
 }
 
 static void test_led_index_serpentine() {
+  // Two LEDs per square, rows serpentine.
   TEST_ASSERT_EQUAL_INT(0, ledIndex(0, 0, 7));
-  TEST_ASSERT_EQUAL_INT(6, ledIndex(0, 6, 7));
-  TEST_ASSERT_EQUAL_INT(7, ledIndex(1, 6, 7));
-  TEST_ASSERT_EQUAL_INT(13, ledIndex(1, 0, 7));
-  TEST_ASSERT_EQUAL_INT(42, ledIndex(6, 0, 7));
-  TEST_ASSERT_EQUAL_INT(48, ledIndex(6, 6, 7));
-  // Every LED used exactly once.
-  bool seen[49] = {};
+  TEST_ASSERT_EQUAL_INT(2, ledIndex(0, 1, 7));
+  TEST_ASSERT_EQUAL_INT(12, ledIndex(0, 6, 7));
+  TEST_ASSERT_EQUAL_INT(14, ledIndex(1, 6, 7));
+  TEST_ASSERT_EQUAL_INT(26, ledIndex(1, 0, 7));
+  TEST_ASSERT_EQUAL_INT(84, ledIndex(6, 0, 7));
+  TEST_ASSERT_EQUAL_INT(96, ledIndex(6, 6, 7));
+  bool seen[98] = {};
   for (int r = 0; r < 7; r++)
-    for (int c = 0; c < 7; c++) seen[ledIndex(r, c, 7)] = true;
+    for (int c = 0; c < 7; c++)
+      for (int k = 0; k < LEDS_PER_SQUARE; k++) seen[ledIndex(r, c, 7) + k] = true;
   for (bool s : seen) TEST_ASSERT_TRUE(s);
 }
 
