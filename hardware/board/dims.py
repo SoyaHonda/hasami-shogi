@@ -33,7 +33,7 @@ MAGNET_D, MAGNET_H = 25.0, 20.0                  # ZYE1-P25/20
 WASHER_T = 0.8                                   # M4 washer
 Z_MAGNET_SEAT = Z_PCB_BOTTOM - GAP - MAGNET_H - 2 * WASHER_T  # 81.9
 
-# Sensor boards (rows) and reserve strips (cut from blank FR-4).
+# センサー基板（各行）および控駒ストリップ（サンハヤト No.18 紙フェノール片面銅張板 200x300x1.6mm から切出）
 PCB_X0, PCB_X1 = -40.0, 240.0
 RESERVE_STRIP_W = SQUARE + ACRYLIC_MARGIN        # 43.3
 
@@ -43,7 +43,7 @@ SHAFT_HOLE = 8.2         # printed hole a shaft is clamped in
 SHAFT_FREE = 8.6         # printed hole a shaft may slide in
 Z_Y_SHAFT = 20.0
 Z_X_SHAFT = 73.0
-Z_TUBE0, Z_TUBE1 = 50.0, 60.0    # aluminium square tube 10 x 10 (the bridge's cross bar)
+Z_TUBE0, Z_TUBE1 = 50.0, 60.0    # ヒノキ工作角材 10 x 10（ブリッジのクロスバー）
 TUBE = 10.0
 TUBE_HOLE = 10.4
 TUBE_Y = 30.0                    # cross bar centre from the bridge centre (clear of the X motor)

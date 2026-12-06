@@ -436,7 +436,7 @@ def write_kicad_sch(path: str) -> None:
         '    (title "Hasami Shogi Sensor Row (7x DRV5053OAQLPG + WS2812B)")',
         '    (date "2026-12-06")',
         '    (rev "1.0")',
-        '    (comment 1 "Single-sided F.Cu (copper UP), FR-4 1.6mm, 33.0 x 280.0 mm")',
+        '    (comment 1 "Single-sided F.Cu (copper UP), Sunhayato No.18 1.6mm, 33.0 x 280.0 mm")',
         '    (comment 2 "7 identical boards for rows r=0..6; LPKF min clearance 0.6mm")',
         '  )',
         '  (lib_symbols',
@@ -1318,7 +1318,7 @@ def write_preview_svgs(out_dir: str, board: BoardData) -> None:
     p1_y, p2_y = panel_layouts()
     svg_p = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="580" viewBox="-10 -15 320 440" style="background:#0f172a;font-family:sans-serif">',
-        '  <text x="0" y="-4" fill="#e2e8f0" font-size="7">生基板 1枚目（200×300mm FR-4 片面 1.6mm）: センサー基板 5枚</text>',
+        '  <text x="0" y="-4" fill="#e2e8f0" font-size="7">生基板 1枚目（サンハヤト No.18 紙フェノール片面 200×300×1.6mm）: センサー基板 5枚</text>',
         f'  <rect x="0" y="0" width="{STOCK_X}" height="{STOCK_Y}" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>',
     ]
     ox = (STOCK_X - PCB_LEN) / 2.0
@@ -1331,7 +1331,7 @@ def write_preview_svgs(out_dir: str, board: BoardData) -> None:
         )
 
     y_off = 220.0
-    svg_p.append(f'  <text x="0" y="{y_off - 4}" fill="#e2e8f0" font-size="7">生基板 2枚目（200×300mm FR-4 片面 1.6mm）: センサー 2枚 ＋ 置き場 2枚 ＋ 電源分岐基板 1枚</text>')
+    svg_p.append(f'  <text x="0" y="{y_off - 4}" fill="#e2e8f0" font-size="7">生基板 2枚目（サンハヤト No.18 紙フェノール片面 200×300×1.6mm）: センサー 2枚 ＋ 置き場 2枚 ＋ 電源分岐基板 1枚</text>')
     svg_p.append(f'  <rect x="0" y="{y_off}" width="{STOCK_X}" height="{STOCK_Y}" fill="#1e293b" stroke="#94a3b8" stroke-width="0.8"/>')
     for kind, idx_label, y0, h, w in p2_y:
         fill = "#14532d" if kind == "sensor" else ("#7c2d12" if kind == "power" else "#334155")

@@ -4,7 +4,7 @@
     (title "Hasami Shogi Sensor Row (7x DRV5053OAQLPG + WS2812B)")
     (date "2026-12-06")
     (rev "1.0")
-    (comment 1 "Single-sided F.Cu (copper UP), FR-4 1.6mm, 33.0 x 280.0 mm")
+    (comment 1 "Single-sided F.Cu (copper UP), Sunhayato No.18 1.6mm, 33.0 x 280.0 mm")
     (comment 2 "7 identical boards for rows r=0..6; LPKF min clearance 0.6mm")
   )
   (lib_symbols
