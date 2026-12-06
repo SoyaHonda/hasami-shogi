@@ -102,3 +102,22 @@ def test_head():
     r = dims.BELT_RUN
     assert contains(h, [[0, -r, 73], [0, -r, 70.5], [0, -r, 75.5]]) == [False, False, False]  # free run, 6 tall
     assert contains(h, [[23, r, 73], [15, r + 1.6, 73], [23, r + 1.6, 73]]) == [False, False, True]  # entry 1.6, fold 2.8
+
+
+def test_y_drive_parts():
+    zf = dims.Z_Y_BELT - dims.PULLEY_TEETH_UP          # 25.3
+    m = parts.y_motor_mount()
+    assert contains(m, [[0, 0, zf + 2], [20, 0, zf + 2]]) == [False, True]
+    assert contains(m, [[0, 0, zf - 5], [25.25, 25.25, 10]]) == [False, False]   # room for the motor, screw hole
+    p = parts.idler_pulley()
+    assert contains(p, [[0, 0, 4.5], [5, 0, 4.5]]) == [False, True]
+    i = parts.y_idler_mount()
+    assert contains(i, [[0, 0, 2], [0, 3.5, 20], [0, 8, 20]]) == [False, False, True]   # nut pocket, slot +-4
+    assert contains(i, [[4.0, 0, 2], [4.6, 0, 2], [0, 0, 4.8]]) == [False, True, False]  # nut slot 8.4 wide, 5 deep
+    c = parts.y_belt_clamp()
+    assert contains(c, [[0, 0, 55], [0, 0, 47]]) == [False, False]   # tube hole and its diamond roof
+    assert contains(c, [[12, 0, 40]]) == [True]                      # the tongue
+    assert contains(c, [[-6.1, 0, 41]]) == [False]                   # free run passes
+    assert c.bounding_box()[5] <= dims.Z_HEAD_BOTTOM - 1 + 0.01      # the head passes over it
+    w = parts.y_switch_mount()
+    assert abs(extent(w)[2] - dims.Z_Y_SWITCH) < 0.01

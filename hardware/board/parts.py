@@ -114,3 +114,79 @@ def head():
     part -= cyl(0, 0, Z_HEAD_BOTTOM - 1, Z_HEAD_BOTTOM + 3, 9.5)
     part -= cone(0, 0, Z_HEAD_BOTTOM + 3 - 0.01, Z_HEAD_BOTTOM + 5.5, 9.5, 4.4)
     return part
+
+
+def y_motor_mount():
+    """Table the Y motor hangs under, shaft up, at the front end of the base (y = Y_MOTOR_Y,
+    outside the bridge's travel). Frame: x = y = 0 on the motor shaft, z as on the base.
+    Printed upside down. A 40 long wood screw goes down through each corner post."""
+    zf = Z_Y_BELT - PULLEY_TEETH_UP
+    part = box(-29, -29, zf, 29, 29, zf + MOUNT_T)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            xa, xb = sorted((sx * 21.5, sx * 29))
+            ya, yb = sorted((sy * 21.5, sy * 29))
+            part += box(xa, ya, 0, xb, yb, zf + 0.01)
+            part -= cyl(sx * 25.25, sy * 25.25, -1, zf + MOUNT_T + 1, WOOD_SCREW)
+    part -= cyl(0, 0, zf - 1, zf + MOUNT_T + 1, MOTOR_BOSS + 1)
+    for dx in (-MOTOR_HOLES / 2, MOTOR_HOLES / 2):
+        for dy in (-MOTOR_HOLES / 2, MOTOR_HOLES / 2):
+            part -= cyl(dx, dy, zf - 1, zf + MOUNT_T + 1, M3_CLEAR)
+    return part
+
+
+def idler_pulley():
+    """Plain pulley for a belt's far end, on an M5 half-threaded bolt's shank. The upper
+    flange is a 45 degree cone so it prints without support. Belt centre 4.5 above z = 0."""
+    part = cyl(0, 0, 0, 1.2, IDLER_FLANGE) + cyl(0, 0, 1.2, 7.8, IDLER_D)
+    part += cone(0, 0, 7.8 - 0.01, IDLER_H, IDLER_D, IDLER_FLANGE)
+    return part - cyl(0, 0, -1, IDLER_H + 1, M5_CLEAR)
+
+
+def y_idler_mount():
+    """Stand for the Y idler's M5 bolt at the back end of the base (y = Y_IDLER_Y); pulley
+    centre at Z_Y_BELT. The bolt goes in from the top (its head over the pulley, so the pulley
+    turns on the smooth shank) into a nut in a slot underneath, 8.4 wide so the nut cannot
+    turn; bolt and nut slide +-4 along y to tension the belt. Frame: x = y = 0 at the slot's
+    middle, z as on the base."""
+    zb = Z_Y_BELT - 4.5 - 1
+    part = box(-15, -14, 0, 15, 14, 4) + box(-7, -11, 0, 7, 11, zb)
+    part -= slot(0, 0, -1, zb + 1, M5_CLEAR, 8, "y")
+    part -= box(-M5_NUT_AF / 2, -4 - M5_NUT_AF / 2, -1, M5_NUT_AF / 2, 4 + M5_NUT_AF / 2, 5)   # nut slides, cannot turn
+    for x in (-11, 11):
+        part -= cyl(x, 0, -1, 5, WOOD_SCREW)
+    return part
+
+
+def y_belt_clamp():
+    """Collar on the 10 x 10 cross bar at the board's centre line with a tongue that holds
+    the two ends of the Y belt's run at x = +6.1 (folded back, pushed up into slots); the
+    run at x = -6.1 passes through a diamond channel. Slid onto the tube before the tube goes
+    into the blocks; an M3 set screw from the top holds it. Frame: x = 0 at x = 99.9 on the
+    board, y = 0 on the tube's axis, z as on the base. Printed upside down."""
+    part = box(-12.5, -14, Z_Y_BELT - 6, 14, 14, Z_TUBE1 + 2)       # closes round the free run's channel
+    part -= box(-14, -TUBE_HOLE / 2, Z_TUBE0 - 0.2, 15, TUBE_HOLE / 2, Z_TUBE1 + 0.2)
+    part -= diamond_x(0, Z_TUBE0 - 0.2, -14, 15, TUBE_HOLE / 2)
+    part -= cyl(2, 0, Z_TUBE1 - 1, Z_TUBE1 + 3, M3_TAP)
+    part -= diamond_y(-BELT_RUN, Z_Y_BELT, -15, 15, 4.95)
+    zb0, zb1 = Z_Y_BELT - 7, Z_Y_BELT + BELT_W / 2 + 1
+    for sy in (-1, 1):
+        a, b = sorted((sy * 10, sy * 15))
+        part -= box(BELT_RUN - 0.8, a, zb0, BELT_RUN + 0.8, b, zb1)
+        a, b = sorted((sy * 1, sy * 10))
+        part -= box(BELT_RUN - 0.8, a, zb0, BELT_RUN + 2.0, b, zb1)
+    return part
+
+
+def y_switch_mount():
+    """Block the Y home switch lies on at Y_SWITCH_XY: the switch's length along x, its lever
+    face towards +y (pressed by the left block's front face at Y_HOME), its top at
+    Z_Y_SWITCH + 6.4. Blind M2 tapping holes (6 deep) 2.9 in from the terminal side (-y). Frame:
+    x = y = 0 under the switch body's centre, z as on the base."""
+    l, h, t = SWITCH
+    part = box(-15, -h / 2, 0, 15, h / 2, Z_Y_SWITCH)
+    for dx in (-SWITCH_HOLES / 2, SWITCH_HOLES / 2):
+        part -= cyl(dx, -h / 2 + SWITCH_HOLE_UP, 2, Z_Y_SWITCH + 1, M2_TAP)
+    for x in (-12.5, 12.5):
+        part -= cyl(x, 0, -1, Z_Y_SWITCH + 1, WOOD_SCREW)
+    return part
