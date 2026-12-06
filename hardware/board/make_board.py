@@ -18,6 +18,8 @@ FLIP = (180.0, 0.0, 0.0)  # upside down
 # name -> (function, how many to print, rotation [deg about x, y, z] into the printing pose).
 PARTS = {
     "bushing": (parts.bushing, 10, None),  # 8 used, 2 spare
+    "shaft_support_fixed": (lambda: parts.shaft_support(False), 2, None),
+    "shaft_support_slotted": (lambda: parts.shaft_support(True), 2, None),
 }
 
 PRINT_RATE_CM3_H = 20.0  # H+1, ABS, 0.3 layers: about 20 cm3 an hour (1st lab day)

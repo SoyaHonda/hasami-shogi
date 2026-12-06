@@ -56,3 +56,13 @@ def test_bushing_shape():
     assert contains(b, [[0, 0, 12], [6, 0, 12], [4.4, 0, 12]]) == [False, True, True]
     assert contains(b, [[5.0, 0, 0.5], [5.0, 0, 2.0]]) == [False, True]     # bottom chamfer 1.5
     assert contains(b, [[4.6, 0, 23.8], [4.6, 0, 22.0]]) == [False, True]   # top chamfer 0.8
+
+
+@pytest.mark.parametrize("slotted", [False, True])
+def test_shaft_support(slotted):
+    s = parts.shaft_support(slotted)
+    z = dims.Z_Y_SHAFT
+    assert contains(s, [[0, 5, z], [0, 5, z - 6]]) == [False, True]   # shaft hole, material under it
+    assert contains(s, [[0, 5, z + 8]]) == [False]                    # clamp slit
+    assert contains(s, [[14, 5, 1.5]]) == [False]                     # wood screw hole
+    assert contains(s, [[16.5, 5, 1.5]]) == [not slotted]             # slot +-3 along x on the right rail
