@@ -27,7 +27,7 @@
 
 ## 設計の文書からの細かい変更（この計画で決めたこと）
 
-計画を作るときに細部を詰めて、次の 8 点を設計の文書から変えた。Task 10 で設計の文書にも書く。
+計画を作るときに細部を詰めて、次の 9 点を設計の文書から変えた。Task 10 で設計の文書にも書く。
 
 1. **筒の底の面取りは 1.5**（設計の文書では 0.5）。B5 の試しの筒には、すでに両端に 0.8 の面取りが付いていた（`hardware/rig/make_parts.py` の `bushing_test`）。それでも底の縁がはみ出したので、底だけ 1.5 にする。上は 0.8 のまま。
 2. **Y のシャフトの位置は x = −88.1 と 287.9**（盤の中心から ±188。設計の文書では ±約 186）。X のモーターをヘッドの通り道から外すため。
@@ -36,7 +36,8 @@
 5. **電磁石の高さは、ねじではなくワッシャーで合わせる**。受けの段（z = 81.9）と電磁石のあいだに M4 のワッシャー（厚さ約 0.8）を挟む。0 枚で上の面 101.9、2 枚で 103.5（すき間 1.5）、3 枚で 104.3（すき間 0.7）。4 枚は基板に当たるので挟まない。
 6. **橋の台車は長さ 80・幅 22 の骨組み**（設計の文書では長さ約 70）。長さは、横棒を台車の真ん中から +30 ずらして付けるため（7）。Y の長さの内訳は、支え 20 ＋台車 80 ＋動く範囲 269.4 ＝ 369.4 で、402 のうち 32.6 余る。骨組みにしたのは刷る時間を減らすため（詰まった箱だと、全部で約 25 時間）。
 7. **橋の横棒は、台車の真ん中から y = +30 ずらして付ける**。真ん中だと、左の台車に吊るした X のモーター（y = ±21.15、z = 34.3〜57.3）を、横棒（z = 50〜60）が突き抜けるため。
-8. **ベルトの留め方と張り方**: ベルトの端は、折り返して歯と歯をかみ合わせ、縦に開けた細い溝（入口は 1 枚分の 1.6、奥は 2 枚分の 2.8）に下から押し込む。入口が狭いので抜けない。張りは、X も Y もアイドラーの M5 のボルトを長穴の中で外へずらしてから、ナットを締めて決める。
+8. **ベルトの留め方と張り方**: ベルトの端は、折り返して歯と歯をかみ合わせ、縦に開けた細い溝（入口は 1 枚分の 1.6、奥は 2 枚分の 2.8）に下から押し込む。入口が狭いので抜けない。張りは、X も Y もアイドラーの M5 のボルトを長穴の中で外へずらしてから、ナットを締めて決める。ボルトは上から入れ（頭が滑車の上で、滑車はねじ山のない首で回る）、滑車の下に M5 のワッシャーを 1 枚挟む。
+9. **スイッチ（SS-10GL13）の向き**: 長い辺（19.8）の側にレバーがあり、高さ（10.2）の向きに押す物として置く。X は X のモーターの板の上に、Y は台の上の高さ 8 の台に寝かせ、どちらも M2 のタッピンねじで留める（X は板の下がモーターでナットが入らないため）。
 
 ## ファイルの構成
 
@@ -161,17 +162,21 @@ PULLEY_TEETH_UP = MOUNT_T + 1.0 + 10.7   # 15.7: teeth centre above the motor fa
 PULLEY_LEN, PULLEY_D = 15.5, 16.0
 X_MOTOR_DX = 36.5                # X motor axis from the left rail (board x -51.6)
 X_IDLER_DX = -30.0               # X idler bolt from the right rail (board x 257.9)
-X_SWITCH_DX, X_SWITCH_DY = 48.2, -14.9   # X switch centre from the left rail / bridge centre
+X_SWITCH_DX, X_SWITCH_DY = 53.0, -1.1    # X switch body centre from the left rail / bridge centre
 Y_MOTOR_Y = Y_RAIL_Y0 + 22.0     # -80.6
 Y_IDLER_Y = Y_RAIL_Y0 + SHAFT_L - 10.0   # 289.4
-Y_SWITCH_XY = (-80.0, -90.7)     # its face is 6.5 (lever travel) in front of the block at Y_HOME
+Y_SWITCH_XY = (-80.0, -87.3)     # body centre; its lever face is 5.9 in front of the block at Y_HOME
+Z_Y_SWITCH = 8.0                 # the Y switch lies on a block this tall: the left block's front face (z >= 8) meets it
 IDLER_D, IDLER_FLANGE, IDLER_H = 12.2, 18.0, 10.7
 M3_CLEAR, M3_TAP, M3_NUT = 3.4, 2.6, 6.4
+M2_TAP = 1.7                     # M2 self-tapping screws into the plastic
 M4_CLEAR = 4.5
 M5_CLEAR = 5.4
+M5_NUT_AF = 8.4                  # slot a nut slides in without turning (8 across flats)
 WOOD_SCREW = 3.6
-SWITCH = (19.8, 10.2, 6.4)       # Omron SS-10GL13: length, height, thickness
-SWITCH_HOLES = 9.5               # its two 2.35 holes, pitch
+SWITCH = (19.8, 10.2, 6.4)       # Omron SS-10GL13: length, height (the lever acts across it), thickness
+SWITCH_HOLES = 9.5               # its two 2.35 holes through the thickness, pitch, along the length
+SWITCH_HOLE_UP = 2.9             # the holes sit 2.9 up from the terminal side (not mid-height)
 
 # Frame (wood, cut at a home centre).
 FRAME_T = 12.0
@@ -491,8 +496,9 @@ git commit -m "board: Y shaft supports, fixed and slotted"
   - 柱: X のシャフトの下に 1 本ずつ（y = ±20 を中心に幅 14、z = 8〜83）。
   - 横棒の受けの台: y = 22〜38、z = 45〜65。内側の面から深さ 10 の 10.4 角の穴（中心 y = TUBE_Y = +30、z = 49.8〜60.2）。
 - X のシャフトの穴: 柱の中、x の向き、y = ±20、z = 73。左は φ8.2 で、真上に幅 1.5 の切れ目。締めねじ（M3 × 12）は柱の外の面（y = ±27）から入れる（切れ目までは φ3.4、先の 6 は φ2.6 の下穴）。右は φ8.6 で締めない（シャフトが少し動けて、左右の平行のずれを逃がす）。シャフトの端は、台車の外の面から 2 出る。
-- 左だけ X のモーターの板: 内側へ張り出す厚さ 4 の板（x = 10〜58、y = −22〜22、z = 57.3〜61.3）。モーターは板の下に M3 4 本で吊るす（中心 x = 36.5 から ±15.5）。軸の出っ張りの穴 φ23。板の上に X のスイッチ（SS-10GL13）を寝かせて M2 2 本で留める穴（中心 x = 48.2、y = −14.9、間隔 9.5）。スイッチのレバーは +x を向き、ヘッドの中心が x = −3（盤の座標）に来ると、ヘッドの左の面（x = −28）に押される。
-- 右だけ X のアイドラーの板: 内側へ張り出す板（x = −40〜−10、y = −14〜14、z = 61〜65。柱につながる）に、M5 のボルトを通す長穴（x = −34〜−26）。ボルトを外へずらしてベルトを張る。
+- 左だけ X のモーターの板: 厚さ 4 の板（外の面 x = −11 から内側の x = 58 まで、y = −22〜22、z = 57.3〜61.3）。外の面から始めるのは、刷るときに台から立ち上がる壁にして、柱のあいだに橋渡しの天井を作らないため。モーターは板の下に M3 4 本で吊るす（中心 x = 36.5 から ±15.5）。軸の出っ張りの穴 φ23。
+- 左だけ X のスイッチ: SS-10GL13 は、長い辺（19.8）の側にレバーがあり、高さ（10.2）の向きに押す。そこで、板の上に寝かせて、長い辺を y の向き、レバーの面を +x（ヘッドの側）に向ける。体は x = 47.9〜58.1、y = −11〜8.8（中心 x = 53.0、y = −1.1）、z = 61.3〜67.7。モーターの留めねじの頭（x = 52、y = ±15.5）とモーターの軸の出っ張りをよける。留め穴は、端子の側（−x）から 2.9 の所に 2 つ（間隔 9.5）。板の下はモーターでナットが入らないので、M2 のタッピンねじで板にじかに留める（止まり穴 φ1.7）。ヘッドの中心が x = −3（盤の座標）に来ると、ヘッドの左の面（x = −28）がレバーを押す（体の面は x = −30）。
+- 右だけ X のアイドラーの板: 板（外の面 x = 11 から内側の x = −40 まで、y = −14〜14、z = 63.5〜67.5。柱につながる）に、M5 のボルトを通す長穴（x = −34〜−26）。板の上に M5 のワッシャー（厚さ 1）、その上に滑車（z = 68.5〜79.2、ベルトの真ん中 73）。ボルトは上から入れ（頭が滑車の上なので、滑車はねじ山のない首で回る）、板の下でナットを締める。ボルトを外へずらしてベルトを張る。
 
 - [ ] **Step 1: テストを書く**
 
@@ -509,7 +515,9 @@ def test_y_block(left):
         zf = dims.Z_X_SHAFT - dims.PULLEY_TEETH_UP
         assert contains(b, [[36.5, 0, zf + 2], [36.5 + 18, 0, zf + 2]]) == [False, True]   # motor plate
     else:
-        assert contains(b, [[-30, 0, 63], [-38, 0, 63]]) == [False, True]                  # idler slot
+        zi = dims.Z_X_SHAFT - 4.5 - 1.0
+        assert contains(b, [[-30, 0, zi - 2], [-38, 0, zi - 2]]) == [False, True]          # idler slot
+        assert contains(b, [[0, 0, zi - 2]]) == [True]                                    # plate from the outer face
 
 
 def test_y_block_shaft_holes_differ():
@@ -562,16 +570,21 @@ def y_block(left):
     if left:
         zf = Z_X_SHAFT - PULLEY_TEETH_UP
         mx = X_MOTOR_DX
-        part += box(hw - 1, -22, zf, mx + 21.5, 22, zf + MOUNT_T)
+        part += box(-hw, -22, zf, mx + 21.5, 22, zf + MOUNT_T)           # from the outer face: no bridge
         part -= cyl(mx, 0, zf - 1, zf + MOUNT_T + 1, MOTOR_BOSS + 1)
         for dx in (-MOTOR_HOLES / 2, MOTOR_HOLES / 2):
             for dy in (-MOTOR_HOLES / 2, MOTOR_HOLES / 2):
                 part -= cyl(mx + dx, dy, zf - 1, zf + MOUNT_T + 1, M3_CLEAR)
-        for dx in (-SWITCH_HOLES / 2, SWITCH_HOLES / 2):
-            part -= cyl(X_SWITCH_DX + dx, X_SWITCH_DY, zf - 1, zf + MOUNT_T + 1, 2.2)
+        # X switch lying on the plate: its length along y, its lever face towards +x (the
+        # head), its holes 2.9 in from the terminal side (-x). Blind M2 tapping holes: the
+        # motor is right under the plate, so no nuts.
+        hx = X_SWITCH_DX - SWITCH[1] / 2 + SWITCH_HOLE_UP
+        for dy in (-SWITCH_HOLES / 2, SWITCH_HOLES / 2):
+            part -= cyl(hx, X_SWITCH_DY + dy, zf + 0.5, zf + MOUNT_T + 1, M2_TAP)
     else:
-        part += box(-40, -14, 61, -hw + 1, 14, 65)                    # reaches the pillars (y 13..27)
-        part -= slot(X_IDLER_DX, 0, 60, 66, M5_CLEAR, 8, "x")
+        zi = Z_X_SHAFT - 4.5 - 1.0                                    # 67.5: under the pulley and a washer
+        part += box(-40, -14, zi - MOUNT_T, hw, 14, zi)                # from the outer face; reaches the pillars
+        part -= slot(X_IDLER_DX, 0, zi - MOUNT_T - 1, zi + 1, M5_CLEAR, 8, "x")
     return part
 ```
 
@@ -697,16 +710,16 @@ git commit -m "board: the head (four bushings, belt-end slots, magnet cup)"
   - `parts.idler_pulley()`: 歯なしの滑車。軸 z、z = 0 から。そのまま刷る（上のつばは 45° の円すい）。X・Y で 1 個ずつ、予備 1 個。
   - `parts.y_idler_mount()`: 枠 x = y = 0 がボルトの長穴の中央。そのまま刷る。
   - `parts.y_belt_clamp()`: 枠 x = 0 が盤の x = 99.9、y = 0 が横棒の軸、z は台の座標。**逆さに刷る**。
-  - `parts.y_switch_mount()`: 枠 x = y = 0 が縦の板の真ん中。そのまま刷る。
+  - `parts.y_switch_mount()`: 枠 x = y = 0 がスイッチの体の真ん中の下。そのまま刷る。
 
 形の決まり:
 - モーターの台: 天板 58 × 58 × 4（z = 25.3〜29.3）。モーターは天板の下に M3 4 本で吊るす（体は z = 2.3〜25.3、軸の先 47.3、プーリーは z = 30.3〜45.8 で歯の中心 41）。角の 4 本の柱（±21.5〜29）がモーターをよけて台に立つ。柱の中を長さ 40 の木ねじが上から通る（耳がないので、逆さにすれば天井ができない）。
-- アイドラーの台: 底板 30 × 28 × 4 と柱 14 × 22。M5 のボルトは y の向きの長穴（中央 ±4）。頭は下の長穴のくぼみに入る。滑車の真ん中が z = 41。
+- アイドラーの台: 底板 30 × 28 × 4 と柱 14 × 22。M5 のボルトは y の向きの長穴（中央 ±4）。ボルトは上から入れ（頭が滑車の上）、下の溝（幅 8.4、深さ 5）に入れたナットに締める。溝の幅がナットの二面幅 8 に合わせてあるので、ナットは回らずに y の向きだけ動く。柱の上に M5 のワッシャー（厚さ 1）、その上に滑車（真ん中 z = 41）。
 - ベルトのつかみ具: 横棒に通す輪と、その下の舌を 1 つの塊にする（x = −10〜14、y = −14〜14、z = 35〜62）。上の面 62 は、ヘッドの下の面 63 より 1 低い。
   - 横棒の穴: x の向きの 10.4 角に、下へ 45° のひし形を足す（逆さに刷ると上向きの屋根になり、天井ができない）。上の面から M3 の止めねじの下穴（φ2.6）。
   - 素通りの走り（x = −6.1）: y の向きのひし形の溝（半対角 4.95、z = 36〜46）。
   - 留める走り（x = +6.1）: ヘッドと同じ折り返しの溝。y の端から |y| = 10 までは幅 1.6、|y| = 1〜10 は幅 2.8。z = 34〜45（下の面に開く）。
-- Y のスイッチの台: 底板（x = −15〜15、y = −1.5〜8、厚さ 3）と、縦の板（x = ±9.9、y = −1.5〜1.5、高さ 14）。スイッチは縦の板の +y の面に M2 2 本で留め（スイッチの体は y = 1.5〜7.9、z = 3〜13.2）、レバーは +y を向く。台の座標 `Y_SWITCH_XY` = (−80, −90.7) に置くと、スイッチの面は y = −82.8 で、左の台車の前の面（橋の真ん中が y = −36.3 のとき y = −76.3）のレバー 6.5 手前。前の Y のシャフトの支え（y = −92.6 まで）とは 0.4 離れる。
+- Y のスイッチの台: 高さ 8 の台（x = −15〜15、y = −5.1〜5.1）。スイッチは台の上に寝かせ（体は x = ±9.9、y = ±5.1、z = 8〜14.4）、長い辺を x の向き、レバーの面を +y に向ける。左の台車の前の面は z = 8 から上なので、この高さならレバーに当たる。留め穴は、端子の側（−y）から 2.9 の所に 2 つ（間隔 9.5）、M2 のタッピンねじで止まり穴（φ1.7）に留める。台の座標 `Y_SWITCH_XY` = (−80, −87.3) に置くと、レバーの面は y = −82.2 で、左の台車の前の面（橋の真ん中が y = −36.3 のとき y = −76.3）の 5.9 手前。前の Y のシャフトの支え（y = −92.6 まで）とは 0.2 離れる。
 
 - [ ] **Step 1: テストを書く**
 
@@ -719,14 +732,15 @@ def test_y_drive_parts():
     p = parts.idler_pulley()
     assert contains(p, [[0, 0, 4.5], [5, 0, 4.5]]) == [False, True]
     i = parts.y_idler_mount()
-    assert contains(i, [[0, 0, 2], [0, 3.5, 20], [0, 8, 20]]) == [False, False, True]   # head pocket, slot +-4
+    assert contains(i, [[0, 0, 2], [0, 3.5, 20], [0, 8, 20]]) == [False, False, True]   # nut pocket, slot +-4
+    assert contains(i, [[4.0, 0, 2], [4.6, 0, 2], [0, 0, 4.8]]) == [False, True, False]  # nut slot 8.4 wide, 5 deep
     c = parts.y_belt_clamp()
     assert contains(c, [[0, 0, 55], [0, 0, 47]]) == [False, False]   # tube hole and its diamond roof
     assert contains(c, [[12, 0, 40]]) == [True]                      # the tongue
     assert contains(c, [[-6.1, 0, 41]]) == [False]                   # free run passes
     assert c.bounding_box()[5] <= dims.Z_HEAD_BOTTOM - 1 + 0.01      # the head passes over it
     w = parts.y_switch_mount()
-    assert extent(w)[2] <= 14.01
+    assert abs(extent(w)[2] - dims.Z_Y_SWITCH) < 0.01
 ```
 
 - [ ] **Step 2: 失敗を確かめる**
@@ -766,12 +780,14 @@ def idler_pulley():
 
 def y_idler_mount():
     """Stand for the Y idler's M5 bolt at the back end of the base (y = Y_IDLER_Y); pulley
-    centre at Z_Y_BELT. The bolt slides +-4 along y in a slot to tension the belt; its head
-    sits in a slot underneath. Frame: x = y = 0 at the slot's middle, z as on the base."""
+    centre at Z_Y_BELT. The bolt goes in from the top (its head over the pulley, so the pulley
+    turns on the smooth shank) into a nut in a slot underneath, 8.4 wide so the nut cannot
+    turn; bolt and nut slide +-4 along y to tension the belt. Frame: x = y = 0 at the slot's
+    middle, z as on the base."""
     zb = Z_Y_BELT - 4.5 - 1
     part = box(-15, -14, 0, 15, 14, 4) + box(-7, -11, 0, 7, 11, zb)
     part -= slot(0, 0, -1, zb + 1, M5_CLEAR, 8, "y")
-    part -= slot(0, 0, -1, 4, 9.0, 8, "y")
+    part -= box(-M5_NUT_AF / 2, -4 - M5_NUT_AF / 2, -1, M5_NUT_AF / 2, 4 + M5_NUT_AF / 2, 5)   # nut slides, cannot turn
     for x in (-11, 11):
         part -= cyl(x, 0, -1, 5, WOOD_SCREW)
     return part
@@ -783,9 +799,9 @@ def y_belt_clamp():
     run at x = -6.1 passes through a diamond channel. Slid onto the tube before the tube goes
     into the blocks; an M3 set screw from the top holds it. Frame: x = 0 at x = 99.9 on the
     board, y = 0 on the tube's axis, z as on the base. Printed upside down."""
-    part = box(-10, -14, Z_Y_BELT - 6, 14, 14, Z_TUBE1 + 2)
-    part -= box(-11, -TUBE_HOLE / 2, Z_TUBE0 - 0.2, 15, TUBE_HOLE / 2, Z_TUBE1 + 0.2)
-    part -= diamond_x(0, Z_TUBE0 - 0.2, -11, 15, TUBE_HOLE / 2)
+    part = box(-12.5, -14, Z_Y_BELT - 6, 14, 14, Z_TUBE1 + 2)       # closes round the free run's channel
+    part -= box(-14, -TUBE_HOLE / 2, Z_TUBE0 - 0.2, 15, TUBE_HOLE / 2, Z_TUBE1 + 0.2)
+    part -= diamond_x(0, Z_TUBE0 - 0.2, -14, 15, TUBE_HOLE / 2)
     part -= cyl(2, 0, Z_TUBE1 - 1, Z_TUBE1 + 3, M3_TAP)
     part -= diamond_y(-BELT_RUN, Z_Y_BELT, -15, 15, 4.95)
     zb0, zb1 = Z_Y_BELT - 7, Z_Y_BELT + BELT_W / 2 + 1
@@ -798,14 +814,16 @@ def y_belt_clamp():
 
 
 def y_switch_mount():
-    """Stand for the Y home switch at Y_SWITCH_XY: the switch screws to the upright's +y face
-    (body y 1.5..7.9, z 3..13.2), lever towards +y, pressed by the left block's front face at
-    Y_HOME. Frame: x = y = 0 at the upright's middle, z as on the base."""
-    part = box(-15, -1.5, 0, 15, 8, 3) + box(-SWITCH[0] / 2, -1.5, 0, SWITCH[0] / 2, 1.5, 14)
+    """Block the Y home switch lies on at Y_SWITCH_XY: the switch's length along x, its lever
+    face towards +y (pressed by the left block's front face at Y_HOME), its top at
+    Z_Y_SWITCH + 6.4. Blind M2 tapping holes 2.9 in from the terminal side (-y). Frame:
+    x = y = 0 under the switch body's centre, z as on the base."""
+    l, h, t = SWITCH
+    part = box(-15, -h / 2, 0, 15, h / 2, Z_Y_SWITCH)
     for dx in (-SWITCH_HOLES / 2, SWITCH_HOLES / 2):
-        part -= cyl_y(dx, 9, -3, 3, 2.2)
+        part -= cyl(dx, -h / 2 + SWITCH_HOLE_UP, 2, Z_Y_SWITCH + 1, M2_TAP)
     for x in (-12.5, 12.5):
-        part -= cyl(x, 5, -1, 4, WOOD_SCREW)
+        part -= cyl(x, 0, -1, Z_Y_SWITCH + 1, WOOD_SCREW)
     return part
 ```
 
@@ -871,11 +889,14 @@ def test_switches_trip_at_home():
     # X: the switch body ends 2 short of the head's left face at X_HOME (the lever spans it).
     sw = assembly.moving(dims.X_HOME, 0)["x_switch"]
     assert abs(sw.bounding_box()[3] - (dims.X_HOME - dims.HEAD_LX / 2 - 2.0)) < 0.01
-    # The switch body sits where the plate's screw holes are.
-    assert abs((sw.bounding_box()[0] + sw.bounding_box()[3]) / 2 - (dims.Y_RAIL_X[0] + dims.X_SWITCH_DX)) < 0.01
-    # Y: the switch face is 6.5 (lever travel) in front of the left block's front face at Y_HOME.
+    # Its length runs along y (the lever acts along x, across the switch's height).
+    ex = np.array(sw.bounding_box()[3:]) - np.array(sw.bounding_box()[:3])
+    assert abs(ex[0] - dims.SWITCH[1]) < 0.01 and abs(ex[1] - dims.SWITCH[0]) < 0.01
+    # Y: the lever face is 5.9 in front of the left block's front face at Y_HOME, at a height
+    # the block's face covers (the block starts at z = 8).
     swy = assembly.fixed()["y_switch"]
-    assert abs(swy.bounding_box()[4] - (dims.Y_HOME - dims.BLOCK_L / 2 - 6.5)) < 0.01
+    assert abs(swy.bounding_box()[4] - (dims.Y_HOME - dims.BLOCK_L / 2 - 5.9)) < 0.01
+    assert swy.bounding_box()[2] >= 8.0 - 0.01
 ```
 
 - [ ] **Step 2: 失敗を確かめる**
@@ -907,9 +928,10 @@ def moving(x, y):
         "y_block_right": parts.y_block(False).translate([R_RAIL, y, 0]),
         "x_motor": box(mx - MOTOR / 2, y - MOTOR / 2, zfx - MOTOR_H, mx + MOTOR / 2, y + MOTOR / 2, zfx),
         "x_pulley": cyl(mx, y, zfx + MOUNT_T + 1, zfx + MOUNT_T + 1 + PULLEY_LEN, PULLEY_D),
-        "x_switch": box(swx - SWITCH[0] / 2, y + X_SWITCH_DY - SWITCH[1] / 2, zfx + MOUNT_T,
-                        swx + SWITCH[0] / 2, y + X_SWITCH_DY + SWITCH[1] / 2, zfx + MOUNT_T + SWITCH[2]),
+        "x_switch": box(swx - SWITCH[1] / 2, y + X_SWITCH_DY - SWITCH[0] / 2, zfx + MOUNT_T,
+                        swx + SWITCH[1] / 2, y + X_SWITCH_DY + SWITCH[0] / 2, zfx + MOUNT_T + SWITCH[2]),
         "x_idler": parts.idler_pulley().translate([R_RAIL + X_IDLER_DX, y, Z_X_SHAFT - 4.5]),
+        "x_idler_washer": cyl(R_RAIL + X_IDLER_DX, y, Z_X_SHAFT - 5.5, Z_X_SHAFT - 4.5, 10.0),
         "cross_bar": box(L_RAIL + BLOCK_W / 2 - 10, y + TUBE_Y - TUBE / 2, Z_TUBE0,
                          R_RAIL - BLOCK_W / 2 + 10, y + TUBE_Y + TUBE / 2, Z_TUBE1),
         "y_belt_clamp": parts.y_belt_clamp().translate([BOARD_CX, y + TUBE_Y, 0]),
@@ -950,7 +972,8 @@ def fixed():
     out["y_pulley"] = cyl(BOARD_CX, Y_MOTOR_Y, zfy + MOUNT_T + 1, zfy + MOUNT_T + 1 + PULLEY_LEN, PULLEY_D)
     out["y_idler"] = parts.idler_pulley().translate([BOARD_CX, Y_IDLER_Y, Z_Y_BELT - 4.5])
     sx, sy = Y_SWITCH_XY
-    out["y_switch"] = box(sx - SWITCH[0] / 2, sy + 1.5, 3, sx + SWITCH[0] / 2, sy + 1.5 + SWITCH[2], 3 + SWITCH[1])
+    out["y_switch"] = box(sx - SWITCH[0] / 2, sy - SWITCH[1] / 2, Z_Y_SWITCH, sx + SWITCH[0] / 2, sy + SWITCH[1] / 2, Z_Y_SWITCH + SWITCH[2])
+    out["y_idler_washer"] = cyl(BOARD_CX, Y_IDLER_Y, Z_Y_BELT - 5.5, Z_Y_BELT - 4.5, 10.0)
     for k, rail in enumerate((L_RAIL, R_RAIL)):
         out[f"y_shaft_{k}"] = cyl_y(rail, Z_Y_SHAFT, Y_RAIL_Y0, Y_RAIL_Y0 + SHAFT_L, SHAFT_D)
     for k, bx in enumerate(BAR_X):
@@ -1302,11 +1325,11 @@ Expected: 部品ごとの大きさ・体積・数・合計時間と、台への�
 
 3. **台への取り付け位置**: Step 1 の表（台の手前左の角からの x・y と回し方）。右の Y のシャフトの支え 2 個（長穴）は仮留めし、台車を往復させてなじませてから締める、と書く。基板を受ける棒は、前と後ろの壁の内側に、上の面が z = 105 になる高さで、x = −32 と 232（中心）に留める。横棒は、ベルトのつかみ具を通してから、左右の台車の受けに差す。
 4. **生の基板**: FR-4、厚さ 1.6、片面。センサーの基板 7 枚（33.3 × 280）と、取った駒の置き場の板 2 枚（43.3 × 280）。加工機（LPKF、229 × 305 まで）に入る板から取る。
-5. **ねじなど**: M3 × 8（モーターの留め 8 本）、M3 × 12（X のシャフトの締め 2 本）、M3 × 16 とナット（Y のシャフトの支え 4 組）、M3 × 6 の止めねじ（ベルトのつかみ具 1 本）、M2 × 12 とナット（スイッチ 4 組）、M4 × 12 のなべ（電磁石 1 本）と M4 のワッシャー 4 枚、M5 の半ねじボルトとナット（Y のアイドラーに長さ 50、X に長さ 30。滑車が回る所がねじ山のない首になる物）、木ねじ 3.5 × 16（約 20 本）と 3.5 × 40（Y のモーターの台 4 本）。
+5. **ねじなど**: M3 × 8（モーターの留め 8 本）、M3 × 12（X のシャフトの締め 2 本）、M3 × 16 とナット（Y のシャフトの支え 4 組）、M3 × 6 の止めねじ（ベルトのつかみ具 1 本）、M2 × 10 のタッピンねじ（スイッチ 4 本）、M4 × 12 のなべ（電磁石 1 本）と M4 のワッシャー 4 枚、M5 の半ねじボルトとナット（Y のアイドラーに長さ 45、X に長さ 25。頭の側の首がねじ山なしで、滑車がそこで回る物）と、M5 のワッシャー 2 枚、木ねじ 3.5 × 16（約 20 本）と 3.5 × 40（Y のモーターの台 4 本）。
 
-- [ ] **Step 3: 設計の文書に、この計画で決めた 8 点を書く**
+- [ ] **Step 3: 設計の文書に、この計画で決めた 9 点を書く**
 
-`docs/plans/2026-12-06_board-design.md` の該当する所を直す: 筒の底の面取り 1.5、Y のシャフトの位置（x = −88.1 と 287.9）、Y のベルトの面 41 と Y のモーター・アイドラーを両端に置くこと、取った駒の置き場の板（生の基板 43.3 × 280）、電磁石の高さをワッシャーで合わせること、台車の長さ 80 と Y の長さの内訳、横棒を y = +30 ずらすこと、ベルトの留め方（折り返しの溝）と張り方（アイドラーの長穴）。
+`docs/plans/2026-12-06_board-design.md` の該当する所を直す（この計画の「細かい変更」の 9 点）: 筒の底の面取り 1.5、Y のシャフトの位置（x = −88.1 と 287.9）、Y のベルトの面 41 と Y のモーター・アイドラーを両端に置くこと、取った駒の置き場の板（生の基板 43.3 × 280）、電磁石の高さをワッシャーで合わせること、台車の長さ 80 と Y の長さの内訳、横棒を y = +30 ずらすこと、ベルトの留め方（折り返しの溝）と張り方（アイドラーの長穴）、スイッチの向きと留め方。
 
 - [ ] **Step 4: ロードマップを直す**
 
