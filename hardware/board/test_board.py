@@ -183,3 +183,15 @@ def test_partition_walls_and_tape_notch():
     assert contains(p, [[s / 2, ty, 0.5], [s / 2, ty, 1.8]]) == [False, True]    # tape notch 1.0 deep
     assert contains(p, [[s / 2, -s, 1.2]]) == [False]                            # no column walls in row -1
     assert contains(p, [[-20, -s / 2, 1.2]]) == [True]                           # row wall reaches the rim
+
+
+def test_engrave_lines():
+    lines = make_board.engrave_lines()
+    s = dims.SQUARE
+    xs = sorted({round(x1, 2) for x1, y1, x2, y2 in lines if abs(x1 - x2) < 1e-6})
+    ys = sorted({round(y1, 2) for x1, y1, x2, y2 in lines if abs(y1 - y2) < 1e-6})
+    assert len(xs) == 8 and len(ys) == 10
+    mx, my = (253 - 7 * s) / 2, (320 - 9 * s) / 2   # 9.95, 10.15: centred on the sheet
+    assert abs(xs[0] - mx) < 0.01 and abs(xs[-1] - (253 - mx)) < 0.01
+    assert abs(ys[0] - my) < 0.01 and abs(ys[-1] - (320 - my)) < 0.01
+    assert all(abs(b - a - s) < 0.01 for a, b in zip(xs, xs[1:]))

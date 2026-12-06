@@ -74,9 +74,47 @@ def print_base_layout():
         print(f"  {name:38s} x {x - cx:6.1f}  y {y - cy:6.1f}  turn {turn:5.1f}")
 
 
+ACR_W, ACR_H = dims.ACRYLIC_W, dims.ACRYLIC_H
+
+
+def engrave_lines():
+    """Square edges on the acrylic's underside, in the sheet's coordinates (origin at its lower
+    left corner as it lies face down on the laser bed, so x is mirrored). The 7 x 9 squares
+    are centred on the 253 x 320 sheet."""
+    s, rows = dims.SQUARE, dims.N + 2
+    mx, my = (ACR_W - dims.N * s) / 2, (ACR_H - rows * s) / 2
+    lines = []
+    for c in range(dims.N + 1):
+        x = ACR_W - (mx + c * s)
+        lines.append((x, my, x, my + rows * s))
+    for r in range(rows + 1):
+        y = my + r * s
+        lines.append((mx, y, ACR_W - mx, y))
+    return lines
+
+
+def write_laser(out):
+    os.makedirs(out, exist_ok=True)
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{ACR_W:g}mm" height="{ACR_H:g}mm" viewBox="0 0 {ACR_W:g} {ACR_H:g}">',
+           '  <!-- the board acrylic face down: engrave the blue lines (square edges, mirrored); the red outline only lines it up -->',
+           f'  <rect x="0" y="0" width="{ACR_W:g}" height="{ACR_H:g}" fill="none" stroke="#ff0000" stroke-width="0.1"/>']
+    for x1, y1, x2, y2 in engrave_lines():
+        svg.append(f'  <line x1="{x1:.2f}" y1="{ACR_H - y1:.2f}" x2="{x2:.2f}" y2="{ACR_H - y2:.2f}" stroke="#0000ff" stroke-width="0.1"/>')
+    svg.append("</svg>")
+    with open(os.path.join(out, "acrylic_engrave.svg"), "w") as f:
+        f.write("\n".join(svg) + "\n")
+    jig = ['<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="80mm" viewBox="0 0 80 80">',
+           '  <!-- cut from scrap (red); tape it to the bed and push the acrylic into its inside corner at (15, 15) -->',
+           '  <path d="M0 0 H80 V15 H15 V80 H0 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>',
+           '</svg>']
+    with open(os.path.join(out, "jig_corner.svg"), "w") as f:
+        f.write("\n".join(jig) + "\n")
+
+
 def main():
     write_stls(os.path.join(HERE, "stl"))
     print_base_layout()
+    write_laser(os.path.join(HERE, "laser"))
 
 
 if __name__ == "__main__":
