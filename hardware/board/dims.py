@@ -33,8 +33,9 @@ MAGNET_D, MAGNET_H = 25.0, 20.0                  # ZYE1-P25/20
 WASHER_T = 0.8                                   # M4 washer
 Z_MAGNET_SEAT = Z_PCB_BOTTOM - GAP - MAGNET_H - 2 * WASHER_T  # 81.9
 
-# センサー基板（各行）および控駒ストリップ（サンハヤト No.18 紙フェノール片面銅張板 200x300x1.6mm から切出）
-PCB_X0, PCB_X1 = -40.0, 240.0
+# センサー基板（JLCPCB 2層 FR-4 1.6mm、292.0 x 33.0 mm × 10枚発注: 7枚使用＋2枚を控駒スペーサー流用＋1枚予備）
+# 左右受け棒（-39.5..-24.5, +224.5..+239.5）の外側へ軒先を出し、J1/J2 スルーホールの干渉を防ぐ
+PCB_X0, PCB_X1 = -47.0, 245.0
 RESERVE_STRIP_W = SQUARE + ACRYLIC_MARGIN        # 43.3
 
 # XY stage.
