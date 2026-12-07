@@ -285,26 +285,25 @@ def test_alignment_with_board_dims(board: pcb.BoardData):
 
 
 def test_power_dist_board_drc_and_dims():
-    """電源分岐基板（65x50mm）が 50x50 以上・100x100 以内で十分な絶縁間隔を持つことを検証。"""
-    # JLCPCB 項目 18（50x50 以下を避ける）かつ 100x100 特価枠内
+    """電源分岐基板（65x52mm）が 50x50 以上・100x100 以内で十分な絶縁間隔を持つことを検証。"""
     assert 50.0 <= pcb.PWR_LEN <= 100.0
     assert 50.0 <= pcb.PWR_H <= 100.0
 
     pwr = pcb.build_power_board()
     assert {p.net for p in pwr.pads} == {"12V", "5V", "3V3", "GND"}
-    assert len(pwr.pads) == 48
+    assert len(pwr.pads) == 66   # (8+8) + (13+13) + (12+12)
     assert len(pwr.mount_holes) == 4
     assert all(p.pad_type == "thru_hole" and p.drill == pcb.PWR_DRILL for p in pwr.pads)
 
-    # 異ネット間クリアランス >= 4.0mm（極めて安全）
+    # 異ネット間クリアランス >= 3.0mm（対向 5.08mm ペアでも銅縁間 3.28mm、スター母線とも >= 1.2mm）
     for i, a in enumerate(pwr.pads):
         for b in pwr.pads[i + 1:]:
             if a.net != b.net:
-                assert rect_to_rect_dist(*pad_rect(a), *pad_rect(b)) >= 4.0
+                assert rect_to_rect_dist(*pad_rect(a), *pad_rect(b)) >= 3.0
     for i, t1 in enumerate(pwr.tracks):
         for t2 in pwr.tracks[i + 1:]:
             if t1.net != t2.net and t1.layer == t2.layer:
-                assert seg_to_seg_dist(t1, t2) - (t1.width + t2.width) / 2.0 >= 4.0
+                assert seg_to_seg_dist(t1, t2) - (t1.width + t2.width) / 2.0 >= 3.0
 
     # 外形クリアランス >= 2.0mm
     half_h = pcb.PWR_H / 2.0
@@ -376,7 +375,7 @@ def test_kicad_files_and_silk_spec(proj_name: str, pcb_rel: str, sch_rel: str, p
     "zip_name,exp_w,exp_h,exp_pth_holes,exp_npth_holes",
     [
         ("sensor_row_jlcpcb.zip", pcb.PCB_LEN, pcb.PCB_H, 15, 0),
-        ("power_dist_jlcpcb.zip", pcb.PWR_LEN, pcb.PWR_H, 48, 4),
+        ("power_dist_jlcpcb.zip", pcb.PWR_LEN, pcb.PWR_H, 66, 4),
     ],
 )
 def test_jlcpcb_zip_ordering_instructions_compliance(

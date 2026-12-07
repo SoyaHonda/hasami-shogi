@@ -109,31 +109,37 @@ J2_DRILL = 1.00
 J2_NETS = ["LED_RA", "LED_RD", "LED_RB"]
 
 # ---------------------------------------------------------------------------
-# 電源分岐基板（JLCPCB 100x100 特価枠かつ 50x50 超過で安定加工: 65.0 x 50.0 mm）
-# 4 レール（+12V x8, +5V x12, +3.3V x12, GND x16 = 計 48 ピン、すべて 2.54mm スルーホール）
-# 表裏両面に極太バスを走らせ、四隅に M3 固定穴 (NPTH 3.2mm) を配置。
+# 電源分岐基板（JLCPCB 100x100 特価枠かつ 50x50 超過で安定加工: 65.0 x 52.0 mm）
+# 3 系統 (+12V / +5V / +3.3V) それぞれ真下に専用 GND レールを対向配置（計 66 穴、全 φ1.0mm TH）。
+#   - +12V / GND: 間隔 7.62mm（AE-DC-POWER-JACK-DIP を直挿し可）
+#   - +5V  / GND: 間隔 5.08mm、右端 lx=53.5 に 1000uF (φ10mm) 専用ペア穴（他ピンと非干渉）
+#   - +3.3V/ GND: 間隔 5.08mm（0.1uF コンデンサー・センサー 7 行のペア配線に最適）
+# 3 本の GND レールは裏面 (B.Cu) の 3.0mm 縦バス 1 本で完全 1 点スター接地。
 # ---------------------------------------------------------------------------
 PWR_LEN = 65.0
-PWR_H = 50.0
+PWR_H = 52.0
 PWR_PITCH = 2.54
 PWR_PAD_D = 1.80                             # 2.54mm ピッチでギャップ 0.74mm（レジストダム余裕）
-PWR_DRILL = 1.00                             # ピンヘッダ・AWG22 線どちらも挿せる 1.0mm 穴
+PWR_DRILL = 1.00                             # ピンヘッダ・AWG22 線・コンデンサー足すべて挿せる 1.0mm 穴
 PWR_PIN_X0 = 18.00
+PWR_CAP_X = 53.50                            # 1000uF (φ10mm) 専用穴 X（右端ピン 45.94 から 7.56mm 離れ）
 PWR_MOUNT_DRILL = 3.20                       # M3 固定穴（NPTH）
 PWR_MOUNT_HOLES = [
-    (4.5, +20.5),
-    (PWR_LEN - 4.5, +20.5),
-    (4.5, -20.5),
-    (PWR_LEN - 4.5, -20.5),
+    (4.5, +21.5),
+    (PWR_LEN - 4.5, +21.5),
+    (4.5, -21.5),
+    (PWR_LEN - 4.5, -21.5),
 ]
 PWR_NET_NAMES = ["", "12V", "5V", "3V3", "GND"]
 PWR_NET_ID = {name: i for i, name in enumerate(PWR_NET_NAMES)}
-# (フットプリント名, 参照子, ネット名, dy, ピン数, バス幅, シルク表示名)
+# (フットプリント名, 参照子, ネット名, dy, ピン数, バス幅, シルク表示名, 5V 1000uF 追加穴あり)
 PWR_RAILS = [
-    ("Power_Rail_12V", "J_12V", "12V", +15.0, 8, 2.50, "+12V"),
-    ("Power_Rail_5V", "J_5V", "5V", +5.0, 12, 2.50, "+5V"),
-    ("Power_Rail_3V3", "J_3V3", "3V3", -5.0, 12, 2.00, "+3.3V"),
-    ("Power_Rail_GND", "J_GND", "GND", -15.0, 16, 2.50, "GND"),
+    ("Power_Rail_12V", "J_12V", "12V", +18.50, 8, 2.50, "+12V", False),
+    ("Power_Rail_GND12", "J_GND12", "GND", +10.88, 8, 2.50, "GND", False),
+    ("Power_Rail_5V", "J_5V", "5V", +2.50, 12, 2.50, "+5V", True),
+    ("Power_Rail_GND5", "J_GND5", "GND", -2.58, 12, 2.50, "GND", True),
+    ("Power_Rail_3V3", "J_3V3", "3V3", -11.50, 12, 2.00, "+3.3V", False),
+    ("Power_Rail_GND3", "J_GND3", "GND", -16.58, 12, 2.50, "GND", False),
 ]
 
 # KiCad キャンバス上の基板左上オフセット（sensor_row は A3 横 420x297 の中央）
@@ -312,17 +318,31 @@ def build_board() -> BoardData:
 
 
 def build_power_board() -> BoardData:
-    """電源分岐基板（12V / 5V / 3.3V / GND スター接地、65.0 x 50.0 mm、2層スルーホール）を構築する。"""
+    """電源分岐基板（12V / 5V / 3.3V 各対向 GND スター接地、65.0 x 52.0 mm）を構築する。"""
     pads: list[Pad] = []
     tracks: list[Track] = []
-    for _, ref, net, dy, count, bus_w, _ in PWR_RAILS:
+    gnd_ys: list[float] = []
+    for _, ref, net, dy, count, bus_w, _, has_cap in PWR_RAILS:
         xs = [round(PWR_PIN_X0 + i * PWR_PITCH, 4) for i in range(count)]
+        if has_cap:
+            xs.append(PWR_CAP_X)
         for i, x in enumerate(xs, start=1):
             shape = "rect" if i == 1 else "circle"
             pads.append(Pad(ref, str(i), net, x, dy, PWR_PAD_D, PWR_PAD_D, "thru_hole", shape, PWR_DRILL))
-        # 表裏両面に極太バスを走らせて電流容量を倍増させる
-        for layer in ("F.Cu", "B.Cu"):
-            tracks.append(Track(net, bus_w, xs[0], dy, xs[-1], dy, layer))
+        if net == "GND":
+            gnd_ys.append(dy)
+            # GND は B.Cu（裏面）に横バスを走らせ、左端で 1 本の縦スター母線へ結ぶ
+            tracks.append(Track(net, bus_w, xs[0], dy, xs[-1], dy, "B.Cu"))
+        else:
+            # 各電源レールは F.Cu（表面）に極太バスを走らせる（裏の GND 縦母線と立体交差で絶縁）
+            tracks.append(Track(net, bus_w, xs[0], dy, xs[-1], dy, "F.Cu"))
+    # 裏面 (B.Cu) の GND 縦スター母線（x = PWR_PIN_X0 で 3 本の GND レールを 1 点接続）
+    # ※ 電源レール (12V/5V/3.3V) のピン 1 (x = PWR_PIN_X0) との干渉を避けるため、
+    #    縦母線はピン列左横の x = 14.2mm（左端ピン 18.0 のパッド左端 17.1 から 1.4mm 離れ）を通す！
+    star_x = 14.20
+    for gy in gnd_ys:
+        tracks.append(Track("GND", 2.50, star_x, gy, PWR_PIN_X0, gy, "B.Cu"))
+    tracks.append(Track("GND", 3.00, star_x, min(gnd_ys), star_x, max(gnd_ys), "B.Cu"))
     holes = [(x, y, PWR_MOUNT_DRILL) for x, y in PWR_MOUNT_HOLES]
     return BoardData(pads=pads, tracks=tracks, sensor_centers=[], mount_holes=holes)
 
@@ -828,10 +848,10 @@ def write_kicad_pcb(path: str, board: BoardData) -> None:
     for p in board.pads:
         by_ref.setdefault(p.ref, []).append(p)
 
-    emit_footprint("Hasami:Edge_TH_12_P2.54", "J1", "PinHeader_1x12_RA", J1_X, 0.0, by_ref["J1"], True, ref_x=0.0, ref_y=-15.6, val_y=15.6)
-    emit_footprint("Hasami:LED_Strip_Pads_3", "J_LED_L", "LED_Strip_Left", LED_CONN_L_X, dims.TAPE_DY, by_ref["J_LED_L"], False, ref_x=0.0, ref_y=-5.6, val_y=5.6)
-    emit_footprint("Hasami:LED_Strip_Pads_3", "J_LED_R", "LED_Strip_Right", LED_CONN_R_X, dims.TAPE_DY, by_ref["J_LED_R"], False, ref_x=0.0, ref_y=-5.6, val_y=5.6)
-    emit_footprint("Hasami:LED_Edge_TH_3", "J2", "Right_Bridge_TH_3", J2_X, dims.TAPE_DY, by_ref["J2"], True, ref_x=0.0, ref_y=-5.6, val_y=5.6)
+    emit_footprint("Hasami:Edge_TH_12_P2.54", "J1", "PinHeader_1x12_RA", J1_X, 0.0, by_ref["J1"], True, ref_x=0.0, ref_y=-15.5, val_y=15.6)
+    emit_footprint("Hasami:LED_Strip_Pads_3", "J_LED_L", "LED_Strip_Left", LED_CONN_L_X, dims.TAPE_DY, by_ref["J_LED_L"], False, ref_x=0.0, ref_y=-6.4, val_y=5.6)
+    emit_footprint("Hasami:LED_Strip_Pads_3", "J_LED_R", "LED_Strip_Right", LED_CONN_R_X, dims.TAPE_DY, by_ref["J_LED_R"], False, ref_x=0.0, ref_y=-6.4, val_y=5.6)
+    emit_footprint("Hasami:LED_Edge_TH_3", "J2", "Right_Bridge_TH_3", J2_X, dims.TAPE_DY, by_ref["J2"], True, ref_x=0.0, ref_y=-6.0, val_y=5.6)
     for c, cx, cy in board.sensor_centers:
         ref = f"U{c + 1}"
         emit_footprint(
@@ -1048,13 +1068,13 @@ def write_power_kicad_project(proj_dir: str, pwr: BoardData) -> None:
     for p in pwr.pads:
         by_ref.setdefault(p.ref, []).append(p)
 
-    # 2. フットプリントライブラリ + fp-lib-table（レール 4 本 + M3 固定穴）
-    for name, ref, _, dy, _, _, _ in PWR_RAILS:
+    # 2. フットプリントライブラリ + fp-lib-table（レール 6 本 + M3 固定穴）
+    for name, ref, _, dy, _, _, _, _ in PWR_RAILS:
         ox = PWR_PIN_X0
         mlines = [
             f'(footprint "{name}" (version 20240108) (generator "hasami_make_pcb") (generator_version "2.0")',
             '  (layer "F.Cu")',
-            f'  (property "Reference" "REF**" (at 0 -2.40 0) (layer "F.SilkS") (uuid "{det_uuid(f"pmod_{name}_ref")}") (effects (font (size 1.0 1.0) (thickness 0.17))))',
+            f'  (property "Reference" "REF**" (at 0 -2.40 0) (layer "F.Fab") (uuid "{det_uuid(f"pmod_{name}_ref")}") (effects (font (size 1.0 1.0) (thickness 0.17))))',
             f'  (property "Value" "{name}" (at 0 2.40 0) (layer "F.Fab") (uuid "{det_uuid(f"pmod_{name}_val")}") (effects (font (size 1.0 1.0) (thickness 0.17))))',
             '  (attr through_hole)',
         ]
@@ -1084,7 +1104,7 @@ def write_power_kicad_project(proj_dir: str, pwr: BoardData) -> None:
 
     # 3. シンボルライブラリ + sym-lib-table + .kicad_sch
     sym_defs: list[str] = []
-    for name, ref, _, _, _, _, _ in PWR_RAILS:
+    for name, ref, _, _, _, _, _, _ in PWR_RAILS:
         n_pins = len(by_ref[ref])
         h_half = round((n_pins / 2.0) * 2.54 + 1.27, 4)
         sym_defs.extend([
@@ -1115,10 +1135,10 @@ def write_power_kicad_project(proj_dir: str, pwr: BoardData) -> None:
         f'(kicad_sch (version 20231120) (generator "hasami_make_pcb") (uuid "{det_uuid("pwr_sch_root")}")',
         '  (paper "A4")',
         '  (title_block',
-        '    (title "Hasami Shogi Power Distribution Board (65.0 x 50.0 mm)")',
+        '    (title "Hasami Shogi Power Distribution Board (65.0 x 52.0 mm)")',
         '    (date "2026-12-07")',
-        '    (rev "2.0")',
-        '    (comment 1 "JLCPCB 2-layer FR-4 1.6mm; 4 rails (+12V/+5V/+3.3V/GND) all 2.54mm TH")',
+        '    (rev "2.1")',
+        '    (comment 1 "JLCPCB 2-layer FR-4 1.6mm; paired +12V/+5V/+3.3V and GND star bus")',
         '  )',
         '  (lib_symbols',
     ]
@@ -1127,14 +1147,17 @@ def write_power_kicad_project(proj_dir: str, pwr: BoardData) -> None:
             line = line.replace('  (symbol "', '  (symbol "HasamiPwr:', 1)
         sch.append("  " + line)
     sch.append('  )')
-    for idx, (name, ref, net, _, n_pins, _, _) in enumerate(PWR_RAILS):
-        sx = 45.72 + idx * 55.88
-        sy = 101.60
+    for idx, (name, ref, net, _, _, _, _, _) in enumerate(PWR_RAILS):
+        col = idx // 2
+        row = idx % 2
+        sx = 45.72 + col * 81.28
+        sy = 66.04 + row * 76.20
+        n_pins = len(by_ref[ref])
         sch.extend([
             f'  (symbol (lib_id "HasamiPwr:{name}") (at {sx:.2f} {sy:.2f} 0) (unit 1) (in_bom no) (on_board yes) (dnp no)',
             f'    (uuid "{det_uuid(f"psch_{ref}")}")',
-            f'    (property "Reference" "{ref}" (at {sx:.2f} {sy - 30.48:.2f} 0) (effects (font (size 1.27 1.27))))',
-            f'    (property "Value" "{net}_RAIL" (at {sx:.2f} {sy + 30.48:.2f} 0) (effects (font (size 1.27 1.27))))',
+            f'    (property "Reference" "{ref}" (at {sx:.2f} {sy - 22.86:.2f} 0) (effects (font (size 1.27 1.27))))',
+            f'    (property "Value" "{net}_RAIL" (at {sx:.2f} {sy + 22.86:.2f} 0) (effects (font (size 1.27 1.27))))',
             f'    (property "Footprint" "HasamiPwr:{name}" (at {sx:.2f} {sy:.2f} 0) (effects (font (size 1.27 1.27)) hide))',
             f'    (property "Datasheet" "~" (at {sx:.2f} {sy:.2f} 0) (effects (font (size 1.27 1.27)) hide))',
         ])
@@ -1156,20 +1179,20 @@ def write_power_kicad_project(proj_dir: str, pwr: BoardData) -> None:
         f.write("\n".join(sch) + "\n")
 
     # 4. .kicad_pcb
-    pk_ox, pk_oy = 116.0, 80.0
+    pk_ox, pk_oy = 116.0, 79.0
 
     def p_to_k(lx: float, dy: float) -> tuple[float, float]:
         return (round(pk_ox + lx, 4), round(pk_oy + (PWR_H / 2.0 - dy), 4))
 
     plines = [
-        '(kicad_pcb (version 20240108) (generator "hasami_make_pcb") (generator_version "2.0")',
+        '(kicad_pcb (version 20240108) (generator "hasami_make_pcb") (generator_version "2.1")',
         f'  (general (thickness {PCB_T}) (legacy_teardrops no))',
         '  (paper "A4")',
         '  (title_block',
-        '    (title "Hasami Shogi Power Distribution Board (65.0 x 50.0 mm)")',
+        '    (title "Hasami Shogi Power Distribution Board (65.0 x 52.0 mm)")',
         '    (date "2026-12-07")',
-        '    (rev "2.0")',
-        '    (comment 1 "JLCPCB 2-layer FR-4 1.6mm, 2.54mm TH pins + dual-side bus")',
+        '    (rev "2.1")',
+        '    (comment 1 "JLCPCB 2-layer FR-4 1.6mm; paired rails + 1000uF slot + B.Cu star GND")',
         '  )',
         '  (layers (0 "F.Cu" signal) (31 "B.Cu" signal) (36 "B.SilkS" user "B.Silkscreen") (37 "F.SilkS" user "F.Silkscreen") (38 "B.Mask" user) (39 "F.Mask" user) (44 "Edge.Cuts" user) (49 "F.Fab" user))',
         '  (setup (pad_to_mask_clearance 0.05) (allow_soldermask_bridges_in_footprints no))',
@@ -1181,23 +1204,41 @@ def write_power_kicad_project(proj_dir: str, pwr: BoardData) -> None:
     for sx, sy, ex, ey, tag in [(x0, y0, x1, y0, "t"), (x1, y0, x1, y1, "r"), (x1, y1, x0, y1, "b"), (x0, y1, x0, y0, "l")]:
         plines.append(f'  (gr_line (start {sx} {sy}) (end {ex} {ey}) (stroke (width {EDGE_LINE_W}) (type solid)) (layer "Edge.Cuts") (uuid "{det_uuid(f"pedge_{tag}")}"))')
 
-    # 表裏シルク（タイトル + 4 レール名）
-    kx, ky = p_to_k(PWR_LEN / 2.0, +21.5)
-    plines.append(_fmt_gr_text("HASAMI POWER DIST", kx, ky, "F.SilkS", det_uuid("psilk_title_f"), 1.6, 0.28))
-    plines.append(_fmt_gr_text("HASAMI POWER DIST", kx, ky, "B.SilkS", det_uuid("psilk_title_b"), 1.6, 0.28))
+    # 表裏シルク（タイトル + 6 レール名 + 用途・1000uF ガイド）
+    kx, ky = p_to_k(PWR_LEN / 2.0, +23.2)
+    plines.append(_fmt_gr_text("HASAMI POWER DIST", kx, ky, "F.SilkS", det_uuid("psilk_title_f"), 1.5, 0.26))
+    plines.append(_fmt_gr_text("HASAMI POWER DIST", kx, ky, "B.SilkS", det_uuid("psilk_title_b"), 1.5, 0.26))
 
-    for name, ref, net, dy, _, _, silk_lbl in PWR_RAILS:
-        # 左端の大きいレール表示（固定穴 x=4.5 とピン x=18.0 の間 x=10.5）
-        kx_l, ky_l = p_to_k(10.5, dy)
-        plines.append(_fmt_gr_text(silk_lbl, kx_l, ky_l, "F.SilkS", det_uuid(f"psilk_f_{ref}"), 1.8, 0.30))
-        plines.append(_fmt_gr_text(silk_lbl, kx_l, ky_l, "B.SilkS", det_uuid(f"psilk_b_{ref}"), 1.8, 0.30))
+    # 1000uF 電解コンデンサー (φ10mm) 実装円枠と極性マーク (F.SilkS)
+    cx_k, cy_k = p_to_k(PWR_CAP_X, -0.04)
+    plines.append(
+        f'  (gr_circle (center {cx_k} {cy_k}) (end {round(cx_k + 5.3, 4)} {cy_k}) '
+        f'(stroke (width 0.20) (type solid)) (fill none) (layer "F.SilkS") (uuid "{det_uuid("psilk_c1_circle")}"))'
+    )
+    kx_p, ky_p = p_to_k(PWR_CAP_X + 4.8, +4.8)
+    plines.append(_fmt_gr_text("+", kx_p, ky_p, "F.SilkS", det_uuid("psilk_c1_plus"), 1.5, 0.26))
+    kx_c, ky_c = p_to_k(PWR_CAP_X, +7.2)
+    plines.append(_fmt_gr_text("1000uF", kx_c, ky_c, "F.SilkS", det_uuid("psilk_c1_lbl"), 1.1, 0.19))
+
+    # 12V ゾーンの補助表示（DC ジャック 7.62mm 案内）
+    kx_d, ky_d = p_to_k(48.0, +14.7)
+    plines.append(_fmt_gr_text("7.62mm DC-IN", kx_d, ky_d, "F.SilkS", det_uuid("psilk_dc_lbl"), 1.1, 0.19))
+    # 3.3V ゾーンの補助表示（0.1uF 案内）
+    kx_u, ky_u = p_to_k(53.5, -14.0)
+    plines.append(_fmt_gr_text("5.08mm", kx_u, ky_u, "F.SilkS", det_uuid("psilk_3v_lbl"), 1.1, 0.19))
+
+    for name, ref, net, dy, _, _, silk_lbl, _ in PWR_RAILS:
+        # 左端の大きいレール表示（x = 7.2: 基板端・固定穴・スター母線すべてから完全分離）
+        kx_l, ky_l = p_to_k(7.2, dy)
+        plines.append(_fmt_gr_text(silk_lbl, kx_l, ky_l, "F.SilkS", det_uuid(f"psilk_f_{ref}"), 1.6, 0.28))
+        plines.append(_fmt_gr_text(silk_lbl, kx_l, ky_l, "B.SilkS", det_uuid(f"psilk_b_{ref}"), 1.6, 0.28))
 
         kx, ky = p_to_k(PWR_PIN_X0, dy)
         plines.extend([
             f'  (footprint "HasamiPwr:{name}" (layer "F.Cu") (at {kx} {ky})',
             f'    (uuid "{det_uuid(f"pfp_{ref}")}")',
-            f'    (property "Reference" "{ref}" (at 0 -2.60 0) (layer "F.SilkS") (uuid "{det_uuid(f"pfp_{ref}_ref")}") (effects (font (size 1.0 1.0) (thickness 0.17))))',
-            f'    (property "Value" "{net}_RAIL" (at 0 2.60 0) (layer "F.Fab") (uuid "{det_uuid(f"pfp_{ref}_val")}") (effects (font (size 1.0 1.0) (thickness 0.17))))',
+            f'    (property "Reference" "{ref}" (at 0 -2.40 0) (layer "F.Fab") (uuid "{det_uuid(f"pfp_{ref}_ref")}") (effects (font (size 1.0 1.0) (thickness 0.17))))',
+            f'    (property "Value" "{net}_RAIL" (at 0 2.40 0) (layer "F.Fab") (uuid "{det_uuid(f"pfp_{ref}_val")}") (effects (font (size 1.0 1.0) (thickness 0.17))))',
             '    (attr through_hole)',
         ])
         for p in by_ref[ref]:
@@ -1405,21 +1446,23 @@ def write_preview_svgs(out_dir: str, board: BoardData, pwr: BoardData) -> None:
     with open(os.path.join(out_dir, "sensor_cell_detail.svg"), "w", encoding="utf-8", newline="\n") as f:
         f.write(render_board_svg(-12, -4, 108, PCB_H + 8, scale=8.0, label_pads=True))
 
-    # 電源分岐基板プレビュー SVG（65 x 50 mm）
+    # 電源分岐基板プレビュー SVG（65 x 52 mm）
     pwr_colors = {"12V": "#ef4444", "5V": "#f59e0b", "3V3": "#ec4899", "GND": "#3b82f6"}
     psvg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="400" viewBox="-4 -4 {PWR_LEN + 8} {PWR_H + 8}" style="background:#111827;font-family:sans-serif">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="520" height="416" viewBox="-4 -4 {PWR_LEN + 8} {PWR_H + 8}" style="background:#111827;font-family:sans-serif">',
         f'  <rect x="0" y="0" width="{PWR_LEN}" height="{PWR_H}" fill="#14532d" stroke="#86efac" stroke-width="0.3"/>',
-        f'  <text x="{PWR_LEN / 2}" y="4.8" fill="#f8fafc" font-size="2.6" font-weight="bold" text-anchor="middle">HASAMI POWER DIST (65 × 50 mm / 2.54mm TH)</text>',
+        f'  <text x="{PWR_LEN / 2}" y="4.2" fill="#f8fafc" font-size="2.5" font-weight="bold" text-anchor="middle">HASAMI POWER DIST (65 × 52 mm / 対向 GND スター接地)</text>',
     ]
     for t in pwr.tracks:
-        if t.layer != "F.Cu":
-            continue
         y1 = round(PWR_H / 2.0 - t.y1, 3)
         y2 = round(PWR_H / 2.0 - t.y2, 3)
+        op = "0.70" if t.layer == "B.Cu" else "1.0"
         psvg.append(
-            f'  <line x1="{t.x1}" y1="{y1}" x2="{t.x2}" y2="{y2}" stroke="{pwr_colors[t.net]}" stroke-width="{t.width}" stroke-linecap="round"/>'
+            f'  <line x1="{t.x1}" y1="{y1}" x2="{t.x2}" y2="{y2}" stroke="{pwr_colors[t.net]}" stroke-opacity="{op}" stroke-width="{t.width}" stroke-linecap="round"/>'
         )
+    # 1000uF 外形円
+    psvg.append(f'  <circle cx="{PWR_CAP_X}" cy="{round(PWR_H / 2.0 + 0.04, 2)}" r="5.3" fill="none" stroke="#f8fafc" stroke-width="0.25" stroke-dasharray="1,0.8"/>')
+    psvg.append(f'  <text x="{PWR_CAP_X}" y="{round(PWR_H / 2.0 - 6.3, 2)}" fill="#fde68a" font-size="2.0" text-anchor="middle">1000µF (+上)</text>')
     for p in pwr.pads:
         py = round(PWR_H / 2.0 - p.dy, 3)
         if p.shape == "rect":
@@ -1430,10 +1473,9 @@ def write_preview_svgs(out_dir: str, board: BoardData, pwr: BoardData) -> None:
     for hx, hy, hd in pwr.mount_holes:
         py = round(PWR_H / 2.0 - hy, 3)
         psvg.append(f'  <circle cx="{hx:.2f}" cy="{py:.2f}" r="{hd / 2:.2f}" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.25"/>')
-    for _, _, _, dy, count, _, silk_lbl in PWR_RAILS:
+    for _, _, _, dy, count, _, silk_lbl, _ in PWR_RAILS:
         py = round(PWR_H / 2.0 - dy, 3)
-        psvg.append(f'  <text x="10.5" y="{py + 0.9:.2f}" fill="#ffffff" font-size="2.8" font-weight="bold" text-anchor="middle">{silk_lbl}</text>')
-        psvg.append(f'  <text x="{PWR_PIN_X0 + (count - 1) * PWR_PITCH + 2.5:.2f}" y="{py + 0.8:.2f}" fill="#cbd5e1" font-size="2.0" text-anchor="start">×{count}</text>')
+        psvg.append(f'  <text x="7.2" y="{py + 0.85:.2f}" fill="#ffffff" font-size="2.4" font-weight="bold" text-anchor="middle">{silk_lbl}</text>')
     psvg.append("</svg>")
     with open(os.path.join(out_dir, "power_dist.svg"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(psvg) + "\n")

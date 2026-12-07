@@ -1,6 +1,6 @@
 (footprint "Power_Rail_5V" (version 20240108) (generator "hasami_make_pcb") (generator_version "2.0")
   (layer "F.Cu")
-  (property "Reference" "REF**" (at 0 -2.40 0) (layer "F.SilkS") (uuid "272fa1c9-8041-54ae-b86f-3a85b64969d0") (effects (font (size 1.0 1.0) (thickness 0.17))))
+  (property "Reference" "REF**" (at 0 -2.40 0) (layer "F.Fab") (uuid "272fa1c9-8041-54ae-b86f-3a85b64969d0") (effects (font (size 1.0 1.0) (thickness 0.17))))
   (property "Value" "Power_Rail_5V" (at 0 2.40 0) (layer "F.Fab") (uuid "eba45dba-a41b-5b33-a258-39bdb62d9e83") (effects (font (size 1.0 1.0) (thickness 0.17))))
   (attr through_hole)
   (pad "1" thru_hole rect (at 0.0 -0.0) (size 1.800 1.800) (drill 1.000) (layers "*.Cu" "*.Mask") (uuid "d962e1a7-2fe1-552a-b2f9-8b61be23d2bb"))
@@ -15,4 +15,5 @@
   (pad "10" thru_hole circle (at 22.86 -0.0) (size 1.800 1.800) (drill 1.000) (layers "*.Cu" "*.Mask") (uuid "1bb1881c-543a-5c51-a8f7-8f029c0b8fa7"))
   (pad "11" thru_hole circle (at 25.4 -0.0) (size 1.800 1.800) (drill 1.000) (layers "*.Cu" "*.Mask") (uuid "a011f163-cf1a-541a-b2b7-ccade4d11aaf"))
   (pad "12" thru_hole circle (at 27.94 -0.0) (size 1.800 1.800) (drill 1.000) (layers "*.Cu" "*.Mask") (uuid "5e283648-7b89-566c-bed8-0350dcb3df4f"))
+  (pad "13" thru_hole circle (at 35.5 -0.0) (size 1.800 1.800) (drill 1.000) (layers "*.Cu" "*.Mask") (uuid "ba281526-bc5b-5eae-83c5-fe17fdb76fbe"))
 )

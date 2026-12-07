@@ -1,6 +1,6 @@
 (footprint "Power_Rail_12V" (version 20240108) (generator "hasami_make_pcb") (generator_version "2.0")
   (layer "F.Cu")
-  (property "Reference" "REF**" (at 0 -2.40 0) (layer "F.SilkS") (uuid "54832a05-f055-584d-8cb0-fb0d804eb374") (effects (font (size 1.0 1.0) (thickness 0.17))))
+  (property "Reference" "REF**" (at 0 -2.40 0) (layer "F.Fab") (uuid "54832a05-f055-584d-8cb0-fb0d804eb374") (effects (font (size 1.0 1.0) (thickness 0.17))))
   (property "Value" "Power_Rail_12V" (at 0 2.40 0) (layer "F.Fab") (uuid "3d175499-cc20-5f06-8fdf-1154ee998814") (effects (font (size 1.0 1.0) (thickness 0.17))))
   (attr through_hole)
   (pad "1" thru_hole rect (at 0.0 -0.0) (size 1.800 1.800) (drill 1.000) (layers "*.Cu" "*.Mask") (uuid "1e37c320-70bb-530a-9f42-3b49073224a3"))
