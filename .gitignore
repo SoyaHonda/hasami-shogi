@@ -9,3 +9,5 @@ __pycache__/
 python/hasami_env/*.so
 python/dist/
 logs/
+~*.lck
+*-backups/

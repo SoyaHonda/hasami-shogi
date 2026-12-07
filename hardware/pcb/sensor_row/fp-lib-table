@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Hasami")(type "KiCad")(uri "${KIPRJMOD}/Hasami.pretty")(options "")(descr "Hasami Shogi board local footprints"))
+)

@@ -1,71 +1,49 @@
 #pragma once
 #include <stdint.h>
+#include "MagnetControl.h"
 #include "Types.h"
 
-// Electromagnet (Kyoritsu ZYE1-P25/20, 12 V, 0.33 A per the seller) driven by
-// a TB67H450 H-bridge with two PWM inputs (LEDC).
-//  Off:         both inputs 0.
-//  PullMachine: PWM on IN1, the polarity that attracts S-down (machine) pieces.
-//  PullHuman:   PWM on IN2, the opposite polarity (attracts N-down pieces).
-//  RepelWeak:   weak duty in the PullMachine polarity, which repels the
-//               N-down human pieces the head passes under during travel.
-// The TB67H450 truth table and PWM limit this relies on match its datasheet
-// (see Pins.h): during PWM's low phases the inputs are L/L (outputs Hi-Z).
-//
-// Boost then hold: the coil heats up when energised continuously, so after a
-// switch to a Pull mode the magnet runs at PULL_DUTY for BOOST_MS (to grab the
-// piece across the gap) and then at the hold duty (HOLD_DUTY until changed
-// with setHoldDuty). update(now) applies the drop, so call it from the main
-// loop. With the hold duty set equal to PULL_DUTY (`hold 255`) nothing is written
-// after the boost: the drive is the same as without boost and hold.
+// 電磁石（共立 ZYE1-P25/20、12 V / 0.33 A）を TB67H450 H ブリッジの
+// 2 系統 PWM（LEDC）で駆動するハードウェア層。
+// ブースト・保持デューティ・連続通電上限のロジックは MagnetControl に集約する。
 class Magnet {
  public:
   static constexpr uint32_t PWM_FREQ_HZ = 20000;
-  static constexpr uint8_t PWM_BITS = 8;
-  static constexpr uint32_t MAX_DUTY = (1u << PWM_BITS) - 1;
-  // Duty values (8-bit) and boost time, from the one-square prototype
-  // (docs/board/test-log.md, 2026-12-06): with the boost the piece followed a
-  // hand-moved sled at 33 and 67 mm/s, and held down to 180 (one step above
-  // that, 200, leaves room for the XY stage's acceleration). Weak repel at 60
-  // left a human piece in place.
-  static constexpr uint32_t PULL_DUTY = 255;
-  static constexpr uint32_t BOOST_MS = 300;
-  static constexpr uint32_t HOLD_DUTY = 200;
-  static constexpr uint32_t REPEL_WEAK_DUTY = 60;
-  // LEDC channels used (0-15 on ESP32).
+  static constexpr uint8_t PWM_BITS = MagnetControl::PWM_BITS;
+  static constexpr uint32_t MAX_DUTY = MagnetControl::MAX_DUTY;
+  // 実測値（docs/board/test-log.md, 2026-12-06）:
+  // ブースト 255 (300 ms) -> 保持 200（下限 180 より 1 段上）、連続通電上限 60 秒。
+  static constexpr uint32_t PULL_DUTY = MagnetControl::PULL_DUTY;
+  static constexpr uint32_t BOOST_MS = MagnetControl::BOOST_MS;
+  static constexpr uint32_t HOLD_DUTY = MagnetControl::HOLD_DUTY;
+  static constexpr uint32_t REPEL_WEAK_DUTY = MagnetControl::REPEL_WEAK_DUTY;
+  static constexpr uint32_t MAX_ON_MS = MagnetControl::MAX_ON_MS;
+  // ESP32 LEDC チャンネル（0-15）
   static constexpr uint8_t CH_IN1 = 0;
   static constexpr uint8_t CH_IN2 = 1;
 
   void begin();
-  // Switches the mode. A switch to a Pull mode starts the boost; setting the
-  // mode the magnet already has changes nothing (the boost is not restarted).
+  // モード切替。Pull モードでブーストを開始する。同じモードなら何もしない。
   void set(MagnetMode m);
-  // Measurement only (rig `heat`): drives m at a fixed duty (clamped to
-  // MAX_DUTY), with no boost or hold, until the next set() or drive().
+  // 測定専用（rig `heat`）: ブースト・保持・連続通電上限なしで固定デューティ駆動。
   void drive(MagnetMode m, uint32_t duty);
-  // Drops a Pull mode to the hold duty once BOOST_MS has passed since the
-  // switch (and follows later setHoldDuty changes).
+  // ブースト後の保持切替と、連続通電上限（MAX_ON_MS）到達時の安全遮断を行う。
   void update(uint32_t now);
-  MagnetMode mode() const { return mode_; }
-  // Duty on the active input now (0 when Off).
-  uint32_t duty() const { return duty_; }
-  // Hold duty for Pull modes after the boost; clamped to MAX_DUTY.
-  void setHoldDuty(uint32_t d);
-  uint32_t holdDuty() const { return holdDuty_; }
-  // Time the coil has been energised (mode not Off) without a break; 0 when Off.
-  uint32_t onMs(uint32_t now) const;
-  // Total energised time since begin(), the current stretch included.
-  uint32_t totalOnMs(uint32_t now) const;
+  MagnetMode mode() const { return ctrl_.mode(); }
+  uint32_t duty() const { return ctrl_.duty(); }
+  void setHoldDuty(uint32_t d) { ctrl_.setHoldDuty(d); }
+  uint32_t holdDuty() const { return ctrl_.holdDuty(); }
+  void setMaxOnMs(uint32_t ms) { ctrl_.setMaxOnMs(ms); }
+  uint32_t maxOnMs() const { return ctrl_.maxOnMs(); }
+  // 連続通電上限で自動 Off された状態か（次の set() / drive() まで true）。
+  bool timedOut() const { return ctrl_.timedOut(); }
+  // 現在の連続通電時間（Off なら 0）。
+  uint32_t onMs(uint32_t now) const { return ctrl_.onMs(now); }
+  // begin() 以降の累計通電時間（現在の通電を含む）。
+  uint32_t totalOnMs(uint32_t now) const { return ctrl_.totalOnMs(now); }
 
  private:
-  void apply(MagnetMode m, uint32_t duty);
+  void writeOutput();
 
-  MagnetMode mode_ = MagnetMode::Off;
-  uint32_t duty_ = 0;
-  uint32_t holdDuty_ = HOLD_DUTY;
-  bool fixed_ = false;       // drive(): no boost or hold
-  bool boosting_ = false;    // Pull mode still within BOOST_MS of the switch
-  uint32_t pullSince_ = 0;   // switch to the current Pull mode
-  uint32_t onSince_ = 0;     // start of the current energised stretch
-  uint32_t totalOnMs_ = 0;   // finished stretches
+  MagnetControl ctrl_;
 };

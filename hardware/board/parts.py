@@ -122,7 +122,7 @@ def head():
 def y_motor_mount():
     """Table the Y motor hangs under, shaft up, at the front end of the base (y = Y_MOTOR_Y,
     outside the bridge's travel). Frame: x = y = 0 on the motor shaft, z as on the base.
-    Printed upside down. A 40 long wood screw goes down through each corner post."""
+    Printed upside down. 四隅の柱に細木ねじ 3.3 x 38（M4 ワッシャー1枚挟み）を通して底板に固定。"""
     zf = Z_Y_BELT - PULLEY_TEETH_UP
     part = box(-29, -29, zf, 29, 29, zf + MOUNT_T)
     for sx in (-1, 1):

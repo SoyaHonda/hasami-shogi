@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "HasamiPwr")(type "KiCad")(uri "${KIPRJMOD}/HasamiPwr.pretty")(options "")(descr "Power dist footprints"))
+)

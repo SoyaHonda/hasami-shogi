@@ -1,0 +1,7 @@
+(footprint "MountingHole_3.2mm_M3" (version 20240108) (generator "hasami_make_pcb") (generator_version "2.0")
+  (layer "F.Cu")
+  (property "Reference" "H**" (at 0 -2.6 0) (layer "F.Fab") (uuid "8746e6d2-9251-53cf-a9cf-db7cd86f3f48") (effects (font (size 1.0 1.0) (thickness 0.17)) hide))
+  (property "Value" "MountingHole_M3" (at 0 2.6 0) (layer "F.Fab") (uuid "03a8e62e-5c44-5655-9620-aa2b00b5ad92") (effects (font (size 1.0 1.0) (thickness 0.17)) hide))
+  (attr exclude_from_pos_files exclude_from_bom)
+  (pad "" np_thru_hole circle (at 0 0) (size 3.20 3.20) (drill 3.20) (layers "*.Cu" "*.Mask") (uuid "be7e90b7-acff-51cc-a640-781d21deff53"))
+)

@@ -33,8 +33,9 @@ MAGNET_D, MAGNET_H = 25.0, 20.0                  # ZYE1-P25/20
 WASHER_T = 0.8                                   # M4 washer
 Z_MAGNET_SEAT = Z_PCB_BOTTOM - GAP - MAGNET_H - 2 * WASHER_T  # 81.9
 
-# Sensor boards (rows) and reserve strips (cut from blank FR-4).
-PCB_X0, PCB_X1 = -40.0, 240.0
+# センサー基板（JLCPCB 2層 FR-4 1.6mm、292.0 x 33.0 mm × 10枚発注: 7枚使用＋2枚を控駒スペーサー流用＋1枚予備）
+# 左右受け棒（-39.5..-24.5, +224.5..+239.5）の外側へ軒先を出し、J1/J2 スルーホールの干渉を防ぐ
+PCB_X0, PCB_X1 = -47.0, 245.0
 RESERVE_STRIP_W = SQUARE + ACRYLIC_MARGIN        # 43.3
 
 # XY stage.
@@ -43,7 +44,7 @@ SHAFT_HOLE = 8.2         # printed hole a shaft is clamped in
 SHAFT_FREE = 8.6         # printed hole a shaft may slide in
 Z_Y_SHAFT = 20.0
 Z_X_SHAFT = 73.0
-Z_TUBE0, Z_TUBE1 = 50.0, 60.0    # aluminium square tube 10 x 10 (the bridge's cross bar)
+Z_TUBE0, Z_TUBE1 = 50.0, 60.0    # ヒノキ工作角材 10 x 10（ブリッジのクロスバー）
 TUBE = 10.0
 TUBE_HOLE = 10.4
 TUBE_Y = 30.0                    # cross bar centre from the bridge centre (clear of the X motor)
@@ -103,12 +104,12 @@ SWITCH_OP = 10.7                 # operating position from the holes (hinge leve
 SWITCH_REACH = SWITCH_OP - (SWITCH[1] - SWITCH_HOLE_UP)   # 3.4: lever trips this far beyond the body
 SWITCH_TERMINALS = 6.0           # terminals and soldered wires behind the body's terminal side
 
-# Frame (wood, cut at a home centre).
-FRAME_T = 12.0
+# Frame (wood: 9 mm plywood already on hand).
+FRAME_T = 9.0
 Z_WALL_TOP = 111.0
 FRAME_IN_X = (-110.1, 309.9)
 FRAME_IN_Y = (-111.6, 308.4)
-BASE_CORNER = (FRAME_IN_X[0] - FRAME_T, FRAME_IN_Y[0] - FRAME_T)   # (-122.1, -123.6)
+BASE_CORNER = (FRAME_IN_X[0] - FRAME_T, FRAME_IN_Y[0] - FRAME_T)   # (-119.1, -120.6)
 BAR = 15.0
 BAR_X = (-32.0, 232.0)
 
