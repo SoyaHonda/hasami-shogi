@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font-family: "Meiryo", "Yu Gothic", sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Meiryo", "Yu Gothic", sans-serif; font-size: 13px; fill: #475569; }
+    .wall { fill: #fef3c7; stroke: #b45309; stroke-width: 2.5; }
+    .notch { fill: #fee2e2; stroke: #dc2626; stroke-width: 2; stroke-dasharray: 6 4; }
+    .saw { stroke: #dc2626; stroke-width: 1.4; stroke-dasharray: 3 3; }
+    .dim-line { stroke: #334155; stroke-width: 1.5; }
+    .dim { font-family: "Consolas", monospace; font-size: 14px; font-weight: 700; fill: #0f172a; }
+    .note { font-family: "Meiryo", "Yu Gothic", sans-serif; font-size: 13px; fill: #1e293b; font-weight: 600; }
+    .note-red { font-family: "Meiryo", "Yu Gothic", sans-serif; font-size: 13px; fill: #b91c1c; font-weight: 700; }
+  </style>
+
+  <rect x="0" y="0" width="920" height="340" rx="10" class="bg"/>
+  <text x="24" y="32" class="title">左の壁（420 × 111 mm・厚さ 9 mm）の配線切り欠き 2 か所</text>
+  <text x="24" y="54" class="sub">手前の端（左端 = 0 mm）からの寸法。赤枠を切り落とす（縦にのこぎり切れ目を数本入れて折ると簡単）。</text>
+
+  <!-- スケール: 1mm = 1.8px, 原点 (80, 100), 幅 420*1.8=756, 高さ 111*1.8=199.8 (200) -->
+  <!-- 左壁本体 (x=80..836, y=100..300) -->
+  <rect x="80" y="100" width="756" height="200" class="wall"/>
+
+  <!-- 上端スリット: 90..330 (幅240), 深さ15 -> x=80+162=242, w=432, y=100, h=27 -->
+  <rect x="242" y="100" width="432" height="27" class="notch"/>
+  <!-- のこぎり補助切れ目（約40mm間隔） -->
+  <line x1="314" y1="100" x2="314" y2="127" class="saw"/>
+  <line x1="386" y1="100" x2="386" y2="127" class="saw"/>
+  <line x1="458" y1="100" x2="458" y2="127" class="saw"/>
+  <line x1="530" y1="100" x2="530" y2="127" class="saw"/>
+  <line x1="602" y1="100" x2="602" y2="127" class="saw"/>
+
+  <!-- 下端切り欠き: 10..40 (幅30), 高さ15 -> x=80+18=98, w=54, y=273, h=27 -->
+  <rect x="98" y="273" width="54" height="27" class="notch"/>
+  <line x1="125" y1="273" x2="125" y2="300" class="saw"/>
+
+  <!-- 上部寸法線 -->
+  <line x1="80" y1="84" x2="242" y2="84" class="dim-line"/>
+  <text x="161" y="79" text-anchor="middle" class="dim">90 mm</text>
+  <line x1="242" y1="84" x2="674" y2="84" class="dim-line"/>
+  <text x="458" y="79" text-anchor="middle" class="note-red">① 上端スリット：幅 240 × 深さ 15 mm</text>
+  <line x1="674" y1="84" x2="836" y2="84" class="dim-line"/>
+  <text x="755" y="79" text-anchor="middle" class="dim">90 mm</text>
+
+  <!-- 右側高さ寸法 -->
+  <line x1="852" y1="100" x2="852" y2="300" class="dim-line"/>
+  <text x="862" y="205" class="dim">111</text>
+
+  <!-- 左側端ラベル -->
+  <text x="44" y="196" text-anchor="middle" class="note">手前側</text>
+  <text x="44" y="214" text-anchor="middle" class="dim">(0 mm)</text>
+
+  <!-- 本体ラベル -->
+  <text x="458" y="196" text-anchor="middle" class="note">左の壁（9 mm 合板・420 × 111 mm）</text>
+  <text x="458" y="218" text-anchor="middle" class="sub">① 上端スリット：センサー 7 行・LED 配線を通す（上に 9 mm 縁でフタ）</text>
+
+  <!-- 下部寸法線 -->
+  <text x="89" y="322" text-anchor="middle" class="dim">10</text>
+  <line x1="98" y1="312" x2="152" y2="312" class="dim-line"/>
+  <text x="164" y="322" text-anchor="start" class="note-red">← ② 下端切り欠き：端から 10〜40 mm（幅 30 × 高さ 15 mm・モーター/SW/電磁石線用）</text>
+</svg>

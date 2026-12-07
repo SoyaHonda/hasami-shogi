@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 740" width="1180" height="740">
+  <style>
+    .bg { fill: #ffffff; }
+    .board { fill: #f8fafc; stroke: #475569; stroke-width: 3; }
+    .title { font-family: "Meiryo", "Yu Gothic", sans-serif; font-size: 24px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Meiryo", "Yu Gothic", sans-serif; font-size: 16px; fill: #475569; }
+    .dim { font-family: "Consolas", monospace; font-size: 20px; fill: #334155; font-weight: 600; }
+    .lbl { font-family: "Meiryo", "Yu Gothic", sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+    .lbl-sm { font-family: "Meiryo", "Yu Gothic", sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .sz { font-family: "Consolas", monospace; font-size: 18px; fill: #1e293b; }
+    .waste { font-family: "Meiryo", "Yu Gothic", sans-serif; font-size: 18px; fill: #64748b; }
+    .cut { stroke: #dc2626; stroke-width: 2; stroke-dasharray: 10 6; }
+    .c-base { fill: #dbeafe; stroke: #2563eb; stroke-width: 2.5; }
+    .c-fb { fill: #d1fae5; stroke: #059669; stroke-width: 2.5; }
+    .c-lr { fill: #fef3c7; stroke: #d97706; stroke-width: 2.5; }
+    .c-rim { fill: #ede9fe; stroke: #7c3aed; stroke-width: 2.5; }
+  </style>
+
+  <rect x="0" y="0" width="1180" height="740" rx="12" class="bg"/>
+  <text x="30" y="34" class="title">9 mm 合板（1127 × 647 mm）店頭カット木取り図（全 9 枚・計 12 カット）</text>
+  <text x="30" y="58" class="sub">刃厚 4 mm 見込み／全端材 90 mm 以上／手持ち 690 × 856 mm は予備</text>
+
+  <!-- 板外枠 (x=36..1163, y=82..729) -->
+  <rect x="36" y="82" width="1127" height="647" class="board"/>
+  <text x="599" y="76" text-anchor="middle" class="dim">1127 mm</text>
+  <text x="24" y="405" text-anchor="middle" class="dim" transform="rotate(-90 24 405)">647 mm</text>
+
+  <!-- 帯 1 (y=82..520, h=438) -->
+  <!-- 台 438x438 (x=36..474) -->
+  <rect x="36" y="82" width="438" height="438" class="c-base"/>
+  <text x="255" y="294" text-anchor="middle" class="lbl">台（底板）</text>
+  <text x="255" y="324" text-anchor="middle" class="sz">438 × 438</text>
+
+  <!-- 前壁 111x438 (x=478..589) -->
+  <rect x="478" y="82" width="111" height="438" class="c-fb"/>
+  <text x="533" y="292" text-anchor="middle" class="lbl">前壁</text>
+  <text x="533" y="320" text-anchor="middle" class="sz">438×111</text>
+
+  <!-- 後壁 111x438 (x=593..704) -->
+  <rect x="593" y="82" width="111" height="438" class="c-fb"/>
+  <text x="648" y="292" text-anchor="middle" class="lbl">後壁</text>
+  <text x="648" y="320" text-anchor="middle" class="sz">438×111</text>
+
+  <!-- 上の縁(前) 71x438 (x=708..779) -->
+  <rect x="708" y="82" width="71" height="438" class="c-rim"/>
+  <text x="743" y="301" text-anchor="middle" class="lbl-sm" transform="rotate(-90 743 301)">縁(前) 438×71</text>
+
+  <!-- 上の縁(後) 68x438 (x=783..851) -->
+  <rect x="783" y="82" width="68" height="438" class="c-rim"/>
+  <text x="817" y="301" text-anchor="middle" class="lbl-sm" transform="rotate(-90 817 301)">縁(後) 438×68</text>
+
+  <!-- 上の縁(左) 102x299 (x=855..957, y=82..381) -->
+  <rect x="855" y="82" width="102" height="299" class="c-rim"/>
+  <text x="906" y="222" text-anchor="middle" class="lbl-sm">縁(左)</text>
+  <text x="906" y="250" text-anchor="middle" class="sz">299×102</text>
+
+  <!-- 上の縁(右) 102x299 (x=961..1063, y=82..381) -->
+  <rect x="961" y="82" width="102" height="299" class="c-rim"/>
+  <text x="1012" y="222" text-anchor="middle" class="lbl-sm">縁(右)</text>
+  <text x="1012" y="250" text-anchor="middle" class="sz">299×102</text>
+
+  <!-- 帯 1 残りブロック余り -->
+  <text x="1009" y="458" text-anchor="middle" class="waste">余り（308 × 135）</text>
+  <text x="1115" y="232" text-anchor="middle" class="waste" transform="rotate(-90 1115 232)">余り 96</text>
+  <line x1="853" y1="383" x2="1163" y2="383" class="cut"/>
+
+  <!-- 帯 2 (y=524..635, h=111) -->
+  <!-- 左壁 420x111 (x=36..456) -->
+  <rect x="36" y="524" width="420" height="111" class="c-lr"/>
+  <text x="246" y="574" text-anchor="middle" class="lbl">左壁（切り欠き加工）</text>
+  <text x="246" y="602" text-anchor="middle" class="sz">420 × 111</text>
+
+  <!-- 右壁 420x111 (x=460..880) -->
+  <rect x="460" y="524" width="420" height="111" class="c-lr"/>
+  <text x="670" y="574" text-anchor="middle" class="lbl">右壁</text>
+  <text x="670" y="602" text-anchor="middle" class="sz">420 × 111</text>
+
+  <!-- 帯 2 余り -->
+  <text x="1022" y="586" text-anchor="middle" class="waste">余り（279 × 111）</text>
+  <text x="599" y="688" text-anchor="middle" class="waste">余り（1127 × 90）</text>
+
+  <!-- 主要カット線（赤破線） -->
+  <line x1="36" y1="522" x2="1163" y2="522" class="cut"/>
+  <line x1="36" y1="637" x2="1163" y2="637" class="cut"/>
+</svg>
