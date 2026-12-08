@@ -94,8 +94,25 @@ def engrave_lines():
     return lines
 
 
+def _dxf_lines(segments):
+    """R12 最小形式の DXF（単位 mm、Y 上向き）を返す。各要素は (layer, color_aci, x1, y1, x2, y2)。"""
+    out = ["0", "SECTION", "2", "ENTITIES"]
+    for layer, color, x1, y1, x2, y2 in segments:
+        out += [
+            "0", "LINE",
+            "8", layer,
+            "62", str(color),
+            "10", f"{x1:.2f}", "20", f"{y1:.2f}", "30", "0",
+            "11", f"{x2:.2f}", "21", f"{y2:.2f}", "31", "0",
+        ]
+    out += ["0", "ENDSEC", "0", "EOF"]
+    return "\n".join(out) + "\n"
+
+
 def write_laser(out):
     os.makedirs(out, exist_ok=True)
+    # 彫刻用（本番アクリル 253 x 320 mm 用）SVG / DXF
+    # 赤（OUTLINE, ACI=1）は位置合わせ用の外形のみ（レーザー出力 OFF）、青（ENGRAVE, ACI=5）を彫刻する。
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{ACR_W:g}mm" height="{ACR_H:g}mm" viewBox="0 0 {ACR_W:g} {ACR_H:g}">',
            '  <!-- the board acrylic face down: engrave the blue lines (square edges, mirrored); the red outline only lines it up -->',
            f'  <rect x="0" y="0" width="{ACR_W:g}" height="{ACR_H:g}" fill="none" stroke="#ff0000" stroke-width="0.1"/>']
@@ -104,12 +121,26 @@ def write_laser(out):
     svg.append("</svg>")
     with open(os.path.join(out, "acrylic_engrave.svg"), "w") as f:
         f.write("\n".join(svg) + "\n")
+
+    outline_pts = [(0.0, 0.0), (ACR_W, 0.0), (ACR_W, ACR_H), (0.0, ACR_H)]
+    dxf_segs = [("OUTLINE", 1, p1[0], p1[1], p2[0], p2[1])
+                for p1, p2 in zip(outline_pts, outline_pts[1:] + outline_pts[:1])]
+    dxf_segs += [("ENGRAVE", 5, x1, y1, x2, y2) for x1, y1, x2, y2 in engrave_lines()]
+    with open(os.path.join(out, "acrylic_engrave.dxf"), "w") as f:
+        f.write(_dxf_lines(dxf_segs))
+
+    # 当て具用 SVG / DXF（省略可・予備として残す）
     jig = ['<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="80mm" viewBox="0 0 80 80">',
            '  <!-- cut from scrap (red); tape it to the bed and push the acrylic into its inside corner at (15, 15) -->',
            '  <path d="M0 0 H80 V15 H15 V80 H0 Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>',
            '</svg>']
     with open(os.path.join(out, "jig_corner.svg"), "w") as f:
         f.write("\n".join(jig) + "\n")
+    jig_pts = [(0.0, 80.0), (80.0, 80.0), (80.0, 65.0), (15.0, 65.0), (15.0, 0.0), (0.0, 0.0)]
+    jig_segs = [("CUT", 1, p1[0], p1[1], p2[0], p2[1])
+                for p1, p2 in zip(jig_pts, jig_pts[1:] + jig_pts[:1])]
+    with open(os.path.join(out, "jig_corner.dxf"), "w") as f:
+        f.write(_dxf_lines(jig_segs))
 
 
 def main():

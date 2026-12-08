@@ -84,7 +84,7 @@
 
 基板は JLCPCB 発注に切り替えたため、**実験室での LPKF 基板加工は不要**。3D 印刷（AFINIA H+1、全 365 cm³・実測見込み約 15〜18 時間）とアクリル裏の線彫り（大物印刷の待ち時間に実施）だけを行う。年末年始前に終わらせるため **3 日ほどに分けて予約** する（事前に白黒 ABS フィラメント残量を確認）。
 
-- **持ち物**：USB メモリ（`hardware/board/stl/*.stl`、`hardware/rig/stl/piece_*.stl`、`hardware/board/laser/acrylic_engrave.svg`）、本番アクリル板（`253 × 320 mm`）＋試し彫り用端材。3 日目に WS2812B LED テープの切れ端（または 1 巻）を持参すると、`partition_0` 刷り上がり直後にその場で収まりを確認できる。
+- **持ち物**：USB メモリ（`hardware/board/stl/*.stl`、`hardware/rig/stl/piece_*.stl`、`hardware/board/laser/acrylic_engrave.dxf`）、本番アクリル板（`253 × 320 mm`）＋試し彫り用端材。3 日目に WS2812B LED テープの切れ端（または 1 巻）を持参すると、`partition_0` 刷り上がり直後にその場で収まりを確認できる。
 
 ### 2-1. 3 日間の最適バッチ編成（仕切り＝黒 ABS・色替え 1 回のみ）
 
@@ -134,10 +134,10 @@ XY ステージ＋仕切り合計は約 311 cm³（約 15.6 時間、1 時間に
   - **人間側（白）**: `piece_base.stl` ＋ `piece_body_fu.stl` を **8 組**（7 枚＋予備 1）
   - **機械側（黒）**: `piece_base.stl` ＋ `piece_body_to.stl` を **8 組**（7 枚＋予備 1）
 
-### 2-3. レーザー刻印（`hardware/board/laser/acrylic_engrave.svg`）
+### 2-3. レーザー刻印（`hardware/board/laser/acrylic_engrave.dxf`）
 
 1. 端材で試し彫りをして出力・原点位置を確認する。
-2. **`acrylic_engrave.svg`**: ① で切った本番の乳白アクリル（`253 × 320 mm`）を**裏向き**にレーザー台の原点ガイドへ合わせ、青線（マスの境目・反転済み）だけを彫る（赤の外形線は位置合わせ用なので出力 OFF にして切らない）。
+2. **`acrylic_engrave.dxf`**（R12・mm 単位。SVG 版も併設）：① で切った本番の乳白アクリル（`253 × 320 mm`）をレーザー台の原点ガイドへ合わせ、**青線（`ENGRAVE` レイヤー・ACI 色 5：マスの境目 18 本）** だけを彫刻する。**赤線（`OUTLINE` レイヤー・ACI 色 1：`253 × 320 mm` 外形枠）は位置合わせ用なので出力 OFF にして切らない**（彫った面を下＝LED 側にして盤に載せる）。
 
 ---
 

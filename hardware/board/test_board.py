@@ -238,3 +238,28 @@ def test_engrave_lines():
     assert abs(xs[0] - mx) < 0.01 and abs(xs[-1] - (253 - mx)) < 0.01
     assert abs(ys[0] - my) < 0.01 and abs(ys[-1] - (320 - my)) < 0.01
     assert all(abs(b - a - s) < 0.01 for a, b in zip(xs, xs[1:]))
+
+
+def test_engrave_dxf(tmp_path):
+    """acrylic_engrave.dxf に外形 4 辺（OUTLINE/赤=1）と彫刻 18 本（ENGRAVE/青=5）が入ること。"""
+    make_board.write_laser(str(tmp_path))
+    dxf_path = tmp_path / "acrylic_engrave.dxf"
+    assert dxf_path.exists()
+    raw = dxf_path.read_text().splitlines()
+    pairs = list(zip(raw[0::2], raw[1::2]))
+    entities = []
+    cur = None
+    for code, val in pairs:
+        if code == "0" and val == "LINE":
+            cur = {}
+            entities.append(cur)
+        elif cur is not None and code != "0":
+            cur[code] = val
+    outline = [e for e in entities if e["8"] == "OUTLINE"]
+    engrave = [e for e in entities if e["8"] == "ENGRAVE"]
+    assert len(outline) == 4 and all(e["62"] == "1" for e in outline)
+    assert len(engrave) == 18 and all(e["62"] == "5" for e in engrave)
+    ox = [float(e[k]) for e in outline for k in ("10", "11")]
+    oy = [float(e[k]) for e in outline for k in ("20", "21")]
+    assert min(ox) == 0.0 and max(ox) == dims.ACRYLIC_W
+    assert min(oy) == 0.0 and max(oy) == dims.ACRYLIC_H
