@@ -129,6 +129,14 @@ def write_laser(out):
     with open(os.path.join(out, "acrylic_engrave.dxf"), "w") as f:
         f.write(_dxf_lines(dxf_segs))
 
+    # 端材の試し彫り用 DXF（25 x 25 mm の青の十字 2 本のみ・赤線なし）
+    test_segs = [
+        ("ENGRAVE", 5, 0.0, 12.5, 25.0, 12.5),
+        ("ENGRAVE", 5, 12.5, 0.0, 12.5, 25.0),
+    ]
+    with open(os.path.join(out, "engrave_test.dxf"), "w") as f:
+        f.write(_dxf_lines(test_segs))
+
     # 当て具用 SVG / DXF（省略可・予備として残す）
     jig = ['<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="80mm" viewBox="0 0 80 80">',
            '  <!-- cut from scrap (red); tape it to the bed and push the acrylic into its inside corner at (15, 15) -->',
