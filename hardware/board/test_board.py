@@ -238,6 +238,9 @@ def test_engrave_lines():
     assert abs(xs[0] - mx) < 0.01 and abs(xs[-1] - (253 - mx)) < 0.01
     assert abs(ys[0] - my) < 0.01 and abs(ys[-1] - (320 - my)) < 0.01
     assert all(abs(b - a - s) < 0.01 for a, b in zip(xs, xs[1:]))
+    # the end rows for taken pieces are undivided bands: inner column lines span the 7 board rows
+    spans = sorted(round(abs(y2 - y1), 2) for x1, y1, x2, y2 in lines if abs(x1 - x2) < 1e-6)
+    assert spans[:6] == [round(7 * s, 2)] * 6 and spans[6:] == [round(9 * s, 2)] * 2
 
 
 def test_engrave_dxf(tmp_path):

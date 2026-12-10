@@ -81,13 +81,17 @@ ACR_W, ACR_H = dims.ACRYLIC_W, dims.ACRYLIC_H
 def engrave_lines():
     """Square edges on the acrylic's underside, in the sheet's coordinates (origin at its lower
     left corner as it lies face down on the laser bed, so x is mirrored). The 7 x 9 squares
-    are centred on the 253 x 320 sheet."""
+    are centred on the 253 x 320 sheet. The end rows, where taken pieces go, are left as one
+    undivided band each, so the 7 x 7 board stands out from them: only the two outer column
+    lines run the full height, the inner ones stop at the board."""
     s, rows = dims.SQUARE, dims.N + 2
     mx, my = (ACR_W - dims.N * s) / 2, (ACR_H - rows * s) / 2
     lines = []
     for c in range(dims.N + 1):
         x = ACR_W - (mx + c * s)
-        lines.append((x, my, x, my + rows * s))
+        outer = c in (0, dims.N)
+        y0, y1 = (my, my + rows * s) if outer else (my + s, my + (rows - 1) * s)
+        lines.append((x, y0, x, y1))
     for r in range(rows + 1):
         y = my + r * s
         lines.append((mx, y, ACR_W - mx, y))
