@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="920" viewBox="0 0 1180 920" font-family="'Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans JP',sans-serif">
+<rect width="1180" height="920" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+<text x="20.0" y="34.0" font-size="15" text-anchor="start" fill="#222" font-weight="bold">① 彫ったアクリル（上から見た図）</text>
+<text x="410.0" y="34.0" font-size="15" text-anchor="start" fill="#222" font-weight="bold">② 線を仕切りの壁に合わせて載せる</text>
+<text x="800.0" y="34.0" font-size="15" text-anchor="start" fill="#222" font-weight="bold">③ 上の縁を付けた完成形</text>
+<rect x="64.5" y="67.6" width="240.4" height="304.0" fill="#ffffff" fill-opacity="0.55" stroke="#5b7fcf" stroke-width="1.2"/>
+<line x1="77.2" y1="358.7" x2="77.2" y2="74.0" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="108.8" y1="327.1" x2="108.8" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="140.5" y1="327.1" x2="140.5" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="172.1" y1="327.1" x2="172.1" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="203.7" y1="327.1" x2="203.7" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="235.4" y1="327.1" x2="235.4" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="267.0" y1="327.1" x2="267.0" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="298.6" y1="358.7" x2="298.6" y2="74.0" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.2" y1="358.7" x2="298.6" y2="358.7" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.2" y1="327.1" x2="298.6" y2="327.1" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.2" y1="295.4" x2="298.6" y2="295.4" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.2" y1="263.8" x2="298.6" y2="263.8" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.2" y1="232.2" x2="298.6" y2="232.2" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.2" y1="200.5" x2="298.6" y2="200.5" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.2" y1="168.9" x2="298.6" y2="168.9" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.2" y1="137.3" x2="298.6" y2="137.3" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.2" y1="105.6" x2="298.6" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.2" y1="74.0" x2="298.6" y2="74.0" stroke="#1d3f8f" stroke-width="1.1"/>
+<rect x="64.5" y="67.6" width="12.7" height="304.0" fill="#e74c3c" fill-opacity="0.35"/>
+<rect x="298.6" y="67.6" width="6.2" height="304.0" fill="#e74c3c" fill-opacity="0.35"/>
+<rect x="77.2" y="358.7" width="221.4" height="12.9" fill="#e74c3c" fill-opacity="0.35"/>
+<rect x="77.2" y="67.6" width="221.4" height="6.4" fill="#e74c3c" fill-opacity="0.35"/>
+<text x="60.5" y="216.2" font-size="12" text-anchor="end" fill="#c0392b" font-weight="normal">約13.4</text>
+<text x="308.9" y="216.2" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal">約6.6</text>
+<text x="188.0" y="386.6" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="normal">約13.4</text>
+<text x="188.0" y="62.6" font-size="12" text-anchor="middle" fill="#c0392b" font-weight="normal">約6.6</text>
+<rect x="422.7" y="64.3" width="240.3" height="304.0" fill="#7a7a7a"/>
+<rect x="426.5" y="68.1" width="232.8" height="296.4" fill="#3e8e5a"/>
+<line x1="432.2" y1="368.3" x2="432.2" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="463.8" y1="368.3" x2="463.8" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="495.5" y1="368.3" x2="495.5" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="527.1" y1="368.3" x2="527.1" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="558.7" y1="368.3" x2="558.7" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="590.4" y1="368.3" x2="590.4" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="622.0" y1="368.3" x2="622.0" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="653.6" y1="368.3" x2="653.6" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="422.7" y1="358.7" x2="663.1" y2="358.7" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="422.7" y1="327.1" x2="663.1" y2="327.1" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="422.7" y1="295.4" x2="663.1" y2="295.4" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="422.7" y1="263.8" x2="663.1" y2="263.8" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="422.7" y1="232.2" x2="663.1" y2="232.2" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="422.7" y1="200.5" x2="663.1" y2="200.5" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="422.7" y1="168.9" x2="663.1" y2="168.9" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="422.7" y1="137.3" x2="663.1" y2="137.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="422.7" y1="105.6" x2="663.1" y2="105.6" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="422.7" y1="74.0" x2="663.1" y2="74.0" stroke="#7a7a7a" stroke-width="1.52"/>
+<rect x="419.5" y="67.6" width="240.4" height="304.0" fill="#ffffff" fill-opacity="0.55" stroke="#5b7fcf" stroke-width="1.2"/>
+<line x1="432.2" y1="358.7" x2="432.2" y2="74.0" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="463.8" y1="327.1" x2="463.8" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="495.5" y1="327.1" x2="495.5" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="527.1" y1="327.1" x2="527.1" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="558.7" y1="327.1" x2="558.7" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="590.4" y1="327.1" x2="590.4" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="622.0" y1="327.1" x2="622.0" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="653.6" y1="358.7" x2="653.6" y2="74.0" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="432.2" y1="358.7" x2="653.6" y2="358.7" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="432.2" y1="327.1" x2="653.6" y2="327.1" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="432.2" y1="295.4" x2="653.6" y2="295.4" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="432.2" y1="263.8" x2="653.6" y2="263.8" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="432.2" y1="232.2" x2="653.6" y2="232.2" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="432.2" y1="200.5" x2="653.6" y2="200.5" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="432.2" y1="168.9" x2="653.6" y2="168.9" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="432.2" y1="137.3" x2="653.6" y2="137.3" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="432.2" y1="105.6" x2="653.6" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="432.2" y1="74.0" x2="653.6" y2="74.0" stroke="#1d3f8f" stroke-width="1.1"/>
+<text x="415.5" y="273.2" font-size="11" text-anchor="end" fill="#c0392b" font-weight="normal">3.4mm</text>
+<text x="415.5" y="287.2" font-size="11" text-anchor="end" fill="#c0392b" font-weight="normal">はみ出す</text>
+<text x="668.1" y="159.2" font-size="11" text-anchor="start" fill="#c0392b" font-weight="normal">縁が</text>
+<text x="668.1" y="173.2" font-size="11" text-anchor="start" fill="#c0392b" font-weight="normal">3.4mm</text>
+<text x="668.1" y="187.2" font-size="11" text-anchor="start" fill="#c0392b" font-weight="normal">見える</text>
+<rect x="812.7" y="64.3" width="240.3" height="304.0" fill="#7a7a7a"/>
+<rect x="816.5" y="68.1" width="232.8" height="296.4" fill="#3e8e5a"/>
+<line x1="822.2" y1="368.3" x2="822.2" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="853.8" y1="368.3" x2="853.8" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="885.5" y1="368.3" x2="885.5" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="917.1" y1="368.3" x2="917.1" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="948.7" y1="368.3" x2="948.7" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="980.4" y1="368.3" x2="980.4" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="1012.0" y1="368.3" x2="1012.0" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="1043.6" y1="368.3" x2="1043.6" y2="64.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="812.7" y1="358.7" x2="1053.1" y2="358.7" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="812.7" y1="327.1" x2="1053.1" y2="327.1" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="812.7" y1="295.4" x2="1053.1" y2="295.4" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="812.7" y1="263.8" x2="1053.1" y2="263.8" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="812.7" y1="232.2" x2="1053.1" y2="232.2" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="812.7" y1="200.5" x2="1053.1" y2="200.5" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="812.7" y1="168.9" x2="1053.1" y2="168.9" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="812.7" y1="137.3" x2="1053.1" y2="137.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="812.7" y1="105.6" x2="1053.1" y2="105.6" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="812.7" y1="74.0" x2="1053.1" y2="74.0" stroke="#7a7a7a" stroke-width="1.52"/>
+<rect x="809.5" y="67.6" width="240.3" height="304.0" fill="#ffffff" fill-opacity="0.55" stroke="#5b7fcf" stroke-width="1.2"/>
+<line x1="822.2" y1="358.7" x2="822.2" y2="74.0" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="853.8" y1="327.1" x2="853.8" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="885.5" y1="327.1" x2="885.5" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="917.1" y1="327.1" x2="917.1" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="948.7" y1="327.1" x2="948.7" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="980.4" y1="327.1" x2="980.4" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="1012.0" y1="327.1" x2="1012.0" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="1043.6" y1="358.7" x2="1043.6" y2="74.0" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="822.2" y1="358.7" x2="1043.6" y2="358.7" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="822.2" y1="327.1" x2="1043.6" y2="327.1" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="822.2" y1="295.4" x2="1043.6" y2="295.4" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="822.2" y1="263.8" x2="1043.6" y2="263.8" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="822.2" y1="232.2" x2="1043.6" y2="232.2" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="822.2" y1="200.5" x2="1043.6" y2="200.5" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="822.2" y1="168.9" x2="1043.6" y2="168.9" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="822.2" y1="137.3" x2="1043.6" y2="137.3" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="822.2" y1="105.6" x2="1043.6" y2="105.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="822.2" y1="74.0" x2="1043.6" y2="74.0" stroke="#1d3f8f" stroke-width="1.1"/>
+<path d="M800.0,50.0 H1066.0 V382.5 H800.0 Z M822.2,74.0 V358.7 H1043.6 V74.0 Z" fill="#c9a26b" fill-rule="evenodd" stroke="#8a6a3c" stroke-width="1"/>
+<text x="20.0" y="416.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">線が板の真ん中から、左右・上下とも</text>
+<text x="20.0" y="435.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">3.4mm ずつずれている（向きは一例）。</text>
+<text x="410.0" y="416.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">灰色が 3D プリントの仕切り。線を壁の真上に</text>
+<text x="410.0" y="435.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">合わせると、板は左と手前で 3.4mm はみ出し、</text>
+<text x="410.0" y="454.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">右と奥では仕切りの縁が 3.4mm 見える。</text>
+<text x="800.0" y="416.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">木の色が上の縁（額縁）。板の端は 4 辺とも</text>
+<text x="800.0" y="435.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">縁の下に隠れ、見えるのは盤の線だけ。</text>
+<text x="800.0" y="454.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">ずれていない板と見分けがつかない。</text>
+<text x="20.0" y="490.0" font-size="15" text-anchor="start" fill="#c0392b" font-weight="bold">④ まちがった置き方（外形をそろえた）</text>
+<rect x="32.7" y="520.3" width="240.3" height="304.0" fill="#7a7a7a"/>
+<rect x="36.5" y="524.1" width="232.7" height="296.4" fill="#3e8e5a"/>
+<line x1="42.2" y1="824.3" x2="42.2" y2="520.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="73.8" y1="824.3" x2="73.8" y2="520.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="105.5" y1="824.3" x2="105.5" y2="520.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="137.1" y1="824.3" x2="137.1" y2="520.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="168.7" y1="824.3" x2="168.7" y2="520.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="200.4" y1="824.3" x2="200.4" y2="520.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="232.0" y1="824.3" x2="232.0" y2="520.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="263.6" y1="824.3" x2="263.6" y2="520.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="32.7" y1="814.7" x2="273.1" y2="814.7" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="32.7" y1="783.1" x2="273.1" y2="783.1" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="32.7" y1="751.4" x2="273.1" y2="751.4" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="32.7" y1="719.8" x2="273.1" y2="719.8" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="32.7" y1="688.2" x2="273.1" y2="688.2" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="32.7" y1="656.5" x2="273.1" y2="656.5" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="32.7" y1="624.9" x2="273.1" y2="624.9" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="32.7" y1="593.3" x2="273.1" y2="593.3" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="32.7" y1="561.6" x2="273.1" y2="561.6" stroke="#7a7a7a" stroke-width="1.52"/>
+<line x1="32.7" y1="530.0" x2="273.1" y2="530.0" stroke="#7a7a7a" stroke-width="1.52"/>
+<rect x="32.7" y="520.3" width="240.3" height="304.0" fill="#ffffff" fill-opacity="0.55" stroke="#5b7fcf" stroke-width="1.2"/>
+<line x1="45.4" y1="811.5" x2="45.4" y2="526.8" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="77.0" y1="779.8" x2="77.0" y2="558.4" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="108.7" y1="779.8" x2="108.7" y2="558.4" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="140.3" y1="779.8" x2="140.3" y2="558.4" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="172.0" y1="779.8" x2="172.0" y2="558.4" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="203.6" y1="779.8" x2="203.6" y2="558.4" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="235.2" y1="779.8" x2="235.2" y2="558.4" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="266.9" y1="811.5" x2="266.9" y2="526.8" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="45.4" y1="811.5" x2="266.9" y2="811.5" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="45.4" y1="779.8" x2="266.9" y2="779.8" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="45.4" y1="748.2" x2="266.9" y2="748.2" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="45.4" y1="716.6" x2="266.9" y2="716.6" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="45.4" y1="684.9" x2="266.9" y2="684.9" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="45.4" y1="653.3" x2="266.9" y2="653.3" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="45.4" y1="621.7" x2="266.9" y2="621.7" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="45.4" y1="590.0" x2="266.9" y2="590.0" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="45.4" y1="558.4" x2="266.9" y2="558.4" stroke="#1d3f8f" stroke-width="1.1"/>
+<line x1="45.4" y1="526.8" x2="266.9" y2="526.8" stroke="#1d3f8f" stroke-width="1.1"/>
+<path d="M20.0,506.0 H286.0 V838.5 H20.0 Z M42.2,530.0 V814.7 H263.6 V530.0 Z" fill="#c9a26b" fill-rule="evenodd" stroke="#8a6a3c" stroke-width="1"/>
+<rect x="42.2" y="530.0" width="3.2" height="284.7" fill="#e74c3c" fill-opacity="0.45"/>
+<rect x="42.2" y="811.5" width="221.4" height="3.2" fill="#e74c3c" fill-opacity="0.45"/>
+<text x="313.6" y="652.2" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal">← 左と手前に</text>
+<text x="313.6" y="668.2" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal">白い帯が出る</text>
+<text x="313.6" y="694.2" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal">右と奥の線は</text>
+<text x="313.6" y="710.2" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal">縁に隠れる</text>
+<text x="20.0" y="860.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">線が仕切りの壁から 3.4mm ずれる。左と手前で</text>
+<text x="20.0" y="879.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">縁と線のあいだに白い帯が見え、右と奥の線は</text>
+<text x="20.0" y="898.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal">縁に隠れる。駒もセンサーから最大 4.8mm ずれる。</text>
+<text x="410.0" y="490.0" font-size="15" text-anchor="start" fill="#222" font-weight="bold">⑤ 横から見た断面（②③の端を拡大）</text>
+<rect x="406" y="520" width="246.0" height="200" fill="#f6f7fb" stroke="#ccd" />
+<text x="410.0" y="540.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold">左の端（余白の広い辺）</text>
+<rect x="503.8" y="662.5" width="28.0" height="17.5" fill="#8c8c8c"/>
+<rect x="567.9" y="662.5" width="11.2" height="17.5" fill="#8c8c8c"/>
+<rect x="410.0" y="680.0" width="238.0" height="11.2" fill="#3e8e5a"/>
+<rect x="480.0" y="648.5" width="168.0" height="14.0" fill="#ffffff" stroke="#5b7fcf" stroke-width="1.2"/>
+<rect x="410.0" y="617.0" width="163.5" height="31.5" fill="#c9a26b" stroke="#8a6a3c"/>
+<text x="414.0" y="611.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal">上の縁</text>
+<text x="482.0" y="714.0" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal">板が仕切りから</text>
+<text x="482.0" y="730.0" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal">3.4mm はみ出す</text>
+<line x1="491.9" y1="702.0" x2="491.9" y2="655.5" stroke="#c0392b" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="592.0" y="614.5" font-size="12" text-anchor="start" fill="#222" font-weight="normal">ここから内側が</text>
+<text x="592.0" y="630.5" font-size="12" text-anchor="start" fill="#222" font-weight="normal">上から見える</text>
+<rect x="726" y="520" width="246.0" height="200" fill="#f6f7fb" stroke="#ccd" />
+<text x="730.0" y="540.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold">右の端（余白の狭い辺）</text>
+<rect x="844.8" y="662.5" width="28.0" height="17.5" fill="#8c8c8c"/>
+<rect x="797.5" y="662.5" width="11.2" height="17.5" fill="#8c8c8c"/>
+<rect x="730.0" y="680.0" width="238.0" height="11.2" fill="#3e8e5a"/>
+<rect x="730.0" y="648.5" width="119.0" height="14.0" fill="#ffffff" stroke="#5b7fcf" stroke-width="1.2"/>
+<rect x="803.1" y="617.0" width="164.9" height="31.5" fill="#c9a26b" stroke="#8a6a3c"/>
+<text x="964.0" y="611.0" font-size="12" text-anchor="end" fill="#222" font-weight="normal">上の縁</text>
+<text x="964.0" y="714.0" font-size="12" text-anchor="end" fill="#c0392b" font-weight="normal">板は仕切りの縁に</text>
+<text x="964.0" y="730.0" font-size="12" text-anchor="end" fill="#c0392b" font-weight="normal">0.6mm だけ載る</text>
+<line x1="846.9" y1="702.0" x2="846.9" y2="655.5" stroke="#c0392b" stroke-width="1.2" marker-end="url(#ar)"/>
+<text x="410.0" y="752.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">どちらの端も、板の縁は上の縁の下にある。厚さと重なる順番は変わらない。</text>
+<text x="410.0" y="771.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal">盤の端の壁（線の真下）が板を支えるので、狭い辺でも板はたわまない。</text>
+<text x="410.0" y="796.0" font-size="12" text-anchor="start" fill="#555" font-weight="normal">色: 灰＝仕切り、白＝アクリル、緑＝基板、木＝上の縁</text>
+</svg>
