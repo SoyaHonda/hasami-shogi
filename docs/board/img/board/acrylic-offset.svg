@@ -180,8 +180,8 @@
 <rect x="567.9" y="662.5" width="11.2" height="17.5" fill="#8c8c8c"/>
 <rect x="410.0" y="680.0" width="238.0" height="11.2" fill="#3e8e5a"/>
 <rect x="480.0" y="648.5" width="168.0" height="14.0" fill="#ffffff" stroke="#5b7fcf" stroke-width="1.2"/>
-<rect x="410.0" y="617.0" width="163.5" height="31.5" fill="#c9a26b" stroke="#8a6a3c"/>
-<text x="414.0" y="611.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal">上の縁</text>
+<rect x="410.0" y="585.5" width="163.5" height="63.0" fill="#c9a26b" stroke="#8a6a3c"/>
+<text x="414.0" y="579.5" font-size="12" text-anchor="start" fill="#222" font-weight="normal">上の縁（9mm 合板）</text>
 <text x="482.0" y="714.0" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal">板が仕切りから</text>
 <text x="482.0" y="730.0" font-size="12" text-anchor="start" fill="#c0392b" font-weight="normal">3.4mm はみ出す</text>
 <line x1="491.9" y1="702.0" x2="491.9" y2="655.5" stroke="#c0392b" stroke-width="1.2" marker-end="url(#ar)"/>
@@ -193,8 +193,8 @@
 <rect x="797.5" y="662.5" width="11.2" height="17.5" fill="#8c8c8c"/>
 <rect x="730.0" y="680.0" width="238.0" height="11.2" fill="#3e8e5a"/>
 <rect x="730.0" y="648.5" width="119.0" height="14.0" fill="#ffffff" stroke="#5b7fcf" stroke-width="1.2"/>
-<rect x="803.1" y="617.0" width="164.9" height="31.5" fill="#c9a26b" stroke="#8a6a3c"/>
-<text x="964.0" y="611.0" font-size="12" text-anchor="end" fill="#222" font-weight="normal">上の縁</text>
+<rect x="803.1" y="585.5" width="164.9" height="63.0" fill="#c9a26b" stroke="#8a6a3c"/>
+<text x="964.0" y="579.5" font-size="12" text-anchor="end" fill="#222" font-weight="normal">上の縁（9mm 合板）</text>
 <text x="964.0" y="714.0" font-size="12" text-anchor="end" fill="#c0392b" font-weight="normal">板は仕切りの縁に</text>
 <text x="964.0" y="730.0" font-size="12" text-anchor="end" fill="#c0392b" font-weight="normal">0.6mm だけ載る</text>
 <line x1="846.9" y1="702.0" x2="846.9" y2="655.5" stroke="#c0392b" stroke-width="1.2" marker-end="url(#ar)"/>
