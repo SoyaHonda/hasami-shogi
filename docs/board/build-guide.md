@@ -80,7 +80,7 @@
 
 ## 2. 実験室：3D 印刷（STL 一覧）とレーザー刻印
 
-基板は JLCPCB 発注に切り替えたため、**実験室での LPKF 基板加工は不要**。3D 印刷（AFINIA H+1、全 365 cm³・青 ABS、積層 0.3 mm、充填 20〜30%、サポート OFF）とアクリル裏の線彫りだけを行う。12/9 の 1 日目で大物・中物（B1〜B3）を終えたため、**計 2 日間で完了見込み**。
+基板は JLCPCB 発注に切り替えたため、**実験室での LPKF 基板加工は不要**。3D 印刷（AFINIA H+1、全 365 cm³・青 ABS、積層 0.3 mm、充填 20〜30%、サポート OFF）とアクリル裏の線彫りは **12/9・12/10 の 2 日間ですべて完了済み**。
 
 - **2 日目の持ち物**：USB メモリ（`hardware/board/stl/*.stl`、`hardware/rig/stl/piece_*.stl`、`hardware/board/laser/acrylic_engrave.dxf`、`engrave_test.dxf`）、本番アクリル板（`253 × 320 mm`）＋試し彫り用端材、小袋・タッパー（小物回収用）、（あれば）WS2812B LED テープの切れ端・8 mm シャフト 1 本。
 
@@ -95,12 +95,12 @@
 | **完了** | **1 日目 (12/9)** | **B1（単独）** | `y_block_left`×1（最大・高さ 69 mm） | 77.1 cm³ | 済（約 1.5 h） |
 | **完了** | 1 日目 (12/9) | **B2（単独）** | `y_block_right`×1（高さ 51 mm） | 68.6 cm³ | 済（約 1.3 h） |
 | **完了** | 1 日目 (12/9) | **B3（中物）** | `head`×1 ＋ `y_motor_mount`×1 ＋ `y_belt_clamp`×1 ＋ `y_idler_mount`×1 | 80.6 cm³ | 済（約 2.0 h） |
-| 未着手 | **2 日目** | **D2-1（1 回目）** | `partition_0`×1 ＋ 機械駒「と」7 組（`piece_base`×7 ＋ `piece_body_to`×7＝14 個）※完了後に LED 収まり確認 | 30.3 cm³ | 約 55 分 |
-| 未着手 | 2 日目 | **D2-2（2 回目）** | `partition_1`×1 ＋ 人間駒「歩」7 組（`piece_base`×7 ＋ `piece_body_fu`×7＝14 個） | 30.1 cm³ | 約 55 分 |
-| 未着手 | 2 日目 | **D2-3（3 回目）** | `partition_2`×1 ＋ `bushing`×10 ＋ `shaft_support_fixed`×2 ＋ 予備駒各 1 組（計 4 個 ※1 マス試作の青駒を予備流用するなら省略可） | 53.5 cm³ | 約 1.5 h |
-| 未着手 | 2 日目 | **D2-4（4 回目）** | `partition_3`×1 ＋ `shaft_support_slotted`×2 ＋ `idler_pulley`×3 ＋ `idler_sleeve`×5（予備込）＋ `y_switch_mount`×1 | 24.4 cm³ | 約 50 分 |
+| **完了** | **2 日目 (12/10)** | **D2-1（1 回目）** | `partition_0`×1 ＋ 機械駒「と」7 組（`piece_base`×7 ＋ `piece_body_to`×7＝14 個） | 30.3 cm³ | 済 |
+| **完了** | 2 日目 (12/10) | **D2-2（2 回目）** | `partition_1`×1 ＋ 人間駒「歩」7 組（`piece_base`×7 ＋ `piece_body_fu`×7＝14 個） | 30.1 cm³ | 済 |
+| **完了** | 2 日目 (12/10) | **D2-3（3 回目）** | `partition_2`×1 ＋ `bushing`×10 ＋ `shaft_support_fixed`×2 ＋ 予備駒各 1 組 | 53.5 cm³ | 済 |
+| **完了** | 2 日目 (12/10) | **D2-4（4 回目）** | `partition_3`×1 ＋ `shaft_support_slotted`×2 ＋ `idler_pulley`×3 ＋ `idler_sleeve`×5（予備込）＋ `y_switch_mount`×1 | 24.4 cm³ | 済 |
 
-※ レーザー刻印（`engrave_test.dxf` → `acrylic_engrave.dxf`）は 2 日目の D2-1 または D2-3 の待ち時間に実施する。
+※ レーザー刻印（`engrave_test.dxf` → `acrylic_engrave.dxf`）も 12/10 に完了済み（3.4 mm ずれは 3-1 の仕切り線合わせで対応）。
 
 ### 2-2. 3D 印刷する STL 一覧（AFINIA H+1、ABS、積層 0.3、倍率 100%）
 
