@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 480" width="1040" height="480" font-family="'Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans JP',sans-serif">
+<rect width="1040" height="480" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="18" text-anchor="start" font-weight="bold" fill="#1b231f">リミットスイッチ（SS-10GL13）の端子はんだ付けと取り付け向き</text>
+<text x="24.0" y="56.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#c0392b">端子は 3 本あるが使うのは「COM」と「NO」の 2 本だけ！NC につなぐと押していないのに反応してしまう</text>
+<rect x="24" y="78" width="350" height="378" rx="8" fill="#f9faf8" stroke="#d5dcd7"/>
+<text x="42.0" y="104.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1b231f">① 使う端子は COM と NO の 2 本</text>
+<rect x="96" y="174" width="196" height="96" rx="6" fill="#1e2226" stroke="#0f172a" stroke-width="2"/>
+<line x1="112" y1="174" x2="274" y2="144" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="112" cy="172" r="4" fill="#cbd5e1"/>
+<rect x="172" y="162" width="18" height="12" fill="#dc2626"/>
+<text x="280.0" y="140.0" font-size="11" text-anchor="end" font-weight="bold" fill="#475569">レバー先</text>
+<circle cx="146" cy="238" r="9" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<circle cx="242" cy="238" r="9" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="194.0" y="218.0" font-size="10.5" text-anchor="middle" font-weight="normal" fill="#cbd5e1">M2×10 ねじ穴</text>
+<rect x="123" y="270" width="14" height="36" rx="2" fill="#d4c06a" stroke="#475569"/>
+<circle cx="130" cy="294" r="3.5" fill="#ffffff"/>
+<text x="130.0" y="262.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#fde047" font-family="'Consolas','Meiryo',monospace">COM</text>
+<line x1="130" y1="306" x2="130" y2="342" stroke="#1b231f" stroke-width="3.5"/>
+<text x="130.0" y="360.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#1b231f">→ GND へ</text>
+<rect x="187" y="270" width="14" height="36" rx="2" fill="#cbd5e1" stroke="#475569"/>
+<circle cx="194" cy="294" r="3.5" fill="#ffffff"/>
+<text x="194.0" y="262.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#94a3b8" font-family="'Consolas','Meiryo',monospace">NC</text>
+<text x="194.0" y="324.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#dc2626">×</text>
+<text x="194.0" y="340.0" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#dc2626">使わない！</text>
+<rect x="251" y="270" width="14" height="36" rx="2" fill="#d4c06a" stroke="#475569"/>
+<circle cx="258" cy="294" r="3.5" fill="#ffffff"/>
+<text x="258.0" y="262.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#fde047" font-family="'Consolas','Meiryo',monospace">NO</text>
+<line x1="258" y1="306" x2="258" y2="342" stroke="#1f5fbf" stroke-width="3.5"/>
+<text x="258.0" y="360.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#1f5fbf">→ GPIO32/33</text>
+<text x="42.0" y="396.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1b231f">• スイッチ側面に刻印された文字（C / NC / NO</text>
+<text x="42.0" y="414.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1b231f">  または 1 / 2 / 3）を必ず実物で目視確認する</text>
+<text x="42.0" y="434.0" font-size="11" text-anchor="start" font-weight="bold" fill="#b45309">• 線の長さ：X・Y とも AWG26 約 70 cm（余裕）</text>
+<rect x="392" y="78" width="308" height="378" rx="8" fill="#f9faf8" stroke="#d5dcd7"/>
+<text x="410.0" y="104.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1b231f">② X スイッチ（左の台車の上）</text>
+<text x="410.0" y="124.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#1f5fbf">上から見た図：レバー先を +y（奥）へ向ける</text>
+<rect x="424" y="156" width="126" height="186" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="487.0" y="184.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#1e40af">X モーターの板</text>
+<circle cx="482" cy="222" r="24" fill="#334155"/>
+<text x="482.0" y="226.0" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#ffffff">プーリー</text>
+<rect x="506" y="262" width="32" height="62" rx="3" fill="#1e2226"/>
+<line x1="538" y1="316" x2="552" y2="266" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+<text x="492.0" y="296.0" font-size="9.5" text-anchor="end" font-weight="bold" fill="#475569">端子
+(-x)</text>
+<rect x="594" y="220" width="84" height="106" rx="4" fill="#2563eb" opacity="0.85" stroke="#1e3a8a"/>
+<text x="636.0" y="276.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">ヘッド</text>
+<path d="M590 286 H558" stroke="#dc2626" stroke-width="3.5"/>
+<polygon points="558,286 568,280 568,292" fill="#dc2626"/>
+<text x="636.0" y="344.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#dc2626">左（−x）へ来て押す</text>
+<text x="410.0" y="384.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1b231f">• 固定：M2×10 タッピンねじ 2 本を上から</text>
+<text x="410.0" y="404.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1b231f">  プラスチック板へ直接ねじ込む（ナット不要）</text>
+<text x="410.0" y="426.0" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">• 線は台車の左から左壁の下端配線口へ逃がす</text>
+<rect x="716" y="78" width="300" height="378" rx="8" fill="#f9faf8" stroke="#d5dcd7"/>
+<text x="734.0" y="104.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1b231f">③ Y スイッチ（底板の手前左）</text>
+<text x="734.0" y="124.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#1f5fbf">上から見た図：レバー先を −x（左）へ向ける</text>
+<rect x="774" y="156" width="106" height="82" rx="4" fill="#2563eb" opacity="0.85" stroke="#1e3a8a"/>
+<text x="827.0" y="202.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">左の台車</text>
+<path d="M827 244 V276" stroke="#dc2626" stroke-width="3.5"/>
+<polygon points="827,276 821,266 833,266" fill="#dc2626"/>
+<text x="944.0" y="210.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#dc2626">手前（−y）へ</text>
+<text x="944.0" y="226.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#dc2626">来て押す</text>
+<rect x="770" y="294" width="128" height="44" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="798" y="298" width="72" height="34" rx="3" fill="#1e2226"/>
+<line x1="862" y1="298" x2="804" y2="282" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+<text x="834.0" y="356.0" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#475569">端子側（手前 −y）</text>
+<text x="734.0" y="384.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1b231f">• 固定：M2×10 タッピンねじ 2 本を上から</text>
+<text x="734.0" y="404.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1b231f">  Y スイッチ台（高さ 8 mm）へ直接ねじ込む</text>
+<text x="734.0" y="426.0" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">• 線はすぐ左の「下端配線口 (90×15)」から外へ</text>
+</svg>

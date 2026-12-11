@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" font-family="'Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans JP',sans-serif">
+<rect width="1040" height="560" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="18" text-anchor="start" font-weight="bold" fill="#1b231f">合板の枠と受け棒（12×12 mm）の組み立て図（コーススレッド 3.8×25 ＋ φ2.5 mm 下穴必須）</text>
+<text x="24.0" y="56.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#c0392b">「上の縁（4 枚）」は基板・仕切り・アクリルを載せた最後（段階④⑤）に留めるため、ここでは付けない</text>
+<rect x="24" y="76" width="506" height="460" rx="8" fill="#f9faf8" stroke="#d5dcd7"/>
+<text x="42.0" y="102.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1b231f">① 上から見た配置（内寸 420×420 / 外寸 438×438）</text>
+<rect x="128.0" y="174.0" width="296.0" height="296.0" fill="#fefce8" stroke="#ca8a04" stroke-width="1"/>
+<rect x="128.0" y="463.9" width="296.0" height="6.1" fill="#d97706" stroke="#78350f"/>
+<rect x="128.0" y="174.0" width="296.0" height="6.1" fill="#d97706" stroke="#78350f"/>
+<rect x="417.9" y="180.1" width="6.1" height="283.8" fill="#f59e0b" stroke="#78350f"/>
+<rect x="128.0" y="403.1" width="6.1" height="60.8" fill="#fbbf24" stroke="#78350f"/>
+<rect x="128.0" y="240.9" width="6.1" height="162.2" fill="#fde68a" stroke="#78350f"/>
+<rect x="128.0" y="180.1" width="6.1" height="60.8" fill="#fbbf24" stroke="#78350f"/>
+<rect x="182.8" y="180.1" width="8.1" height="283.8" fill="#92400e" opacity="0.82" stroke="#451a03"/>
+<rect x="361.2" y="180.1" width="8.1" height="283.8" fill="#92400e" opacity="0.82" stroke="#451a03"/>
+<text x="196.9" y="277.4" font-size="11" text-anchor="start" font-weight="bold" fill="#78350f">左受け棒 (12×12)</text>
+<text x="196.9" y="292.3" font-size="10.5" text-anchor="start" font-weight="normal" fill="#78350f" font-family="'Consolas','Meiryo',monospace">左端から中心 87.1</text>
+<text x="355.3" y="358.5" font-size="11" text-anchor="end" font-weight="bold" fill="#78350f">右受け棒 (12×12)</text>
+<text x="355.3" y="373.4" font-size="10.5" text-anchor="end" font-weight="normal" fill="#78350f" font-family="'Consolas','Meiryo',monospace">左端から中心 351.1</text>
+<line x1="128.0" y1="158.0" x2="186.9" y2="158.0" stroke="#1f5fbf" stroke-width="1.8"/>
+<text x="157.4" y="153.0" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">87.1</text>
+<line x1="128.0" y1="136.0" x2="365.3" y2="136.0" stroke="#1f5fbf" stroke-width="1.8"/>
+<text x="246.6" y="131.0" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">351.1 mm（底板左端から）</text>
+<circle cx="186.9" cy="467.3" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="186.9" cy="176.7" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="365.3" cy="467.3" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="365.3" cy="176.7" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<text x="276.0" y="196.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#78350f">後ろ壁 438×111</text>
+<text x="276.0" y="488.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#78350f">前壁 438×111（左右壁を前後の壁で挟む！）</text>
+<text x="120.0" y="433.5" font-size="10" text-anchor="end" font-weight="bold" fill="#b45309">左・手前 90×96</text>
+<text x="120.0" y="322.0" font-size="10" text-anchor="end" font-weight="bold" fill="#b45309">左・中央 240×96</text>
+<text x="120.0" y="210.5" font-size="10" text-anchor="end" font-weight="bold" fill="#b45309">左・奥 90×111</text>
+<text x="432.0" y="322.0" font-size="10" text-anchor="start" font-weight="bold" fill="#78350f">右壁 420×111</text>
+<text x="42.0" y="520.0" font-size="11" text-anchor="start" font-weight="bold" fill="#dc2626">● 赤丸 = 前後壁の外側から受け棒の木口へ留めるビス（φ2.5 下穴を真ん中に真っ直ぐ！）</text>
+<rect x="548" y="76" width="468" height="218" rx="8" fill="#f9faf8" stroke="#d5dcd7"/>
+<text x="566.0" y="102.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1b231f">② 受け棒の高さ合わせ（上面 z = 105 mm）</text>
+<rect x="610" y="122" width="36" height="114" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+<text x="628.0" y="222.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#ffffff">前壁</text>
+<line x1="590" y1="122" x2="860" y2="122" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="866.0" y="126.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#0f172a">壁の上端 (z = 111)</text>
+<rect x="646" y="152" width="194" height="58" fill="#92400e" stroke="#451a03" stroke-width="1.5"/>
+<text x="768.0" y="185.0" font-size="12" text-anchor="middle" font-weight="bold" fill="#ffffff">受け棒 12×12</text>
+<line x1="658" y1="122" x2="658" y2="152" stroke="#dc2626" stroke-width="2.5"/>
+<text x="670.0" y="142.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#dc2626">ちょうど 6 mm 下げる！</text>
+<line x1="582" y1="181" x2="704" y2="181" stroke="#475569" stroke-width="5"/>
+<rect x="576" y="173" width="8" height="16" fill="#334155"/>
+<text x="566.0" y="258.0" font-size="11" text-anchor="start" font-weight="normal" fill="#334155">コツ：壁の上端から 6 mm 下に鉛筆で線を引いて棒の上面を合わせる。</text>
+<text x="566.0" y="276.0" font-size="11" text-anchor="start" font-weight="bold" fill="#c0392b">ビス中心は壁の上端から 12 mm 下（z = 99）。下穴 φ2.5 深さ 18 mm 必須！</text>
+<rect x="548" y="310" width="468" height="226" rx="8" fill="#f9faf8" stroke="#d5dcd7"/>
+<text x="566.0" y="336.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1b231f">③ コーススレッド（3.8×25）を打つ場所（計 26 本）</text>
+<text x="566.0" y="364.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b231f">1. 底板の裏 → 前壁・後ろ壁</text>
+<text x="996.0" y="364.0" font-size="11.5" text-anchor="end" font-weight="bold" fill="#1f5fbf">各 4 本（計 8 本）</text>
+<text x="566.0" y="387.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b231f">2. 底板の裏 → 右壁</text>
+<text x="996.0" y="387.0" font-size="11.5" text-anchor="end" font-weight="bold" fill="#1f5fbf">3 本</text>
+<text x="566.0" y="410.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b231f">3. 底板の裏 → 左壁・中央（240×96）</text>
+<text x="996.0" y="410.0" font-size="11.5" text-anchor="end" font-weight="bold" fill="#1f5fbf">2 本</text>
+<text x="566.0" y="433.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b231f">4. 底板の裏 → 左壁・奥（90×111）</text>
+<text x="996.0" y="433.0" font-size="11.5" text-anchor="end" font-weight="bold" fill="#1f5fbf">1 本</text>
+<text x="566.0" y="456.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b231f">5. 前後壁の外 → 左右壁の角（4 角）</text>
+<text x="996.0" y="456.0" font-size="11.5" text-anchor="end" font-weight="bold" fill="#1f5fbf">各 2 本（計 8 本）</text>
+<text x="566.0" y="479.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b231f">   ※ 左壁・手前（90×96）は上端ツライチで底から 15 mm 浮かせ</text>
+<text x="996.0" y="479.0" font-size="11.5" text-anchor="end" font-weight="bold" fill="#1f5fbf">前壁から 2 本</text>
+<text x="566.0" y="502.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#1b231f">6. 前後壁の外 → 受け棒 2 本の両端</text>
+<text x="996.0" y="502.0" font-size="11.5" text-anchor="end" font-weight="bold" fill="#1f5fbf">各 1 本（計 4 本）</text>
+<text x="566.0" y="524.0" font-size="11" text-anchor="start" font-weight="normal" fill="#5a6760">※ 残りの 12 本は「上の縁」用なので今は使わず取っておく</text>
+</svg>
