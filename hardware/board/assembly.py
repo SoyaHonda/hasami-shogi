@@ -42,13 +42,16 @@ def moving(x, y):
 
 
 def base_layout():
-    """(name, x, y, turn about z in degrees) of the parts screwed to the base."""
+    """(name, x, y, turn about z in degrees) of the parts screwed to the base. A shaft
+    support's (x, y) is where its outer face (the one near the wall) meets the shaft axis;
+    the part is the same front to back, so its turn only sets the side of its clamp screw,
+    which faces inward (a screwdriver does not fit between the support and the wall)."""
     y0, y1 = Y_RAIL_Y0, Y_RAIL_Y0 + SHAFT_L
     return [
-        ("shaft_support_fixed (left front)", L_RAIL, y0, 0.0),
+        ("shaft_support_fixed (left front)", L_RAIL, y0, 180.0),
         ("shaft_support_fixed (left back)", L_RAIL, y1, 180.0),
         ("shaft_support_slotted (right front)", R_RAIL, y0, 0.0),
-        ("shaft_support_slotted (right back)", R_RAIL, y1, 180.0),
+        ("shaft_support_slotted (right back)", R_RAIL, y1, 0.0),
         ("y_motor_mount", BOARD_CX, Y_MOTOR_Y, 0.0),
         ("y_idler_mount", BOARD_CX, Y_IDLER_Y, 0.0),
         ("y_switch_mount", Y_SWITCH_XY[0], Y_SWITCH_XY[1], 0.0),
@@ -65,7 +68,12 @@ def fixed(idler_shift=0.0):
               "y_switch_mount": parts.y_switch_mount}
     out = {}
     for name, x, y, turn in base_layout():
-        out[name] = makers[name.split(" ")[0]]().rotate([0, 0, turn]).translate([x, y, 0])
+        part = makers[name.split(" ")[0]]().rotate([0, 0, turn])
+        if name.startswith("shaft_support"):
+            # After the turn the body spans y = lo .. lo + SUPPORT_GRIP; it goes inward from y.
+            lo = 0.0 if turn == 0.0 else -SUPPORT_GRIP
+            y += -lo if "front" in name else -SUPPORT_GRIP - lo
+        out[name] = part.translate([x, y, 0])
     out["y_motor"] = box(BOARD_CX - MOTOR / 2, Y_MOTOR_Y - MOTOR / 2, zfy - MOTOR_H,
                          BOARD_CX + MOTOR / 2, Y_MOTOR_Y + MOTOR / 2, zfy)
     out["y_pulley"] = cyl(BOARD_CX, Y_MOTOR_Y, zfy + MOUNT_T + 1, zfy + MOUNT_T + 1 + PULLEY_LEN, PULLEY_D)

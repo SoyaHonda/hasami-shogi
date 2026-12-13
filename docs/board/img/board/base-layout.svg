@@ -18,13 +18,13 @@
 <text x="139.9" y="602.2" font-size="10.5" text-anchor="start" font-weight="bold" fill="#1e3a8a" font-family="'Consolas','Meiryo',monospace">① (31, 14)</text>
 <rect x="87.2" y="122.4" width="47.9" height="12.0" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5"/>
 <circle cx="111.2" cy="122.4" r="4" fill="#ef4444" stroke="#ffffff"/>
-<text x="139.9" y="132.4" font-size="10.5" text-anchor="start" font-weight="bold" fill="#1e3a8a" font-family="'Consolas','Meiryo',monospace">② (31, 416) 180°</text>
+<text x="139.9" y="132.4" font-size="10.5" text-anchor="start" font-weight="bold" fill="#1e3a8a" font-family="'Consolas','Meiryo',monospace">② (31, 416) S3-4で留める</text>
 <rect x="537.9" y="592.2" width="47.9" height="12.0" fill="#0891b2" stroke="#164e63" stroke-width="1.5"/>
 <circle cx="561.8" cy="604.2" r="4" fill="#ef4444" stroke="#ffffff"/>
 <text x="531.9" y="602.2" font-size="10" text-anchor="end" font-weight="bold" fill="#155e75" font-family="'Consolas','Meiryo',monospace">③ (407, 14) 仮留め</text>
 <rect x="537.9" y="122.4" width="47.9" height="12.0" fill="#0891b2" stroke="#164e63" stroke-width="1.5"/>
 <circle cx="561.8" cy="122.4" r="4" fill="#ef4444" stroke="#ffffff"/>
-<text x="531.9" y="132.4" font-size="10" text-anchor="end" font-weight="bold" fill="#155e75" font-family="'Consolas','Meiryo',monospace">④ (407, 416) 180°</text>
+<text x="531.9" y="132.4" font-size="10" text-anchor="end" font-weight="bold" fill="#155e75" font-family="'Consolas','Meiryo',monospace">④ (407, 416) S3-4で留める</text>
 <text x="531.9" y="149.1" font-size="9.5" text-anchor="end" font-weight="bold" fill="#155e75">仮留め</text>
 <rect x="301.7" y="538.3" width="69.5" height="69.5" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
 <circle cx="336.5" cy="573.1" r="5" fill="#ef4444" stroke="#ffffff"/>
@@ -49,23 +49,23 @@
 <text x="634.0" y="142.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#5a6760">赤い点が基準点。差し金や定規で底板に十字線を引く</text>
 <rect x="632" y="156" width="370" height="58" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="642.0" y="172.0" font-size="12" text-anchor="start" font-weight="bold" fill="#0f172a">① Y支え・固定 (左・手前)</text>
-<text x="992.0" y="172.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(31.0, 14.0) 0°</text>
-<text x="642.0" y="190.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#475569">基準: シャフト端面と軸の交点</text>
+<text x="992.0" y="172.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(31.0, 14.0) 穴→右</text>
+<text x="642.0" y="190.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#475569">基準: 壁側の面と軸の交点（側面の穴は内側へ）</text>
 <text x="642.0" y="206.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#b45309">ねじ: 木ねじ 3×12 ×2</text>
 <rect x="632" y="220" width="370" height="58" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="642.0" y="236.0" font-size="12" text-anchor="start" font-weight="bold" fill="#0f172a">② Y支え・固定 (左・奥)</text>
-<text x="992.0" y="236.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(31.0, 416.0) 180°</text>
-<text x="642.0" y="254.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#475569">基準: 同上（シャフト側が手前向き）</text>
+<text x="992.0" y="236.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(31.0, 416.0) 穴→右</text>
+<text x="642.0" y="254.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#475569">基準: 同上（S3-4 でシャフトに差してから留める）</text>
 <text x="642.0" y="270.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#b45309">ねじ: 木ねじ 3×12 ×2</text>
 <rect x="632" y="284" width="370" height="58" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="642.0" y="300.0" font-size="12" text-anchor="start" font-weight="bold" fill="#0f172a">③ Y支え・長穴 (右・手前)</text>
-<text x="992.0" y="300.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(407.0, 14.0) 0°</text>
+<text x="992.0" y="300.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(407.0, 14.0) 穴→左</text>
 <text x="642.0" y="318.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#475569">基準: 同上（仮留め→往復後本締め）</text>
 <text x="642.0" y="334.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#b45309">ねじ: 3×12＋M4ワッシャー ×2</text>
 <rect x="632" y="348" width="370" height="58" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="642.0" y="364.0" font-size="12" text-anchor="start" font-weight="bold" fill="#0f172a">④ Y支え・長穴 (右・奥)</text>
-<text x="992.0" y="364.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(407.0, 416.0) 180°</text>
-<text x="642.0" y="382.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#475569">基準: 同上（仮留め→往復後本締め）</text>
+<text x="992.0" y="364.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(407.0, 416.0) 穴→左</text>
+<text x="642.0" y="382.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#475569">基準: 同上（S3-4 で差してから仮留め→本締め）</text>
 <text x="642.0" y="398.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#b45309">ねじ: 3×12＋M4ワッシャー ×2</text>
 <rect x="632" y="412" width="370" height="58" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="642.0" y="428.0" font-size="12" text-anchor="start" font-weight="bold" fill="#0f172a">⑤ Yモーター台</text>
