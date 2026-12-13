@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" width="1080" height="480" font-family="'Hiragino Sans','Yu Gothic UI','Meiryo','Noto Sans JP',sans-serif">
 <rect width="1080" height="480" fill="#ffffff"/>
 <text x="24.0" y="34.0" font-size="18" text-anchor="start" font-weight="bold" fill="#1b231f">S2-4 受け棒 2 本（12×12×420 mm）の取り付け方（上面 z = 105 mm）</text>
-<text x="24.0" y="56.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#1f5fbf">S2-3 で前壁・後ろ壁に開けておいた青穴（左から 87.1 / 右から 86.9、上から 12 mm）を使う。XY ステージを組んだあとに付けても OK！</text>
+<text x="24.0" y="56.0" font-size="12.5" text-anchor="start" font-weight="bold" fill="#1f5fbf">S2-3 で前壁・後ろ壁に開けておいた青穴（左から 87.1 / 右から 86.9、上から 12 mm）を使う。ここではステップ 1・2 まで。ステップ 3 は第 3 部の最後（S3-7）で！</text>
 <rect x="24" y="76" width="350" height="380" rx="8" fill="#f9faf8" stroke="#d5dcd7"/>
 <text x="40.0" y="102.0" font-size="13.5" text-anchor="start" font-weight="bold" fill="#1b231f">① 壁の内側に「上端から 6 mm」線を引く</text>
 <text x="40.0" y="122.0" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">前壁・後ろ壁の内側（箱の中）に鉛筆で横線</text>
@@ -45,10 +45,10 @@
 <text x="508.0" y="260.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#dc2626">▲ φ2.5 下穴を木口の真ん中へ</text>
 <text x="518.0" y="276.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#334155">深さ約 18 mm 真っ直ぐ開ける</text>
 <rect x="408" y="340" width="294" height="98" rx="6" fill="#fff7ed" stroke="#fdba74"/>
-<text x="420.0" y="362.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#9a3412">受け棒は後から付けても OK！</text>
-<text x="420.0" y="382.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#431407">受け棒が付いていると、次の第 3 部で底板に</text>
-<text x="420.0" y="400.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#431407">木ねじを打つときに腕が当たりやすいです。</text>
-<text x="420.0" y="418.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#9a3412">先に XY ステージを組んでから留めても OK！</text>
+<text x="420.0" y="362.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#9a3412">ビス留めは第 3 部の最後（S3-7）</text>
+<text x="420.0" y="382.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#431407">受け棒が付いていると、第 3 部で底板に</text>
+<text x="420.0" y="400.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#431407">木ねじを打つときに腕が当たります。</text>
+<text x="420.0" y="418.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#9a3412">下穴まで開けたら、棒は外しておく！</text>
 <rect x="736" y="76" width="320" height="380" rx="8" fill="#f9faf8" stroke="#d5dcd7"/>
 <text x="752.0" y="102.0" font-size="13.5" text-anchor="start" font-weight="bold" fill="#1b231f">③ 割らずに留める 3 ステップ</text>
 <text x="752.0" y="122.0" font-size="11" text-anchor="start" font-weight="normal" fill="#475569">12×12 の木口は細いのでこの順が最も安全</text>
@@ -65,7 +65,7 @@
 <text x="764.0" y="328.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#1b231f">深さ約 18 mm の下穴を真っ直ぐ開ける。</text>
 <text x="764.0" y="346.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#1b231f">※ 4 つの木口（2 本の両端）すべて開ける！</text>
 <rect x="752" y="368" width="288" height="104" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
-<text x="764.0" y="387.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#15803d">ステップ 3：枠へ戻してビス留め</text>
+<text x="764.0" y="387.0" font-size="11.5" text-anchor="start" font-weight="bold" fill="#15803d">ステップ 3（S3-7）：枠へ戻してビス留め</text>
 <text x="764.0" y="406.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#1b231f">受け棒を枠の中へ戻して穴を合わせ、</text>
 <text x="764.0" y="424.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#1b231f">外側からコーススレッド 3.8×25 を 1 本ずつ</text>
 <text x="764.0" y="442.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#1b231f">（計 4 本）ゆっくり真っ直ぐ締める。</text>
