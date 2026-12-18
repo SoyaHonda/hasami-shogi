@@ -61,12 +61,12 @@
 <text x="642.0" y="300.0" font-size="12" text-anchor="start" font-weight="bold" fill="#0f172a">③ Y支え・長穴 (右・手前)</text>
 <text x="992.0" y="300.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(407.0, 14.0) 穴→左</text>
 <text x="642.0" y="318.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#475569">基準: 同上（仮留め→往復後本締め）</text>
-<text x="642.0" y="334.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#b45309">ねじ: 3×12＋M4ワッシャー ×2</text>
+<text x="642.0" y="334.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#b45309">ねじ: 3×12 ×2（ワッシャーなし）</text>
 <rect x="632" y="348" width="370" height="58" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="642.0" y="364.0" font-size="12" text-anchor="start" font-weight="bold" fill="#0f172a">④ Y支え・長穴 (右・奥)</text>
 <text x="992.0" y="364.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(407.0, 416.0) 穴→左</text>
 <text x="642.0" y="382.0" font-size="10.5" text-anchor="start" font-weight="normal" fill="#475569">基準: 同上（S3-4 で差してから仮留め→本締め）</text>
-<text x="642.0" y="398.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#b45309">ねじ: 3×12＋M4ワッシャー ×2</text>
+<text x="642.0" y="398.0" font-size="10.5" text-anchor="start" font-weight="bold" fill="#b45309">ねじ: 3×12 ×2（ワッシャーなし）</text>
 <rect x="632" y="412" width="370" height="58" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="642.0" y="428.0" font-size="12" text-anchor="start" font-weight="bold" fill="#0f172a">⑤ Yモーター台</text>
 <text x="992.0" y="428.0" font-size="11" text-anchor="end" font-weight="bold" fill="#1f5fbf" font-family="'Consolas','Meiryo',monospace">(219.0, 40.0) 0°</text>
