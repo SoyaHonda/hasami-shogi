@@ -40,7 +40,7 @@
 <text x="582.4" y="280.0" font-size="13" text-anchor="start" font-weight="bold" fill="#15803d">つかみ具</text>
 <line x1="580.4" y1="276.0" x2="578.0" y2="256.8" stroke="#15803d" stroke-width="1.2" marker-end="url(#arr)"/>
 <line x1="547.2" y1="132.0" x2="547.2" y2="184.8" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
-<text x="555.2" y="150.4" font-size="12" text-anchor="start" font-weight="bold" fill="#dc2626">M3×8 を奥から（仮留め）</text>
+<text x="555.2" y="150.4" font-size="12" text-anchor="start" font-weight="bold" fill="#dc2626">M3×12 を奥から（仮留め）</text>
 <text x="662.6" y="233.0" font-size="12" text-anchor="start" font-weight="bold" fill="#8a5a2b">ヒノキ横棒（奥の四角い穴に差す）</text>
 <text x="782.6" y="368.0" font-size="12" text-anchor="start" font-weight="bold" fill="#334155">X シャフト（手前・奥の 2 本）</text>
 <line x1="117.6" y1="108.0" x2="542.4" y2="108.0" stroke="#1f5fbf" stroke-width="1.2" marker-end="url(#arr)" marker-start="url(#arr)"/>
@@ -64,6 +64,6 @@
 <text x="64.0" y="686.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">差し込む。シャフトの端を約 2 mm 出して M3×12 を 2 本。</text>
 <text x="40.0" y="720.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1f5fbf">4.</text>
 <text x="64.0" y="720.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">右台車に、反対の端を同じように差し込む（締めない）。</text>
-<text x="64.0" y="742.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">つかみ具の左の面を線に合わせ、M3×8 を奥から軽く締める。</text>
+<text x="64.0" y="742.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">つかみ具の左の面を線に合わせ、M3×12 を奥から軽く締める。</text>
 <text x="40.0" y="792.0" font-size="14" text-anchor="start" font-weight="bold" fill="#dc2626">ここで止める（電磁石を留めてから S3-4 ⑤ へ）</text>
 </svg>

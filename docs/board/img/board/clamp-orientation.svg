@@ -25,8 +25,8 @@
 <text x="615.0" y="241.6" font-size="13" text-anchor="middle" font-weight="bold" fill="#8a5a2b">← 右台車へ</text>
 <line x1="772.0" y1="384.0" x2="829.0" y2="282.0" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
 <text x="768.0" y="390.0" font-size="14" text-anchor="end" font-weight="bold" fill="#dc2626">丸いねじ穴 → この面を奥へ</text>
-<text x="768.0" y="408.0" font-size="12" text-anchor="end" font-weight="normal" fill="#dc2626">M3×8 をここから締める</text>
+<text x="768.0" y="408.0" font-size="12" text-anchor="end" font-weight="normal" fill="#dc2626">M3×12 をここから締める</text>
 <rect x="24.0" y="506.0" width="1032.0" height="64.0" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
 <text x="40.0" y="532.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">1. 横棒の左端（左台車に差す方）から 174 mm に、鉛筆で線を引く。</text>
-<text x="40.0" y="556.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">2. この向きでつかみ具を通す。手順 4 で、つかみ具の左の面をその線に合わせ、M3×8 を軽く締める。</text>
+<text x="40.0" y="556.0" font-size="14" text-anchor="start" font-weight="normal" fill="#1b231f">2. この向きでつかみ具を通す。手順 4 で、つかみ具の左の面をその線に合わせ、M3×12 を軽く締める。</text>
 </svg>
