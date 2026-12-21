@@ -17,18 +17,18 @@
 <text x="130.0" y="262.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#fde047" font-family="'Consolas','Meiryo',monospace">COM</text>
 <line x1="130" y1="306" x2="130" y2="342" stroke="#1b231f" stroke-width="3.5"/>
 <text x="130.0" y="360.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#1b231f">→ GND へ</text>
-<rect x="187" y="270" width="14" height="36" rx="2" fill="#cbd5e1" stroke="#475569"/>
+<rect x="187" y="270" width="14" height="36" rx="2" fill="#d4c06a" stroke="#475569"/>
 <circle cx="194" cy="294" r="3.5" fill="#ffffff"/>
-<text x="194.0" y="262.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#94a3b8" font-family="'Consolas','Meiryo',monospace">NC</text>
-<text x="194.0" y="324.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#dc2626">×</text>
-<text x="194.0" y="340.0" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#dc2626">使わない！</text>
-<rect x="251" y="270" width="14" height="36" rx="2" fill="#d4c06a" stroke="#475569"/>
+<text x="194.0" y="262.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#fde047" font-family="'Consolas','Meiryo',monospace">NO</text>
+<line x1="194" y1="306" x2="194" y2="342" stroke="#1f5fbf" stroke-width="3.5"/>
+<text x="194.0" y="378.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#1f5fbf">→ GPIO32/33</text>
+<rect x="251" y="270" width="14" height="36" rx="2" fill="#cbd5e1" stroke="#475569"/>
 <circle cx="258" cy="294" r="3.5" fill="#ffffff"/>
-<text x="258.0" y="262.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#fde047" font-family="'Consolas','Meiryo',monospace">NO</text>
-<line x1="258" y1="306" x2="258" y2="342" stroke="#1f5fbf" stroke-width="3.5"/>
-<text x="258.0" y="360.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#1f5fbf">→ GPIO32/33</text>
-<text x="42.0" y="396.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1b231f">• スイッチ側面に刻印された文字（C / NC / NO</text>
-<text x="42.0" y="414.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1b231f">  または 1 / 2 / 3）を必ず実物で目視確認する</text>
+<text x="258.0" y="262.0" font-size="11" text-anchor="middle" font-weight="bold" fill="#94a3b8" font-family="'Consolas','Meiryo',monospace">NC</text>
+<text x="258.0" y="324.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#dc2626">×</text>
+<text x="258.0" y="340.0" font-size="10.5" text-anchor="middle" font-weight="bold" fill="#dc2626">使わない！</text>
+<text x="42.0" y="396.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1b231f">• 左から C・NO・NC（スイッチ側面の刻印を</text>
+<text x="42.0" y="414.0" font-size="11" text-anchor="start" font-weight="normal" fill="#1b231f">  実物で目視確認する）。端の NC だけ使わない</text>
 <text x="42.0" y="434.0" font-size="11" text-anchor="start" font-weight="bold" fill="#b45309">• 線の長さ：X・Y とも AWG26 約 70 cm（余裕）</text>
 <rect x="392" y="78" width="308" height="378" rx="8" fill="#f9faf8" stroke="#d5dcd7"/>
 <text x="410.0" y="104.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1b231f">② X スイッチ（左の台車の上）</text>
