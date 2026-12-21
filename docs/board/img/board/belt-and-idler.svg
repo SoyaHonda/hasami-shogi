@@ -34,7 +34,7 @@
 <rect x="362" y="78" width="318" height="418" rx="8" fill="#f9faf8" stroke="#d5dcd7"/>
 <text x="378.0" y="104.0" font-size="14" text-anchor="start" font-weight="bold" fill="#1b231f">② ベルト端の折り返し留め</text>
 <text x="378.0" y="124.0" font-size="11.5" text-anchor="start" font-weight="normal" fill="#475569">結束バンド不要！入口が狭く抜けない構造</text>
-<text x="380.0" y="156.0" font-size="12" text-anchor="start" font-weight="bold" fill="#1f5fbf">手順 A：端を約 10 mm 折り返す</text>
+<text x="380.0" y="156.0" font-size="12" text-anchor="start" font-weight="bold" fill="#1f5fbf">手順 A：端を約 8 mm 折り返す</text>
 <rect x="394" y="172" width="160" height="8" fill="#1b231f"/>
 <rect x="484" y="182" width="70" height="8" fill="#334155"/>
 <path d="M554 176 Q568 181 554 186" fill="none" stroke="#1b231f" stroke-width="6"/>
