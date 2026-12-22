@@ -37,13 +37,13 @@
 <circle cx="426" cy="358" r="11" fill="none" stroke="#dc2626" stroke-width="3.2"/>
 <text x="444.0" y="362.5" font-size="12.5" text-anchor="start" font-weight="bold" fill="#ffffff">32</text>
 <path d="M415 358 H376" stroke="#dc2626" stroke-width="2.5"/>
-<text x="368.0" y="359.0" font-size="13" text-anchor="end" font-weight="bold" fill="#dc2626">【新規 27】→ X スイッチ (NO 端子)</text>
+<text x="368.0" y="359.0" font-size="13" text-anchor="end" font-weight="bold" fill="#dc2626">【新規 27】→ EIC-801 A13（X スイッチ NO）</text>
 <text x="368.0" y="373.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#5a6760">LIMIT_X（もう一方は GND）</text>
 <circle cx="426" cy="386" r="7" fill="#d4c06a" stroke="#7d6608"/>
 <circle cx="426" cy="386" r="11" fill="none" stroke="#dc2626" stroke-width="3.2"/>
 <text x="444.0" y="390.5" font-size="12.5" text-anchor="start" font-weight="bold" fill="#ffffff">33</text>
 <path d="M415 386 H376" stroke="#dc2626" stroke-width="2.5"/>
-<text x="368.0" y="387.0" font-size="13" text-anchor="end" font-weight="bold" fill="#dc2626">【新規 28】→ Y スイッチ (NO 端子)</text>
+<text x="368.0" y="387.0" font-size="13" text-anchor="end" font-weight="bold" fill="#dc2626">【新規 28】→ EIC-801 A27（Y スイッチ NO）</text>
 <text x="368.0" y="401.0" font-size="10.5" text-anchor="end" font-weight="normal" fill="#5a6760">LIMIT_Y（もう一方は GND）</text>
 <circle cx="426" cy="414" r="7" fill="#d4c06a" stroke="#7d6608"/>
 <text x="444.0" y="418.5" font-size="12.5" text-anchor="start" font-weight="normal" fill="#aab2b7">25</text>
