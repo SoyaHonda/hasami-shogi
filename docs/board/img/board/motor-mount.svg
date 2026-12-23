@@ -2,7 +2,7 @@
 <rect width="1080" height="612" fill="#ffffff"/>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b231f"/></marker></defs>
 <text x="24.0" y="34.0" font-size="19" text-anchor="start" font-weight="bold" fill="#1b231f">S3-3 ② モーターの吊るし方（前から見た図）</text>
-<text x="24.0" y="58.0" font-size="13" text-anchor="start" font-weight="bold" fill="#1f5fbf">どちらも「軸は上・コネクタは左」。モーターを板の下から当て、板の上から M3×8 ねじ 4 本で留める。</text>
+<text x="24.0" y="58.0" font-size="13" text-anchor="start" font-weight="bold" fill="#1f5fbf">どちらも「軸は上」。コネクタは X が手前、Y が左。モーターを板の下から当て、板の上から M3×8 ねじ 4 本で留める。</text>
 <rect x="24.0" y="76.0" width="500.0" height="520.0" rx="8" fill="#f9faf8" stroke="#d5dcd7" stroke-width="1"/>
 <text x="40.0" y="102.0" font-size="15" text-anchor="start" font-weight="bold" fill="#1b231f">X モーター → 左台車（y_block_left）の板の下</text>
 <rect x="82.6" y="217.8" width="74.8" height="255.0" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
@@ -11,10 +11,10 @@
 <rect x="82.6" y="291.6" width="122.4" height="13.6" rx="0" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.5"/>
 <rect x="283.2" y="291.6" width="34.0" height="13.6" rx="0" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.5"/>
 <rect x="172.2" y="305.2" width="143.8" height="78.2" rx="0" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>
-<text x="244.1" y="349.3" font-size="13" text-anchor="middle" font-weight="bold" fill="#ffffff">モーター</text>
+<text x="244.1" y="340.3" font-size="13" text-anchor="middle" font-weight="bold" fill="#ffffff">モーター</text>
 <rect x="206.7" y="298.4" width="74.8" height="6.8" rx="0" fill="#64748b" stroke="#0f172a" stroke-width="1"/>
 <rect x="235.6" y="230.4" width="17.0" height="68.0" rx="0" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"/>
-<rect x="158.6" y="346.0" width="13.6" height="27.2" rx="0" fill="#f59e0b" stroke="#78350f" stroke-width="1.2"/>
+<rect x="224.1" y="354.0" width="40.0" height="16.0" rx="0" fill="#f59e0b" stroke="#78350f" stroke-width="1.2"/>
 <rect x="181.9" y="284.1" width="19.0" height="7.5" rx="0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
 <rect x="186.3" y="291.6" width="10.2" height="27.2" rx="0" fill="#fca5a5" stroke="#7f1d1d" stroke-width="0.8"/>
 <rect x="287.3" y="284.1" width="19.0" height="7.5" rx="0" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
@@ -24,8 +24,8 @@
 <text x="244.1" y="216.8" font-size="12" text-anchor="middle" font-weight="bold" fill="#1b231f">軸は上へ（大きい丸穴から出す）</text>
 <line x1="325.7" y1="257.6" x2="307.0" y2="281.4" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
 <text x="329.1" y="261.6" font-size="12" text-anchor="start" font-weight="bold" fill="#dc2626">M3×8 を上から 4 本</text>
-<line x1="210.1" y1="410.6" x2="162.0" y2="363.0" stroke="#b45309" stroke-width="1.5" marker-end="url(#arr)"/>
-<text x="182.9" y="426.6" font-size="12" text-anchor="start" font-weight="bold" fill="#b45309">コネクタは左（台車の本体側）</text>
+<line x1="290.0" y1="410.6" x2="258.0" y2="372.0" stroke="#b45309" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="182.9" y="426.6" font-size="12" text-anchor="start" font-weight="bold" fill="#b45309">コネクタは手前（こちら向き）</text>
 <rect x="40.0" y="548.0" width="468.0" height="36.0" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
 <text x="52.0" y="571.0" font-size="12" text-anchor="start" font-weight="normal" fill="#1b231f">台車を片手で持ち、モーターを板の下から押し当てたまま、対角の 2 本から締める。</text>
 <rect x="540.0" y="76.0" width="516.0" height="520.0" rx="8" fill="#f9faf8" stroke="#d5dcd7" stroke-width="1"/>
