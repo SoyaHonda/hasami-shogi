@@ -14,7 +14,9 @@
 //  - GPIO34-39 are input-only and have no internal pull-ups.
 //
 // A4988 wiring assumed: MS1, MS2, MS3 tied High (1/16 step), RESET tied to
-// SLEEP. Neither is driven by the ESP32.
+// SLEEP and both tied to 3.3 V: on the modules used, RESET-SLEEP alone stays
+// low and the motors get no current (found 2026-12-25). None is driven by the
+// ESP32.
 namespace pins {
 
 // Hall sensor variant, the one switch for the whole firmware (rig included):
